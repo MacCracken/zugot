@@ -1,5 +1,5 @@
 # Hoosh — AI inference gateway for the AGNOS ecosystem
-# Multi-provider LLM routing (14 backends), OpenAI-compatible API, token
+# Multi-provider LLM routing (19 providers), OpenAI-compatible API, token
 # budgets, response caching, speech-to-text (whisper), hardware-aware
 # model placement.
 #
@@ -8,12 +8,16 @@
 # Lang: Cyrius (was Rust through 1.x; 2.x is the Cyrius rewrite — uses
 #       sandhi stdlib module for TLS, no openssl link)
 #
-# Status: Released — v2.4.6.
+# The /v1/hardware/ routes read cloud_pricing.json and models.json. Upstream ships
+# them as a second asset (hoosh-<version>-data.tar.gz), which a recipe cannot also fetch:
+# unpack it and set `[hardware] data_dir`, or AI_HWACCEL_DATA_DIR.
+#
+# Status: Released — v2.12.3.
 
 [package]
 name = "hoosh"
-version = "2.4.6"
-description = "Hoosh — AI inference gateway (14 LLM providers, OpenAI-compatible, token budgets)"
+version = "2.12.3"
+description = "Hoosh — AI inference gateway (19 LLM providers, OpenAI-compatible, token budgets)"
 license = "GPL-3.0-only"
 groups = ["tool", "library", "ai", "cyrius"]
 release = 1
@@ -22,17 +26,17 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/hoosh"
 release_asset = "hoosh-*-x86_64-linux"
-sha256 = "b0d9e6b5d0b5260b03543016152d5b7b4dea7f7dd68499c62b430f0ce8639bc7"
+sha256 = "4d869754f270a6a61fe41efb66692ddd29b8f861d350bdc2c45647f532d8a750"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = []
 
 [marketplace]
 category = "ai-platform"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["llm", "inference", "ai", "gateway", "openai", "ollama", "whisper", "token-budget", "caching", "rust"]
+tags = ["llm", "inference", "ai", "gateway", "openai", "ollama", "whisper", "token-budget", "caching", "cyrius"]
 min_agnos_version = "2026.3.20"
 
 [marketplace.sandbox]

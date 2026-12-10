@@ -1,16 +1,17 @@
 # Agnova — OS installer for AGNOS
-# Disk partitioning, filesystem setup, base system installation,
-# bootloader configuration, user setup.
+# Disk partitioning, filesystem setup, LUKS, base system installation, bootloader
+# (gnoboot by default). Plan-first: `agnova plan` touches nothing, and `execute`
+# needs --i-mean-it.
 #
 # Name: Agnova (AGNOS + nova — new beginning)
 # Bin: agnova
 # Lang: Cyrius (was Rust through 0.0.x; 0.1.x is the Cyrius rewrite)
 #
-# Status: Released — v0.1.0.
+# Status: Released — v0.7.2.
 
 [package]
 name = "agnova"
-version = "0.1.0"
+version = "0.7.2"
 description = "Agnova — OS installer for AGNOS"
 license = "GPL-3.0-only"
 groups = ["system", "installer", "cyrius"]
@@ -18,13 +19,15 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/agnova"
-release_asset = "agnova"
-sha256 = "6fdbbf3ac2f28122235d98c83f3b38e73811b31e5843def3e9b5791336cabf6c"
+# The release attaches only the binary, so this is the tag archive GitHub generates.
+url = "https://github.com/MacCracken/agnova/archive/refs/tags/0.7.2.tar.gz"
+sha256 = "49687334374a80b9f44a19d428c1d1f6a21d0d4206e7628d65332cb060df22b5"
 
 [depends]
-runtime = ["glibc", "parted", "e2fsprogs"]
-build = []
+# The binary is static. Its default `shell` disk backend runs these; the native-*
+# backends need none of them. ark installs the target's packages.
+runtime = ["ark", "cryptsetup", "dosfstools", "e2fsprogs", "parted", "shadow", "util-linux"]
+build = ["cyrius"]
 
 [marketplace]
 category = "system"
@@ -38,11 +41,12 @@ seccomp_mode = "disabled"
 network_access = true
 
 [build]
-make = ""
-check = ""
+# Upstream's release command. It needs no git dep, so it runs offline, and it gives the
+# same bytes as the released `agnova` binary.
+make = "cyrius deps && cyrius build src/main.cyr build/agnova"
+check = "cyrius deps --verify"
 install = '''
-mkdir -p $PKG/usr/bin
-install -Dm755 agnova $PKG/usr/bin/agnova
+install -Dm755 build/agnova $PKG/usr/bin/agnova
 '''
 
 [security]

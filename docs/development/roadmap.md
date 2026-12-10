@@ -3,7 +3,7 @@
 > Consolidated list of open work items across zugot's recipe tree.
 > Not a feature backlog — a snapshot of drift, TODOs, and process gaps surfaced during the current audit pass.
 >
-> **Last updated:** 2026-06-15
+> **Last updated:** 2026-12-10
 
 ## Legend
 
@@ -65,25 +65,59 @@ All four transitions applied:
 
 ---
 
-## P2 · Marketplace — placeholder-SHA recipes flagged for later review
+## P1 · First-party recipes — open after the 2026-12-10 release sync
 
-Surfaced in the 2026-05-27 (`1.0.2`) audit. After populating 48 of the 76 `sha256 = ""` placeholders (see CHANGELOG), **28 remain empty** because no verifiable artifact exists yet. None are blocking; each needs a **review pass** or a **Rust→Cyrius port** before it can be populated. Grouped by cause:
+### takumi 1.1.3 cannot unpack a bare binary (29 recipes)
 
-### No published release/tag (unscaffolded) — await first upstream tag
+takumi treats every source as a tar archive, so a release asset that is the program itself fails with
+`build: source extract failed` (seen on shakti). The recipes below are right for what upstream ships and
+wait for takumi to accept a single file: `agnos-kernel` and `kybernet` (base and marketplace), `aegis`,
+`aethersafha`, `agnosai`, `agnostic`, `ai-hwaccel`, `argonaut`, `ark`, `bote`, `daimon`, `hoosh`,
+`marketplace/ifran`, `jalwa`, `phylax`, the six `secureyeoman*`, `shakti`, `stiva`, `takumi`, and
+`base/`'s `commandress`, `sit` and `kii`.
 
-`git ls-remote` returns no usable tag for the recipe's version: `abacus`, `aethersafha`, `agnostic`, `mela`, `murti`, `salai`, `samay`, `seema`, `takumi`, `tanur`.
+### Builds that need a network
 
-### Release exists but ships no downloadable asset
+takumi gives build steps none, and `cyrius deps` clones git deps. `base/bazaar` and `ai/ifran` still
+compile such a project and cannot finish in the sandbox. Upstream could release a prebuilt
+`bazaar-validate`.
 
-The recipe's `*-linux-amd64.tar.gz` glob matches nothing upstream — these tag releases without attaching a Linux tarball. Candidates for the source-build / Cyrius-port review (decide per recipe whether to switch `release_asset = "source"` once the build is confirmed): `aequi`, `agnosai`, `bullshift`, `delta`, `jalwa`, `kiran`, `mneme`, `nazar`, `rahd`, `selah`, `shruti`, `sutra`, `tarang`, `tazama`, `vidhana`.
+### `github_release` is not pinned to the version
 
-### Version / asset mismatch — needs a decision
+takumi resolves it through GitHub's "latest release". A recipe in this form fails its hash check as soon as
+upstream releases again, and cannot see a pre-release at all, which is why shakti uses a pinned `url`.
 
-- `marketplace/rasa.cyml` — the `2026.3.23` release ships only `2026.3.18`-named assets.
-- `marketplace/stiva.cyml` — recipe `2.0.0` is ahead of upstream's max tag `1.0.0`.
-- `edge/agnos-edge-agent.cyml` — pinned `agnos-edge-agent-*.tar.xz` is absent from the agnosticos release.
+### `release_asset = "source"` names no real asset (15 recipes)
 
-Re-check: `for n in <repo>; do git ls-remote --tags https://github.com/MacCracken/$n; done`
+`aethersafta`, `badal`, `brahmanda`, `dravya`, `falak`, `hisab-mimamsa`, `jyotish`, `kana`, `khanij`,
+`muharrir`, `pavan`, `raasta`, `sutra-community`, `tara`, `vanaspati`. All are at their latest release, and
+their `sha256` matches GitHub's tag archive, but takumi finds no asset called `source`. The archive URL works
+(`bhava`, `kiran`). jyotish's archive also holds an absolute symlink, which takumi refuses.
+
+### `marketplace/agnosys.cyml` — needs a decision
+
+Upstream renamed the repo to `agnodrm` and cut it down to the udev/DRM device model, so `agnosys-*-src.tar.gz`
+no longer resolves. The recipe stays at 1.4.3. Renaming it to `agnodrm` (1.8.1) changes the package list, and
+agnova's `default_packages` still asks for `agnosys`.
+
+### The recipes package Linux builds, and the image needs AGNOS ones
+
+Of the image's tools only `kriya`, `kii`, `owl` and the kernel release an AGNOS binary. A recipe has no field
+for the target system, so `ark` or takumi cannot choose one. The eight new `base/` recipes state their target in
+the header.
+
+### `build-order.txt` omits 51 base recipes
+
+Four are first-party: `agnos-kernel`, `cyim`, `kybernet` and `owl`. The file needs a pass against `base/`.
+
+### Empty `sha256` (5 recipes)
+
+- No release yet: `abacus`, `salai`, `seema`, `tanur`.
+- `edge/agnos-edge-agent.cyml`: the pinned asset answers 404, and no later agnosticos release has one.
+
+### Dependencies with no recipe
+
+`dav1d` (tazama), `libayatana-appindicator` (photisnadi), `wasmtime` (optional, agnosai's WASM tools).
 
 ---
 
@@ -106,9 +140,10 @@ One uncertain:
 
 ✅ **Resolved in audit:** `base/gnupg.cyml` 2.4.9 → 2.5.18 (CVE-2026-24881, CVSS 9.8 — CMS EnvelopedData RCE; 2.4.x branch EOL, fix only in 2.5.x).
 
-## P2 · Cyrius back-compat symlinks — confirm retirement
+## ✅ P2 · Cyrius back-compat symlinks — resolved 2026-12-10
 
-Surfaced in the 1.0.3 (2026-06-15) toolchain bump to **6.2.11**. `base/cyrius.cyml` and `marketplace/cyrius.cyml` still create the v6.0.x back-compat symlinks `cc5 → cycc` and `cyrc → cybs` unconditionally in their install steps, with an inline note to "drop at the 6.1 bump when upstream retires them." We are now two minors past that (6.2.x) but the symlinks were left in place because nothing was confirmed to have retired the legacy consumers. **Action:** check whether the upstream 6.2.x installer still ships these shims and whether any zugot/bazaar recipe still invokes `cc5`/`cyrc`; if not, drop both `ln -sf` lines. The symlinks are harmless until then (the recipe creates them itself, independent of the tarball).
+Dropped `cc5 → cycc` and `cyrc → cybs` at the 6.7.18 bump. Upstream's installer dropped them at 6.1.0, and no
+zugot recipe calls either name.
 
 ## P3 · Tooling / process
 

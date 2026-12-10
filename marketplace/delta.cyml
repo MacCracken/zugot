@@ -15,26 +15,13 @@ release = 1
 arch = "x86_64"
 
 [source]
-local = true
-build_dir = "target/release"
 github_release = "MacCracken/delta"
 release_asset = "delta-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "655d6ab62e11e2862fea13b31ce378052e43c967e23a1cbdb97b7eaca59cba3c"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-    "zlib",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-    "openssl",
-    "zlib",
-]
+runtime = ["glibc", "git"]
+build = []
 
 [marketplace]
 category = "devtools"
@@ -66,18 +53,17 @@ ports = [8070]
 depends_on = []
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 # Install binary
 mkdir -p $PKG/usr/local/bin
-cp target/release/delta-api $PKG/usr/local/bin/delta-server
+install -m755 delta-api $PKG/usr/local/bin/delta-server
 
 # Install config
 mkdir -p $PKG/etc/delta
-cp config/delta.example.toml $PKG/etc/delta/config.toml
+cp delta.example.toml $PKG/etc/delta/config.toml
 
 # Create data directories
 mkdir -p $PKG/var/lib/delta/repos

@@ -17,17 +17,11 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/vidhana"
 release_asset = "vidhana-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "7c7b2834a07699817f9892cf732b52d99db0a88cb664c4d7c61d30671a256a81"
 
 [depends]
-runtime = [
-    "glibc",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-]
+runtime = ["glibc"]
+build = []
 
 [marketplace]
 category = "system"
@@ -61,11 +55,12 @@ ports = [8099]
 depends_on = ["daimon", "hoosh"]
 
 [build]
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 mkdir -p $PKG/usr/local/bin
-cp target/release/vidhana $PKG/usr/local/bin/vidhana
+install -m755 vidhana $PKG/usr/local/bin/vidhana
 
 mkdir -p $PKG/etc/agnos/services
 cat > $PKG/etc/agnos/services/vidhana.toml << 'SVC'

@@ -1,35 +1,38 @@
 # Avatara — Divine archetype overlay for AGNOS
-# Mythological personality templates for AI agents.
+# Divine and mythological figures across 41 traditions, mapped to composable
+# personality profiles for AI agents.
 #
 # Name: Avatara (Sanskrit: incarnation/descent)
-# Bin: avatara
-# Lang: Cyrius (was a Rust crate through 1.x; 2.x is the Cyrius rewrite)
+# Lib: dist/avatara.cyr, and the profile bundle dist/avatara-json.cyr. Consumers take
+#      it as a [deps.avatara] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.x; 2.x is the Cyrius
+#       rewrite)
 #
-# Status: Released — v2.7.2.
+# Status: Released — v2.17.0.
 
 [package]
 name = "avatara"
-version = "2.7.2"
-description = "Avatara — divine archetype overlay"
+version = "2.17.0"
+description = "Avatara — divine archetype engine (personality profiles across traditions)"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/avatara"
-release_asset = "avatara"
-sha256 = "dc5b630710a838dfcd53f376484419ba2797d2dcf0a7e09c3e295afe7909303e"
+release_asset = "avatara-*-src.tar.gz"
+sha256 = "d8d232406cb4743c12edc4b499469d27040dcd94db8f0c4c54622887ca57f9fb"
 
 [depends]
-runtime = ["glibc"]
+runtime = []
 build = []
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["mythology", "archetype", "personality", "ai", "science", "rust"]
+tags = ["mythology", "archetype", "personality", "ai", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -37,11 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (bayan), and takumi's build steps have no network.
 make = ""
 check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-install -Dm755 avatara $PKG/usr/bin/avatara
+mkdir -p $PKG/usr/lib/avatara/dist
+install -m644 dist/* $PKG/usr/lib/avatara/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/avatara/
+cp -r src $PKG/usr/lib/avatara/
 '''
 
 [security]

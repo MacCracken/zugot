@@ -1,35 +1,37 @@
 # Soorat — GPU rendering engine for AGNOS
-# wgpu-based rendering: sprites, meshes, shaders, PBR pipeline, window management.
-# Integrates prakash for physically-based optics math.
+# 2D sprites, 3D PBR meshes, shadows, animation, terrain, text, particles and
+# scientific visualisation, drawn through mabda.
 #
 # Name: Soorat (Arabic/Urdu: image/form, Farsi: face)
-# Lib: soorat = "1.0.0" in Cargo.toml
+# Lib: dist/soorat.cyr, and 13 profile bundles beside it. Consumers take it as a
+#      [deps.soorat] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Stable — v1.0.0.
+# Status: Released — v2.0.1.
 
 [package]
 name = "soorat"
-version = "1.0.0"
+version = "2.0.1"
 description = "Soorat — GPU rendering engine"
 license = "GPL-3.0-only"
-groups = ["library", "rendering", "gpu", "rust"]
+groups = ["library", "rendering", "gpu", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/soorat"
-release_asset = "source"
-sha256 = "b51be88ab33169eb44e80b4b518f07045ebe91d909b792ff16cf0204d23d3b69"
+release_asset = "soorat-*.tar.gz"
+sha256 = "e6127a86943a5811ec0d1371c1a6aef1fee58b2ff3db9f3152aab08e1f333c37"
 
 [depends]
-runtime = ["glibc"]
-build = ["rust"]
+runtime = []
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["rendering", "wgpu", "gpu", "sprites", "shaders", "pbr", "vulkan", "rust"]
+tags = ["rendering", "gpu", "sprites", "meshes", "shaders", "pbr", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -37,13 +39,15 @@ seccomp_mode = "desktop"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/soorat
+mkdir -p $PKG/usr/lib/soorat/dist
+install -m644 dist/* $PKG/usr/lib/soorat/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/soorat/
 cp -r src $PKG/usr/lib/soorat/
-cp Cargo.toml $PKG/usr/lib/soorat/
-cp VERSION $PKG/usr/lib/soorat/
 '''
 
 [security]

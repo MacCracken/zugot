@@ -1,36 +1,38 @@
-# T-RON — Security/MCP integration for the AGNOS ecosystem
-# (Sandbox-aware tool registry; bridges bote MCP dispatch and kavach
-# sandbox policy enforcement.)
+# T-Ron — MCP security monitor for AGNOS
+# Sits between bote and tool handlers: per-agent permissions, rate limiting,
+# payload scanning, anomaly detection, and a libro audit chain.
 #
 # Name: T-RON
-# Bin: t-ron
-# Lang: Cyrius (was a Rust crate through 0.90.x; 2.x is the Cyrius rewrite)
+# Lib: dist/t-ron.cyr. Consumers take it as a [deps.t-ron] git dep; it has no program
+#      of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.26.x; 0.90 is the
+#       Cyrius rewrite)
 #
-# Status: Released — v2.1.6.
+# Status: Released — v2.2.5.
 
 [package]
 name = "t-ron"
-version = "2.1.6"
+version = "2.2.5"
 description = "T-Ron — MCP security monitor (auditing, rate limiting, injection detection, correlation)"
 license = "GPL-3.0-only"
 groups = ["library", "security", "mcp", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/t-ron"
-release_asset = "t-ron-*-x86_64-linux"
-sha256 = "5785bced371761bdcad0b11174c45e1a7649453b114855e99bb5a978e5ff6c93"
+release_asset = "t-ron-*-src.tar.gz"
+sha256 = "3cb123d2af3c078a4abce37edd30440de5c553cb7e09e56422d3c8404300dc79"
 
 [depends]
-runtime = ["glibc"]
+runtime = []
 build = []
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["mcp", "security", "audit", "firewall", "agent", "injection", "rate-limit", "correlation", "safety", "rust"]
+tags = ["mcp", "security", "audit", "firewall", "agent", "injection", "rate-limit", "correlation", "safety", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -38,11 +40,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (sigil, libro, bote-core), and takumi's build steps have no
+# network.
 make = ""
 check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-install -Dm755 t-ron-*-x86_64-linux $PKG/usr/bin/t-ron
+mkdir -p $PKG/usr/lib/t-ron/dist
+install -m644 dist/* $PKG/usr/lib/t-ron/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/t-ron/
+cp -r src $PKG/usr/lib/t-ron/
 '''
 
 [security]

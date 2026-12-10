@@ -1,17 +1,16 @@
 # AGNOS Kernel — sovereign operating system kernel
-# Written in Cyrius. Boots via multiboot1 on QEMU/GRUB.
+# Written in Cyrius. Booted over UEFI by gnoboot, which loads /boot/agnos from the ESP
+# and hands it a boot-info struct (no GRUB, no multiboot1, no `qemu -kernel`).
 #
 # Note: upstream repo is `MacCracken/agnos` (the OS); this recipe is named
-# `agnos-kernel` because it builds/installs just the kernel component.
+# `agnos-kernel` because it installs just the kernel component.
 #
-# Upstream ships both a pre-built x86_64 binary and a source tarball.
-# Recipe builds from source via `cyrius build` (entry kernel/agnos.cyr →
-# build/agnos). The kernel vendors a syscall-free stdlib in kernel/lib/
-# and has no external Cyrius deps, so `cyrius deps` is a no-op.
+# marketplace/agnos-kernel.cyml is the same image for `ark`, installed to
+# /usr/lib/agnos instead of /boot.
 
 [package]
 name = "agnos-kernel"
-version = "1.45.10"
+version = "1.57.19"
 description = "AGNOS — sovereign operating system kernel"
 license = "GPL-3.0-only"
 groups = ["base", "core", "kernel", "tier1"]
@@ -19,27 +18,30 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/agnos/releases/download/1.45.10/agnos-1.45.10-src.tar.gz"
-sha256 = "d14af5662f9274158c6ae1067bf3f94d5a3cd40dda318ebea0ac928cae0754ca"
+url = "https://github.com/MacCracken/agnos/releases/download/1.57.19/agnos-x86_64"
+sha256 = "29c4daef3731e439a63edfcf9504af0b1e900aadbe4ad213e98b4b822f4d13d2"
 patches = []
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = []
 
 [build]
 pre_build = ""
 configure = ""
-make = "cyrius build"
-check = "sh scripts/test.sh"
+# Installs upstream's released kernel image. The source tarball cannot build on its own: it
+# also needs sibling checkouts of kashi and rekha (the console fonts), which
+# scripts/build.sh otherwise clones, and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-install -Dm644 build/agnos $PKG/boot/agnos
+install -Dm644 agnos-x86_64 $PKG/boot/agnos
 '''
 post_install = ""
 
 [security]
 # Kernel binary — userspace hardening flags (PIE, RELRO, fortify, ...) do
-# not apply to a freestanding multiboot1 ELF. Left empty by design.
+# not apply to a freestanding ELF64 image. Left empty by design.
 hardening = []
 cflags = ""
 ldflags = ""

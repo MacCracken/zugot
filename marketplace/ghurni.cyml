@@ -1,34 +1,37 @@
 # Ghurni — Mechanical sound engine for AGNOS
-# Mechanical, industrial, and machine audio synthesis.
+# Engines, gears, motors, turbines, clocks, transmissions and chain drives,
+# synthesized from RPM.
 #
 # Name: Ghurni (Bengali: whirl/rotation)
-# Lib: ghurni = "1.0.0" in Cargo.toml
+# Lib: dist/ghurni.cyr. Consumers take it as a [deps.ghurni] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.0.0; 2.x is the port)
 #
-# Status: Released — v1.0.0.
+# Status: Released — v2.8.0.
 
 [package]
 name = "ghurni"
-version = "1.0.0"
+version = "2.8.0"
 description = "Ghurni — mechanical sound engine"
 license = "GPL-3.0-only"
-groups = ["library", "media", "rust"]
+groups = ["library", "media", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/ghurni"
-release_asset = "source"
-sha256 = "fd17e1fe28b3c7bb305ae7e08c96419ad0efcfe285246af6b54d811f42ba863e"
+release_asset = "ghurni-*.tar.gz"
+sha256 = "c97da523e3e8ddd060bdaa7780c2cbfadae5209994ffcdc08c7f4af113fbb0af"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["sound", "mechanical", "machine", "audio", "synthesis", "rust"]
+tags = ["sound", "mechanical", "machine", "audio", "synthesis", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (naad, hisab, goonj), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/ghurni
+mkdir -p $PKG/usr/lib/ghurni/dist
+install -m644 dist/* $PKG/usr/lib/ghurni/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/ghurni/
 cp -r src $PKG/usr/lib/ghurni/
-cp Cargo.toml $PKG/usr/lib/ghurni/
-cp VERSION $PKG/usr/lib/ghurni/
 '''
 
 [security]

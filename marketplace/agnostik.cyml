@@ -1,16 +1,18 @@
 # Agnostik — shared types and domain primitives for AGNOS
 # Core type vocabulary: agent identity, sandbox config, security policies,
 # telemetry, LLM types, audit chains, and error handling.
-# Consumed via `[deps.agnostik]` git deps in downstream cyrius.cyml.
 #
 # Name: Agnostik (agnostic — OS-agnostic shared types)
-# Lang: Cyrius (was a Rust crate through 0.96.x; 1.x is the Cyrius rewrite)
+# Lib: dist/agnostik.cyr. Consumers take it as a [deps.agnostik] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.90.x; 0.95 is the
+#       Cyrius rewrite)
 #
-# Status: Released — v1.3.1.
+# Status: Released — v2.0.0.
 
 [package]
 name = "agnostik"
-version = "1.3.1"
+version = "2.0.0"
 description = "Agnostik — shared types and domain primitives for AGNOS"
 license = "GPL-3.0-only"
 groups = ["library", "types", "cyrius"]
@@ -20,7 +22,7 @@ arch = "any"
 [source]
 github_release = "MacCracken/agnostik"
 release_asset = "agnostik-*-src.tar.gz"
-sha256 = "0772c08593f9448365cb01c3584d5e43bc6ffab2f98aa327b84c3d141ac334ae"
+sha256 = "3ae710a6938b2ab6854183338ab640017c7d36a091723d9850c5431ab705cbac"
 
 [depends]
 runtime = []
@@ -30,7 +32,7 @@ build = ["cyrius"]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["types", "agent", "sandbox", "security", "telemetry", "audit", "llm", "rust"]
+tags = ["types", "agent", "sandbox", "security", "telemetry", "audit", "llm", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -38,14 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/agnostik
-[ -f cyrius.cyml ] && cp cyrius.cyml $PKG/usr/lib/agnostik/
-[ -f VERSION ]     && cp VERSION     $PKG/usr/lib/agnostik/
-[ -d src ]         && cp -r src      $PKG/usr/lib/agnostik/
-[ -d dist ]        && cp -r dist     $PKG/usr/lib/agnostik/
+mkdir -p $PKG/usr/lib/agnostik/dist
+install -m644 dist/* $PKG/usr/lib/agnostik/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/agnostik/
+cp -r src $PKG/usr/lib/agnostik/
 '''
 
 [security]

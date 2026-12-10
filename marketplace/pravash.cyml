@@ -1,34 +1,37 @@
 # Pravash — Fluid dynamics simulation for AGNOS
-# SPH, Euler/Navier-Stokes, shallow water, buoyancy, vortex dynamics.
+# SPH, Euler/Navier-Stokes grids, shallow water, buoyancy, vortices, VOF,
+# phase field, FLIP/APIC coupling, MPM.
 #
 # Name: Pravash (Sanskrit: journey, flow)
-# Lib: pravash = "1.2.0" in Cargo.toml
+# Lib: dist/pravash.cyr. Consumers take it as a [deps.pravash] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.3.0; 2.x is the port)
 #
-# Status: Stable — v1.2.0.
+# Status: Released — v2.0.1.
 
 [package]
 name = "pravash"
-version = "1.2.0"
+version = "2.0.1"
 description = "Pravash — Fluid dynamics simulation"
 license = "GPL-3.0-only"
-groups = ["library", "physics", "simulation", "rust"]
+groups = ["library", "physics", "simulation", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/pravash"
-release_asset = "source"
-sha256 = "30c0eb68e7468cbf116f7c5f46f8abdc2460a397215342d9356591548c2f0c51"
+release_asset = "pravash-*.tar.gz"
+sha256 = "316ff19dd65064addedd1d14b5c2bb7e3755e631cb7718d7e02c3998261e1ea5"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["fluid", "simulation", "sph", "navier-stokes", "water", "physics", "rust"]
+tags = ["fluid", "simulation", "sph", "navier-stokes", "water", "physics", "cyrius"]
 min_agnos_version = "2026.3.23"
 
 [marketplace.sandbox]
@@ -36,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/pravash
+mkdir -p $PKG/usr/lib/pravash/dist
+install -m644 dist/* $PKG/usr/lib/pravash/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/pravash/
 cp -r src $PKG/usr/lib/pravash/
-cp Cargo.toml $PKG/usr/lib/pravash/
-cp VERSION $PKG/usr/lib/pravash/
 '''
 
 [security]

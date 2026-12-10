@@ -2,14 +2,15 @@
 # Raster/vector image editing with generative AI.
 # Cargo workspace: Rust + GPU compute.
 #
-# Status: Released — 2026.3.18 (linux amd64 + arm64, SBOM + SHA256).
+# Status: Released — 2026.3.23. ⚠ Its VERSION and its assets still say 2026.3.18, and
+# they hold only the MCP server (rasa-mcp).
 # Source: https://github.com/MacCracken/rasa
 
 [package]
 name = "rasa"
 version = "2026.3.23"
 description = "Rasa — AI-Native Image Editor & Design Tool"
-license = "GPL-3.0-only"
+license = "AGPL-3.0-only"
 groups = ["creative", "graphics"]
 release = 1
 arch = "x86_64"
@@ -17,30 +18,11 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/rasa"
 release_asset = "rasa-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "77eaddace737cce6c7215d52e4ca6bb33242199ef8e19e3ddb979d335554f1f7"
 
 [depends]
-runtime = [
-    "glibc",
-    "cairo",
-    "pixman",
-    "libpng",
-    "libjpeg-turbo",
-    "vulkan-loader",
-    "mesa",
-    "sqlite",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-    "cairo",
-    "pixman",
-    "vulkan-headers",
-    "mesa",
-    "sqlite",
-]
+runtime = ["glibc"]
+build = []
 
 [marketplace]
 category = "creative/graphics"
@@ -74,31 +56,17 @@ ports = []
 depends_on = []
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
-# Install binary
+# The release holds the MCP server only. The editor itself (`rasa`) is not in it, so
+# there is no desktop entry either.
 mkdir -p $PKG/usr/local/bin
-cp target/release/rasa $PKG/usr/local/bin/rasa
+install -m755 rasa-mcp $PKG/usr/local/bin/rasa-mcp
 
-# Create data directory
 mkdir -p $PKG/usr/share/rasa
-
-# Desktop entry
-mkdir -p $PKG/usr/share/applications
-cat > $PKG/usr/share/applications/rasa.desktop << 'DSKEOF'
-[Desktop Entry]
-Name=Rasa
-Comment=AI-Native Image Editor & Design Tool
-Exec=/usr/local/bin/rasa
-Icon=rasa
-Type=Application
-Categories=Graphics;2DGraphics;RasterGraphics;
-MimeType=image/png;image/jpeg;image/svg+xml;image/webp;
-Keywords=image;editor;ai;creative;design;graphics;
-DSKEOF
+install -m644 rasa.example.toml $PKG/usr/share/rasa/rasa.example.toml
 '''
 post_install = ""
 

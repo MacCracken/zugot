@@ -3,12 +3,12 @@
 # enterprise security, and real-time dashboard. Rust backend; Cyrius
 # port pending (→ v1). Installs the upstream prebuilt signed binary.
 #
-# Status: Released — v0.5.3. Feature-complete flagship AI agent platform.
+# Status: Released — v0.5.5. Feature-complete flagship AI agent platform.
 # Already uses ghcr.io/maccracken/agnosticos:latest as Docker base.
 
 [package]
 name = "secureyeoman"
-version = "0.5.3"
+version = "0.5.5"
 description = "SecureYeoman — Sovereign AI agent platform with multi-agent orchestration"
 license = "AGPL-3.0-only"
 groups = ["server", "ai", "agents"]
@@ -18,18 +18,13 @@ arch = "x86_64"
 [source]
 # Upstream ships a prebuilt signed binary (.sig + .cert) per platform,
 # built by GitHub Actions CI. Installed directly — no source build.
-# Release: https://github.com/MacCracken/SecureYeoman/releases
-github_release = "MacCracken/SecureYeoman"
-release_asset = "secureyeoman-0.5.3-linux-x64"
-sha256 = "678c05766a3efbdc64f672fef25d4c1472eaedfd8e7bcd5032df502532de25a4"
+# Release: https://github.com/MacCracken/secureyeoman/releases
+github_release = "MacCracken/secureyeoman"
+release_asset = "secureyeoman-0.5.5-linux-x64"
+sha256 = "76ac2a4c322044f4a517cb01642304da18c0071e8e1359f97c0e1c6a6bfd5112"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-    "sqlite",
-    "zlib",
-]
+runtime = ["glibc"]
 build = []  # prebuilt binary — no build toolchain required
 
 [marketplace]
@@ -119,7 +114,7 @@ check = ""
 install = '''
 # Install the prebuilt signed binary
 mkdir -p $PKG/usr/lib/secureyeoman/bin
-install -Dm755 secureyeoman-0.5.3-linux-x64 $PKG/usr/lib/secureyeoman/bin/secureyeoman
+install -Dm755 secureyeoman-0.5.5-linux-x64 $PKG/usr/lib/secureyeoman/bin/secureyeoman
 
 # Symlink into PATH
 mkdir -p $PKG/usr/bin
@@ -133,7 +128,7 @@ cat > $PKG/usr/share/applications/secureyeoman.desktop << 'EOF'
 Name=SecureYeoman
 Comment=Sovereign AI agent platform
 GenericName=AI Platform
-Exec=secureyeoman --serve
+Exec=secureyeoman start
 Icon=secureyeoman
 Terminal=false
 Type=Application
@@ -152,7 +147,7 @@ Wants=agnos-llm-gateway.service agnos-agent-runtime.service
 
 [Service]
 Type=simple
-ExecStart=/usr/lib/secureyeoman/bin/secureyeoman --serve
+ExecStart=/usr/lib/secureyeoman/bin/secureyeoman start
 Environment=AGNOS_GATEWAY_URL=http://127.0.0.1:8088
 Environment=AGNOS_RUNTIME_URL=http://127.0.0.1:8090
 Environment=SECUREYEOMAN_DATA_DIR=%h/.local/share/secureyeoman

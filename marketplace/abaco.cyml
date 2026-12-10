@@ -1,62 +1,55 @@
-# Abaco — AI-native calculator & unit converter for AGNOS
-# Natural language math, unit conversion, currency conversion.
-# Italian/Spanish: abacus.
+# Abaco — Math engine for AGNOS
+# Expression evaluation, unit conversion, number theory, DSP primitives and
+# natural-language math parsing. A backend: calculators, CLIs and MCP bridges
+# are separate projects that consume it.
 #
-# Name: Abaco
-# Bin: abaco
-# Lang: Cyrius (was Rust; 2.x is the Cyrius rewrite)
+# Name: Abaco (Italian/Spanish: abacus)
+# Lib: dist/abaco.cyr. Consumers take it as a [deps.abaco] git dep; it has no program
+#      of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was Rust through 1.1.x; 2.x is the Cyrius
+#       rewrite)
 #
-# Status: Released — v2.3.0.
+# Status: Released — v2.8.0.
 
 [package]
 name = "abaco"
-version = "2.3.0"
-description = "Abaco — AI-native calculator & unit converter for AGNOS"
+version = "2.8.0"
+description = "Abaco — math engine (expression evaluation, unit conversion, number theory, DSP math)"
 license = "GPL-3.0-only"
-groups = ["desktops", "tools"]
+groups = ["library", "math", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/abaco"
 release_asset = "abaco-*-src.tar.gz"
-sha256 = "5951277ce6df71c59909038ecc6c789de7191ac779b6f8a38be91fd427379a99"
+sha256 = "d6d809e9804cbfa2f6c04f2b6cc2b371d9e00f0e6c145f39cc5d2924554d690b"
 
 [depends]
-runtime = ["glibc"]
+runtime = []
 build = ["cyrius"]
 
 [marketplace]
-category = "desktop"
+category = "library"
 runtime = "native-binary"
-publisher = "Abaco"
-tags = ["calculator", "math", "units", "conversion", "currency", "ai"]
+publisher = "AGNOS"
+tags = ["math", "expression", "units", "conversion", "number-theory", "dsp", "cyrius"]
 min_agnos_version = "2026.3.15"
 
 [marketplace.sandbox]
 seccomp_mode = "basic"
-network_access = true
-data_dir = "~/.local/share/abaco/"
-
-[[marketplace.sandbox.landlock]]
-path = "~/.local/share/abaco/"
-access = "rw"
-
-[[marketplace.sandbox.landlock]]
-path = "/tmp/abaco/"
-access = "rw"
-
-[marketplace.sandbox.network]
-# Currency rates via hoosh
-allowed = ["127.0.0.1:8088"]
+network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/abaco $PKG/usr/bin/abaco
-chmod +x $PKG/usr/bin/abaco
+mkdir -p $PKG/usr/lib/abaco/dist
+install -m644 dist/* $PKG/usr/lib/abaco/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/abaco/
+cp -r src $PKG/usr/lib/abaco/
 '''
 
 [security]

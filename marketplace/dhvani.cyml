@@ -1,38 +1,37 @@
 # Dhvani — Core audio engine for the AGNOS creative suite
-# Buffers, DSP, resampling, mixing, analysis, transport clock, PipeWire capture.
-# Eliminates duplicate audio implementations across shruti, jalwa, and aethersafta.
+# Buffers, DSP, resampling, mixing, analysis, synthesis, MIDI and device I/O
+# (ALSA PCM through vani, no FFI).
 #
 # Name: Dhvani (Sanskrit: ध्वनि — sound, tone, resonance)
-# Lib: dhvani = "1.1.0" in Cargo.toml
+# Lib: dist/dhvani.cyr. Consumers take it as a [deps.dhvani] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Stable — v1.0.0 on crates.io.
+# Status: Released — v2.11.3.
 
 [package]
 name = "dhvani"
-version = "1.1.0"
-description = "Dhvani — Core audio engine (buffers, DSP, mixing, analysis, clock)"
+version = "2.11.3"
+description = "Dhvani — core audio engine (buffers, DSP, mixing, analysis, synthesis, device I/O)"
 license = "GPL-3.0-only"
-groups = ["library", "audio", "rust"]
+groups = ["library", "audio", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-crates_io = "dhvani"
 github_release = "MacCracken/dhvani"
-release_asset = "source"
-sha256 = "27a258e8ba16d0a29dbc1e3563610f6e6be9959d7c7f036c846490422dddc763"
+release_asset = "dhvani-*.tar.gz"
+sha256 = "98dc5549b08a3a533855baa9d347990d5e68efd5a0a9c16435a12a518e45453b"
 
 [depends]
 runtime = []
-build = [
-    "rust",
-]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["audio", "dsp", "mixing", "resampling", "analysis", "pipewire", "clock", "synthesis", "midi", "rust"]
+tags = ["audio", "dsp", "mixing", "resampling", "analysis", "alsa", "synthesis", "midi", "cyrius"]
 min_agnos_version = "2026.3.20"
 
 [marketplace.sandbox]
@@ -40,16 +39,17 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (abaco, sakshi, hisab, goonj, naad, sankoch, shravan, svara,
+# nidhi, ghurni, garjan, prani, varna, shabdakosh, shabda, patra, yukti, vani), and
+# takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-# Library crate — consumers add to Cargo.toml:
-#   dhvani = "1.0.0"
-# Install source for offline/air-gapped Cargo builds.
-mkdir -p $PKG/usr/lib/dhvani
+mkdir -p $PKG/usr/lib/dhvani/dist
+install -m644 dist/* $PKG/usr/lib/dhvani/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/dhvani/
 cp -r src $PKG/usr/lib/dhvani/
-cp Cargo.toml $PKG/usr/lib/dhvani/
-cp VERSION $PKG/usr/lib/dhvani/
 '''
 
 [security]

@@ -21,9 +21,9 @@ Zugot is consumed by:
 ```
 zugot/
 ├── VERSION                       — 1.0.7
-├── base/                         — 165 recipes (toolchain, kernel, core libs, build tools, crypto, auth)
+├── base/                         — 173 recipes (toolchain, kernel, core libs, build tools, crypto, auth)
 ├── desktops/                     — 196 recipes (Wayland, GTK/Qt, fonts, A/V codecs, Hyprland, XFCE, X11 libs)
-├── marketplace/                  — 112 recipes (AGNOS-native MacCracken/* packages)
+├── marketplace/                  — 111 recipes (AGNOS-native MacCracken/* packages)
 ├── ai/                           —  32 recipes (CUDA, ONNX, PyTorch, container runtimes)
 ├── edge/                         —  31 recipes (fleet, IoT, minimal profile)
 ├── network/                      —  10 recipes (nftables, iproute2, wireless, VPN)
@@ -33,7 +33,7 @@ zugot/
 ├── sandbox/                      —   3 recipes (AGNOS sandbox images)
 ├── bazaar/                       — community recipes (cross-referenced via separate repo)
 │
-├── build-order.txt               — 225 packages in dependency order (base + desktops)
+├── build-order.txt               — 234 packages in dependency order (base + desktops)
 │
 ├── scripts/validate_recipes.py   — recipe validator (parse, naming, SHA, dep resolution)
 ├── .github/workflows/            — CI (validate-recipes runs on every push/PR)
@@ -106,9 +106,9 @@ network_access = false
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **base** | 165 | GCC 15.2, Rust 1.95, Linux 6.6.134 LTS, glibc 2.43, crypto, auth, build tools, compression, archive, init |
+| **base** | 173 | GCC 15.2, Rust 1.95, Linux 6.6.134 LTS, glibc 2.43, crypto, auth, build tools, compression, archive, init |
 | **desktops** | 196 | Mesa, Wayland, PipeWire, GTK3/4, Qt6 stack, X11 libs, A/V codecs, Hyprland support, XFCE, fonts |
-| **marketplace** | 112 | AGNOS-native `MacCracken/*` packages (cyrius, agnos-kernel, gnoboot, ifran, etc.) |
+| **marketplace** | 111 | AGNOS-native `MacCracken/*` packages (cyrius, agnos-kernel, gnoboot, ifran, etc.) |
 | **ai** | 32 | CUDA, ONNX, PyTorch, whisper.cpp, llama.cpp, vllm, container runtimes (containerd, runc, fuse-overlayfs) |
 | **edge** | 31 | Minimal profile, fleet agents, ESP32, IoT, hardened kernel |
 | **network** | 10 | nftables, iproute2, iptables, wireless tools, dhcpcd, OpenSSH, rsync |
@@ -117,7 +117,7 @@ network_access = false
 | **database** | 3 | postgresql17, redis7, pgvector |
 | **sandbox** | 3 | Hardened AGNOS sandbox images (sy-agnos family) |
 
-Total: **564 recipes** as of 1.0.7.
+Total: **571 recipes**. 1.0.7 shipped 564; after it `marketplace/murti` was removed and eight `base/` tools were added.
 
 ## Naming Conventions
 
@@ -133,7 +133,7 @@ Bazaar contributors should cross-check against the zugot naming rules above (and
 
 ## Build Order
 
-`build-order.txt` contains 225 packages in dependency-sorted order for building the complete base + desktops system from source. This is the self-hosting critical path — AGNOS builds AGNOS using these recipes in this order.
+`build-order.txt` contains 234 packages in dependency-sorted order for building the complete base + desktops system from source. This is the self-hosting critical path — AGNOS builds AGNOS using these recipes in this order.
 
 ## Recipe Rules
 

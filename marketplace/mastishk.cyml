@@ -1,34 +1,37 @@
 # Mastishk — Neuroscience engine for AGNOS
-# Neurotransmitters, sleep cycles, HPA axis, DMN, chronobiology.
+# Neurotransmitters, receptors, pharmacology, neural circuits, spiking networks,
+# sleep, HPA axis, default mode network, chronobiology.
 #
 # Name: Mastishk (Hindi: brain)
-# Lib: mastishk = "1.1.0" in Cargo.toml
+# Lib: dist/mastishk.cyr, and the profile bundle dist/mastishk-biochemistry.cyr.
+#      Consumers take it as a [deps.mastishk] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.3.0; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.0.2.
 
 [package]
 name = "mastishk"
-version = "1.1.0"
+version = "2.0.2"
 description = "Mastishk — neuroscience engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/mastishk"
-release_asset = "source"
-sha256 = "2b7674df98a8bf04bf72abe79803970c55d6bc84511e45c80847295d257e3ba7"
+release_asset = "mastishk-*.tar.gz"
+sha256 = "50233a66492b8209aeef36b70c198c5f3f7b0d3de08e9da8f9e6669ac9611577"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["neuroscience", "brain", "neurotransmitter", "chronobiology", "science", "rust"]
+tags = ["neuroscience", "brain", "neurotransmitter", "chronobiology", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/mastishk
+mkdir -p $PKG/usr/lib/mastishk/dist
+install -m644 dist/* $PKG/usr/lib/mastishk/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/mastishk/
 cp -r src $PKG/usr/lib/mastishk/
-cp Cargo.toml $PKG/usr/lib/mastishk/
-cp VERSION $PKG/usr/lib/mastishk/
 '''
 
 [security]

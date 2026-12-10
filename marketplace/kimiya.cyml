@@ -1,34 +1,37 @@
 # Kimiya — Chemistry engine for AGNOS
-# Elements, molecules, reactions, kinetics, gas laws, thermochemistry.
+# Elements, molecules, stoichiometry, thermochemistry, gases, solutions,
+# electrochemistry, kinetics, spectroscopy and nuclear chemistry.
 #
 # Name: Kimiya (Arabic: alchemy — root of "chemistry")
-# Lib: kimiya = "1.1.1" in Cargo.toml
+# Lib: dist/kimiya.cyr. Consumers take it as a [deps.kimiya] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Stable — v1.1.1. 36 elements, electrochemistry, thermochemical data.
+# Status: Released — v2.0.2.
 
 [package]
 name = "kimiya"
-version = "1.1.1"
+version = "2.0.2"
 description = "Kimiya — Chemistry engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/kimiya"
-release_asset = "source"
-sha256 = "979d93bfb736fd7b9e1974bc349d75ee668cf8b23f2b92ba6c9b11a3f95a3f76"
+release_asset = "kimiya-*.tar.gz"
+sha256 = "c42c5553fae5c0236b0f831aad3f9f51663972d1777d039adce67d43b409326b"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["chemistry", "elements", "reactions", "molecular", "science", "rust"]
+tags = ["chemistry", "elements", "reactions", "molecular", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/kimiya
+mkdir -p $PKG/usr/lib/kimiya/dist
+install -m644 dist/* $PKG/usr/lib/kimiya/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/kimiya/
 cp -r src $PKG/usr/lib/kimiya/
-cp Cargo.toml $PKG/usr/lib/kimiya/
-cp VERSION $PKG/usr/lib/kimiya/
 '''
 
 [security]

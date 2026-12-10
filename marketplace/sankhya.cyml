@@ -1,34 +1,36 @@
 # Sankhya — Ancient mathematical systems for AGNOS
-# Historical math systems, number theory, ancient algorithms.
+# Ancient mathematical systems, historical calendars, archaeoastronomy.
 #
 # Name: Sankhya (Sanskrit: number/enumeration)
-# Lib: sankhya = "2.0.0" in Cargo.toml
+# Lib: dist/sankhya.cyr. Consumers take it as a [deps.sankhya] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 2.0.0; 3.x is the port)
 #
-# Status: Released — v2.0.0.
+# Status: Released — v3.4.0.
 
 [package]
 name = "sankhya"
-version = "2.0.0"
+version = "3.4.0"
 description = "Sankhya — ancient mathematical systems"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/sankhya"
-release_asset = "source"
-sha256 = "05d177658754ed1a8e0aa496f8175a3e20ee3f9426d497b7c9fe47ba2978b4d3"
+release_asset = "sankhya-*-src.tar.gz"
+sha256 = "9b020119cc60292e4364d490ef4cde028909fd987c5a99c865baf71f9d69dbed"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["mathematics", "ancient", "number-theory", "history", "science", "rust"]
+tags = ["mathematics", "ancient", "number-theory", "history", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (varna, itihas, avatara), and takumi's build steps have no
+# network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/sankhya
+mkdir -p $PKG/usr/lib/sankhya/dist
+install -m644 dist/* $PKG/usr/lib/sankhya/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/sankhya/
 cp -r src $PKG/usr/lib/sankhya/
-cp Cargo.toml $PKG/usr/lib/sankhya/
-cp VERSION $PKG/usr/lib/sankhya/
 '''
 
 [security]

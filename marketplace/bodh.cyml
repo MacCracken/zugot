@@ -1,34 +1,36 @@
 # Bodh — Psychology engine for AGNOS
-# Cognition, perception, learning models.
+# Cognition, perception, learning and decision-making models.
 #
 # Name: Bodh (Sanskrit: awareness/understanding)
-# Lib: bodh = "1.0.0" in Cargo.toml
+# Lib: dist/bodh.cyr. Consumers take it as a [deps.bodh] git dep; it has no program of
+#      its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.0.0.
+# Status: Released — v2.0.2.
 
 [package]
 name = "bodh"
-version = "1.0.0"
+version = "2.0.2"
 description = "Bodh — psychology engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/bodh"
-release_asset = "source"
-sha256 = "6e2ed6a1835cf43742e4eeac0e120bccf4c3c3c033009ba27e8fa931712de3b4"
+release_asset = "bodh-*.tar.gz"
+sha256 = "35373e3a0af1d5edf9265cc4aa596a1f1cb0b8b9ad6d55ac0e2903f42edf4fb5"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["psychology", "cognition", "perception", "learning", "science", "rust"]
+tags = ["psychology", "cognition", "perception", "learning", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/bodh
+mkdir -p $PKG/usr/lib/bodh/dist
+install -m644 dist/* $PKG/usr/lib/bodh/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/bodh/
 cp -r src $PKG/usr/lib/bodh/
-cp Cargo.toml $PKG/usr/lib/bodh/
-cp VERSION $PKG/usr/lib/bodh/
 '''
 
 [security]

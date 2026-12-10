@@ -1,90 +1,71 @@
 # Jalwa — AI-native media player for AGNOS
-# Audio + video playback built on the Tarang media framework.
-# Pure Rust audio decoding (symphonia), AI recommendations, smart playlists,
-# library management, transcription routing via hoosh.
+# Audio library, search, smart playlists, playback with EQ and loudness
+# normalization, a terminal UI, a Wayland GUI, recommendations, and an MCP server.
+# Plays WAV, FLAC and MP3. Video is not ported yet.
 #
 # Name: Jalwa (Persian: manifestation/display)
-# Status: Released — 2026.3.20 (linux amd64 + arm64). Now uses tarang + dhvani crates.
+# Bin: jalwa (scan, play, info, search, library, tui, gui, mcp)
+# Lang: Cyrius (was Rust through 2026.3.22; 1.x is the port). ⚠ The version line
+#       restarted with the port, so 1.5.2 is newer than 2026.3.22.
+#
+# Status: Released — v1.5.2.
 
 [package]
 name = "jalwa"
-version = "2026.3.22"
+version = "1.5.2"
 description = "Jalwa — AI-native media player"
 license = "GPL-3.0-only"
-groups = ["desktops", "media", "rust"]
+groups = ["desktops", "media", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
 github_release = "MacCracken/jalwa"
-release_asset = "jalwa-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+release_asset = "jalwa"
+sha256 = "6de7f26c0ed94d1c7136028134108bd5d07d8ff26dd8f2779140a15407cb84e5"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-    "zlib",
-    "pipewire",
-    "alsa-lib",
-]
-build = [
-    "rust",
-    "openssl",
-    "zlib",
-]
+# The binary is static: it plays through /dev/snd itself and speaks Wayland itself.
+runtime = []
+build = []
 
 [marketplace]
 category = "media-player"
 runtime = "native-binary"
 publisher = "Jalwa"
-tags = ["media", "audio", "video", "player", "music", "ai", "rust", "tarang"]
+tags = ["media", "audio", "player", "music", "ai", "mcp", "cyrius"]
 min_agnos_version = "2026.3.18"
 
 [marketplace.sandbox]
 seccomp_mode = "desktop"
 network_access = false
-data_dir = "~/.jalwa/"
+data_dir = "~/.local/share/jalwa/"
 
 [[marketplace.sandbox.landlock]]
-path = "~/.jalwa/"
+path = "~/.local/share/jalwa/"
 access = "rw"
-
-[[marketplace.sandbox.landlock]]
-path = "/tmp"
-access = "rw"
-
-# Read access to common media directories
+# Read access to the music library
 [[marketplace.sandbox.landlock]]
 path = "~/Music"
 access = "ro"
-
+# ALSA PCM output
 [[marketplace.sandbox.landlock]]
-path = "~/Videos"
-access = "ro"
-
-# PipeWire audio output
+path = "/dev/snd"
+access = "rw"
+# The Wayland socket
 [[marketplace.sandbox.landlock]]
 path = "/run/user"
 access = "rw"
-
 # IPC with daimon + hoosh
 [[marketplace.sandbox.landlock]]
 path = "/run/agnos/"
 access = "rw"
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release"
-check = "cargo test"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/jalwa/bin
-cp target/release/jalwa $PKG/usr/lib/jalwa/bin/jalwa
-chmod +x $PKG/usr/lib/jalwa/bin/jalwa
-
-mkdir -p $PKG/usr/bin
-ln -sf /usr/lib/jalwa/bin/jalwa $PKG/usr/bin/jalwa
+install -Dm755 jalwa $PKG/usr/bin/jalwa
 
 mkdir -p $PKG/usr/share/applications
 cat > $PKG/usr/share/applications/jalwa.desktop << 'EOF'
@@ -92,12 +73,11 @@ cat > $PKG/usr/share/applications/jalwa.desktop << 'EOF'
 Name=Jalwa
 Comment=AI-native media player
 GenericName=Media Player
-Exec=jalwa play %f
+Exec=jalwa gui
 Icon=jalwa
 Terminal=false
 Type=Application
-Categories=AudioVideo;Audio;Video;Player;
-MimeType=audio/mpeg;audio/flac;audio/ogg;audio/wav;audio/aac;audio/opus;video/mp4;video/x-matroska;video/webm;video/avi;
+Categories=AudioVideo;Audio;Player;
 StartupNotify=true
 StartupWMClass=jalwa
 EOF

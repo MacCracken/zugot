@@ -1,28 +1,31 @@
 # Nous — Package resolver for AGNOS
-# Dependency resolution for system, marketplace, and community packages.
+# Works out where a package comes from, resolves its dependencies and returns a
+# plan. ark compiles it in and does the installing.
 #
 # Name: Nous (Greek: νοῦς — mind, intellect)
-# Bin: nous
-# Lang: Cyrius (was a Rust crate through 0.x; 1.x is the Cyrius rewrite)
+# Lib: dist/nous.cyr. Consumers take it as a [deps.nous] git dep; it has no program of
+#      its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate at 0.1.x; 0.3 is the Cyrius
+#       rewrite)
 #
-# Status: Released — v1.2.6.
+# Status: Released — v1.7.4.
 
 [package]
 name = "nous"
-version = "1.2.6"
-description = "Nous — package resolver for AGNOS (system, marketplace, community)"
+version = "1.7.4"
+description = "Nous — package resolver for AGNOS (system, marketplace, Flutter)"
 license = "GPL-3.0-only"
 groups = ["library", "package-management", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/nous"
-release_asset = "nous-1.2.6-x86_64-linux"
-sha256 = "dec324f0a95250b18381f3c29c53c3761261c1a2af633efac61728d9ba4581fa"
+release_asset = "nous-*-src.tar.gz"
+sha256 = "d0f497f04ca79dc2652961022f2101884310e560138c634a7dc2f40711a4d33c"
 
 [depends]
-runtime = ["glibc"]
+runtime = []
 build = []
 
 [marketplace]
@@ -37,18 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (bayan), and takumi's build steps have no network.
 make = ""
 check = ""
 install = '''
-# 1.2.x ships a bare prebuilt binary asset (nous-<version>-x86_64-linux),
-# not a tarball. Locate it by glob; fall back to a plain `nous`.
-mkdir -p $PKG/usr/bin
-BIN=$(find . -maxdepth 1 -type f -name 'nous-*-x86_64-linux' | head -1)
-if [ -n "$BIN" ]; then
-    install -Dm755 "$BIN" $PKG/usr/bin/nous
-elif [ -f nous ]; then
-    install -Dm755 nous $PKG/usr/bin/nous
-fi
+mkdir -p $PKG/usr/lib/nous/dist
+install -m644 dist/* $PKG/usr/lib/nous/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/nous/
+cp -r src $PKG/usr/lib/nous/
 '''
 
 [security]

@@ -1,16 +1,16 @@
 # Yukti — Device abstraction layer for AGNOS
 # USB storage, optical drives, block devices, GPU, network, udev hotplug,
-# mount/eject. Released as a library + introspection CLI.
+# mount/eject. A library (dist/yukti.cyr, dist/yukti-core.cyr) and a small CLI.
 #
 # Name: Yukti (Sanskrit: device, instrument, machine)
-# Bin: yukti (device introspection CLI)
-# Lang: Cyrius (was a Rust crate through 1.2.x; 2.x is the Cyrius rewrite)
+# Bin: yukti (prints the device table)
+# Lang: Cyrius (was a Rust crate through 0.25.x; 1.0 is the Cyrius rewrite)
 #
-# Status: Released — v2.2.5.
+# Status: Released — v2.5.0.
 
 [package]
 name = "yukti"
-version = "2.2.5"
+version = "2.5.0"
 description = "Yukti — Device abstraction layer"
 license = "GPL-3.0-only"
 groups = ["library", "hardware", "cyrius"]
@@ -20,17 +20,17 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/yukti"
 release_asset = "yukti-*-src.tar.gz"
-sha256 = "5ded3ea4d20649ce068e6437504c9c099d9e68df1194e641901f5ce5932888d1"
+sha256 = "83aab2dfc39e71805b290e9015004165382a1319147d0defccbc5f03ada56743"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = ["cyrius"]
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["device", "usb", "optical", "udev", "hotplug", "mount", "hardware", "rust"]
+tags = ["device", "usb", "optical", "udev", "hotplug", "mount", "hardware", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -38,12 +38,17 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Upstream's release command. It needs no git dep, so it runs offline, and it gives the
+# same bytes as the released yukti-2.5.0-x86_64-linux.
+make = "cyrius deps && cyrius distlib --all && CYRIUS_DCE=1 cyrius build src/main.cyr build/yukti"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/yukti $PKG/usr/bin/yukti
-chmod +x $PKG/usr/bin/yukti
+install -Dm755 build/yukti $PKG/usr/bin/yukti
+
+mkdir -p $PKG/usr/lib/yukti/dist
+install -m644 dist/* $PKG/usr/lib/yukti/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/yukti/
+cp -r src $PKG/usr/lib/yukti/
 '''
 
 [security]

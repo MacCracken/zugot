@@ -1,0 +1,43 @@
+# Kii — image to terminal-art converter
+# Shows PNG, baseline JPEG, BMP and GIF (first frame) in a terminal, as coloured blocks or
+# ASCII, or through the iTerm2, kitty and Sixel protocols.
+#
+# Name: Kii (Hawaiian: image, likeness)
+# Written in Cyrius. Recipe installs the released static binary: `cyrius build` clones
+# the git deps (darshana, cmdit, chitra), and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release also ships an AGNOS build, kii-2.7.0-x86_64-agnos.
+
+[package]
+name = "kii"
+version = "2.7.0"
+description = "Kii — image to ANSI/ASCII-art converter for the terminal"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/kii/releases/download/2.7.0/kii-2.7.0-x86_64-linux"
+sha256 = "eb339ca9003e1ea0fee5cba673f0ab3d4a5336400130c7d4483ef7425fd33fa0"
+patches = []
+
+[depends]
+runtime = []   # static binary
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+BIN=$(find . -maxdepth 1 -type f -name 'kii-*-x86_64-linux' | head -1)
+install -Dm755 "$BIN" $PKG/usr/bin/kii
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

@@ -1,0 +1,53 @@
+# Chakshu — system monitor for AGNOS
+# Processes, CPU, memory, disks, network and GPUs: a full-screen view (`shu`), one plain
+# frame (`shu -p`), or aegis's event log (`shu --watch`).
+#
+# Name: Chakshu (Sanskrit: चक्षु — the eye)
+# Bin: shu (System Health Utility). Upstream releases a second, larger build, `shu-ai`,
+# which asks hoosh to explain a process; it is not packaged here.
+#
+# Written in Cyrius. Recipe installs the upstream prebuilt tarball, as base/owl does:
+# `cyrius build` clones git deps, and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release has no AGNOS build; upstream's CI compiles one but
+# does not publish it.
+#
+# Upstream marks its 0.x releases as pre-releases, so GitHub's "latest release" finds none:
+# keep the pinned URL.
+
+[package]
+name = "chakshu"
+version = "0.12.1"
+description = "Chakshu — system monitor: processes, CPU, memory, disks, network, GPU (shu)"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/chakshu/releases/download/0.12.1/chakshu-0.12.1-x86_64-linux.tar.gz"
+sha256 = "6b82edf672b4e8a3c66e79a0c5834971c02ca98d749d17582b830e4716743ba7"
+patches = []
+
+[depends]
+runtime = []   # static binary
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+# The steps run inside the tarball's one top-level directory.
+install -Dm755 shu $PKG/usr/bin/shu
+
+mkdir -p $PKG/usr/share/doc/chakshu
+install -m644 LICENSE README.md VERSION $PKG/usr/share/doc/chakshu/
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

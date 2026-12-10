@@ -8,12 +8,12 @@
 # primary-mode configuration (SY_ROLE=primary) and additional peer networking
 # allowances for accepting inbound worker connections.
 #
-# Status: Released — v0.5.3 (linux-x64 + linux-arm64)
-# Source: https://github.com/MacCracken/SecureYeoman
+# Status: Released — v0.5.5 (linux-x64 + linux-arm64)
+# Source: https://github.com/MacCracken/secureyeoman
 
 [package]
 name = "secureyeoman-primary"
-version = "0.5.3"
+version = "0.5.5"
 description = "SecureYeoman Primary — Full primary server with multi-node orchestration"
 license = "AGPL-3.0-only"
 groups = ["server", "ai", "agents"]
@@ -23,19 +23,13 @@ arch = "x86_64"
 [source]
 # Upstream prebuilt signed binary — same base binary as the main release;
 # the primary role is set via env (SY_ROLE=primary). Installed directly.
-# Release: https://github.com/MacCracken/SecureYeoman/releases
-github_release = "MacCracken/SecureYeoman"
-release_asset = "secureyeoman-0.5.3-linux-x64"
-sha256 = "678c05766a3efbdc64f672fef25d4c1472eaedfd8e7bcd5032df502532de25a4"
+# Release: https://github.com/MacCracken/secureyeoman/releases
+github_release = "MacCracken/secureyeoman"
+release_asset = "secureyeoman-0.5.5-linux-x64"
+sha256 = "76ac2a4c322044f4a517cb01642304da18c0071e8e1359f97c0e1c6a6bfd5112"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-    "sqlite",
-    "postgresql17",
-    "zlib",
-]
+runtime = ["glibc", "postgresql17"]
 build = []  # prebuilt binary — no build toolchain required
 
 [marketplace]
@@ -125,7 +119,7 @@ check = ""
 install = '''
 # Install the prebuilt signed binary (base binary; primary role set via env)
 mkdir -p $PKG/usr/lib/secureyeoman-primary/bin
-install -Dm755 secureyeoman-0.5.3-linux-x64 $PKG/usr/lib/secureyeoman-primary/bin/secureyeoman-primary
+install -Dm755 secureyeoman-0.5.5-linux-x64 $PKG/usr/lib/secureyeoman-primary/bin/secureyeoman-primary
 
 # Symlink into PATH
 mkdir -p $PKG/usr/bin
@@ -138,7 +132,7 @@ cat > $PKG/usr/share/applications/secureyeoman-primary.desktop << 'EOF'
 Name=SecureYeoman Primary
 Comment=Sovereign AI agent platform — primary server mode
 GenericName=AI Platform
-Exec=secureyeoman-primary --serve
+Exec=secureyeoman-primary start
 Icon=secureyeoman
 Terminal=false
 Type=Application
@@ -157,7 +151,7 @@ Wants=agnos-llm-gateway.service agnos-agent-runtime.service
 
 [Service]
 Type=simple
-ExecStart=/usr/lib/secureyeoman-primary/bin/secureyeoman-primary --serve
+ExecStart=/usr/lib/secureyeoman-primary/bin/secureyeoman-primary start
 Environment=AGNOS_GATEWAY_URL=http://127.0.0.1:8088
 Environment=AGNOS_RUNTIME_URL=http://127.0.0.1:8090
 Environment=SECUREYEOMAN_DATA_DIR=%h/.local/share/secureyeoman-primary

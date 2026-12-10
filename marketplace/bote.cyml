@@ -4,14 +4,15 @@
 # bridge, discovery, sandbox.
 #
 # Name: Bote (German: messenger)
-# Bin: bote
+# Bin: bote [stdio|http|unix|bridge|streamable|ws] (stdio by default; http on
+#      127.0.0.1:8390)
 # Lang: Cyrius (was a Rust crate through 0.92.x; 2.x is the Cyrius rewrite)
 #
-# Status: Released — v2.7.6.
+# Status: Released — v3.8.15.
 
 [package]
 name = "bote"
-version = "2.7.6"
+version = "3.8.15"
 description = "Bote — MCP core service (JSON-RPC 2.0, tool registry, host, dispatch, transport)"
 license = "GPL-3.0-only"
 groups = ["library", "mcp", "cyrius"]
@@ -21,17 +22,17 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/bote"
 release_asset = "bote-*-x86_64-linux"
-sha256 = "f401994746eaef22db8f26397b22df9a0ebd6141ccc1f7bdf8db44e31e53b7db"
+sha256 = "1bdc83c6d3646865a5ceb70209af30f02bb7dd744f61eeb127c960e01248f63c"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = []
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["mcp", "json-rpc", "tools", "protocol", "agent", "host", "transport", "streaming", "rust"]
+tags = ["mcp", "json-rpc", "tools", "protocol", "agent", "host", "transport", "streaming", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]

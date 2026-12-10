@@ -1,6 +1,6 @@
 # Owl — Observant Watcher of Lines
 # AGNOS file viewer / `cat` replacement. Pipe-friendly, predictable;
-# adds line numbers, syntax highlighting (eleven starter grammars),
+# adds line numbers, syntax highlighting (49 grammars, built in),
 # git-aware decorations, hex/binary mode, and pager spawn — all of
 # which switch off automatically when stdout is not a TTY.
 #
@@ -13,7 +13,7 @@
 
 [package]
 name = "owl"
-version = "1.4.0"
+version = "1.6.1"
 description = "Owl — observant file viewer (cat replacement, syntax highlighting, pager-aware)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -21,12 +21,12 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/owl/releases/download/1.4.0/owl-1.4.0-x86_64-linux.tar.gz"
-sha256 = "3382b683b8e27e9049dd36bd148289e5be96da6c907fd9298f3e7b10f1413bac"
+url = "https://github.com/MacCracken/owl/releases/download/1.6.1/owl-1.6.1-x86_64-linux.tar.gz"
+sha256 = "0528cfc8256a56625d63686adad0deb2c71b7c0ff5f34195cfbdeb713e667a4b"
 patches = []
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = []
 
 [build]
@@ -35,15 +35,10 @@ configure = ""
 make = ""
 check = ""
 install = '''
-TARBALL_ROOT=$(find . -maxdepth 1 -type d -name 'owl-*-x86_64-linux' | head -1)
-cd "$TARBALL_ROOT"
-
+# The steps run inside the tarball's one top-level directory. Its other binary,
+# owl_agnos, is the AGNOS-kernel build and does not run here.
 mkdir -p $PKG/usr/bin
 install -vm755 owl $PKG/usr/bin/owl
-
-# Syntax-highlighting grammars (read-only at runtime)
-mkdir -p $PKG/usr/share/owl/grammars
-cp -v grammars/*.cyml $PKG/usr/share/owl/grammars/
 
 mkdir -p $PKG/usr/share/doc/owl
 [ -f LICENSE ]   && cp LICENSE   $PKG/usr/share/doc/owl/

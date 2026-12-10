@@ -1,16 +1,16 @@
 # Argonaut — Init system and service manager for AGNOS
-# Wave-parallel service startup, dependency resolution, health monitoring.
-# Library used by kybernet (PID 1).
+# Wave-parallel service startup, dependency resolution, health monitoring, edge
+# boot (dm-verity, LUKS2). Mostly a library: kybernet, AGNOS's PID 1, compiles it in.
 #
 # Name: Argonaut (Greek: Ἀργοναῦται — sailors of the Argo)
-# Bin: argonaut (CLI for service introspection)
+# Bin: argonaut (a minimal PID-1 loop of its own; run any other way it prints a demo)
 # Lang: Cyrius (was a Rust crate through 1.2.x; 1.5.x is the Cyrius rewrite)
 #
-# Status: Released — v1.8.3.
+# Status: Released — v1.20.0.
 
 [package]
 name = "argonaut"
-version = "1.8.3"
+version = "1.20.0"
 description = "Argonaut — init system and service manager for AGNOS (wave-parallel startup)"
 license = "GPL-3.0-only"
 groups = ["library", "system", "init", "cyrius"]
@@ -18,19 +18,21 @@ release = 1
 arch = "x86_64"
 
 [source]
+# The binary, not the source tarball: `cyrius build` clones argonaut's git deps (libro,
+# sigil), and takumi's build steps have no network.
 github_release = "MacCracken/argonaut"
-release_asset = "argonaut-*-src.tar.gz"
-sha256 = "140d35171aff3370dd948175f2dd6daa4654c85050289d959c1edc9065ff3adb"
+release_asset = "argonaut-*-x86_64-linux"
+sha256 = "843b1737a4af1a5ea1927804549b0da4c0c7600e9c655c75fbe8151789f32e30"
 
 [depends]
-runtime = ["glibc"]
-build = ["cyrius"]
+runtime = []   # static binary
+build = []
 
 [marketplace]
 category = "system"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["init", "service-manager", "boot", "parallel", "wave", "rust"]
+tags = ["init", "service-manager", "boot", "parallel", "wave", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -38,12 +40,10 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/argonaut $PKG/usr/bin/argonaut
-chmod +x $PKG/usr/bin/argonaut
+install -Dm755 argonaut-*-x86_64-linux $PKG/usr/bin/argonaut
 '''
 
 [security]

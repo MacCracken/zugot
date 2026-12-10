@@ -6,13 +6,11 @@
 # Bin: agnsh (binary), agnoshi (project name)
 # Lang: Cyrius (was Rust through 0.90.x; 1.0+ is the Cyrius rewrite)
 #
-# Status: Released — v1.7.0. Approval workflow, interactive shell, P(-1)
-#   audit with ADR-006 + CI lint shield, both x86_64 + aarch64 static
-#   binaries. (Asset is the prebuilt agnsh-<version>-x86_64-linux ELF.)
+# Status: Released — v2.2.0.
 
 [package]
 name = "agnoshi"
-version = "1.7.0"
+version = "2.2.0"
 description = "Agnoshi — AI-native natural language shell for AGNOS"
 license = "GPL-3.0-only"
 groups = ["tool", "shell", "ai", "cyrius"]
@@ -21,16 +19,12 @@ arch = "x86_64"
 
 [source]
 github_release = "MacCracken/agnoshi"
-# Release workflow ships `agnsh-${TAG}-x86_64-linux` (per
-# `.github/workflows/release.yml` — the v1.1.0 fix that renamed the
-# entry from src/main.cyr → src/agnsh.cyr also retitled the asset).
-release_asset = "agnsh-*-x86_64-linux"
-# Verified against the agnsh-1.7.0-x86_64-linux release asset.
-sha256 = "9690f65ef23220ef71fccecc02f2aa823057aeee32afb633a81aff5fc4073785"
+release_asset = "agnoshi-*-src.tar.gz"
+sha256 = "40b5e253deffd061452e9000b4878fdd911b6fa6ea3850be3b49a5120598c30e"
 
 [depends]
-runtime = ["glibc"]
-build = []
+runtime = []   # static binary
+build = ["cyrius"]
 
 [marketplace]
 category = "shell"
@@ -68,14 +62,14 @@ path = "/run/agnos/"
 access = "rw"
 
 [build]
-make = ""
-check = ""
-# Asset is the prebuilt static ELF named `agnsh-1.7.0-x86_64-linux`
-# from the GitHub release; install path uses the canonical bin name
-# `agnsh` (per docs/agnsh.1).
+# Upstream's release command. It needs no git dep, so it runs offline, and it gives the
+# same bytes as the released agnsh-2.2.0-x86_64-linux. This is the Linux build: the
+# AGNOS kernel starts /bin/agnsh, which is built with `cyrius build --agnos`.
+make = "cyrius deps && CYRIUS_DCE=1 cyrius build src/agnsh.cyr build/agnsh"
+check = "cyrius deps --verify"
 install = '''
-mkdir -p $PKG/usr/bin
-install -Dm755 agnsh-*-x86_64-linux $PKG/usr/bin/agnsh
+install -Dm755 build/agnsh $PKG/usr/bin/agnsh
+install -Dm644 docs/agnsh.1 $PKG/usr/share/man/man1/agnsh.1
 '''
 
 [security]

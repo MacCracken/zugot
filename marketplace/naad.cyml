@@ -1,34 +1,36 @@
 # Naad — Audio synthesis engine for AGNOS
-# Core audio synthesis primitives, oscillators, filters.
+# Oscillators, filters, envelopes, modulation, wavetables, effects, dynamics.
 #
 # Name: Naad (Sanskrit: primordial sound)
-# Lib: naad = "1.2.5" in Cargo.toml
+# Lib: dist/naad.cyr. Consumers take it as a [deps.naad] git dep; it has no program of
+#      its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.5; 2.x is the port)
 #
-# Status: Released — v1.2.5.
+# Status: Released — v2.3.5.
 
 [package]
 name = "naad"
-version = "1.2.5"
+version = "2.3.5"
 description = "Naad — audio synthesis engine"
 license = "GPL-3.0-only"
-groups = ["library", "media", "rust"]
+groups = ["library", "media", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/naad"
-release_asset = "source"
-sha256 = "6e3de80f62fff3c18f54cfc5ec86659f4116ea850ae3c46f81a43b81de61ca4f"
+release_asset = "naad-*.tar.gz"
+sha256 = "47e10735068ec3f8999da3b8880d2c6655a9633f404d9b0336847aa2e484e2dc"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["audio", "synthesis", "oscillator", "sound", "media", "rust"]
+tags = ["audio", "synthesis", "oscillator", "sound", "media", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (hisab, goonj), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/naad
+mkdir -p $PKG/usr/lib/naad/dist
+install -m644 dist/* $PKG/usr/lib/naad/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/naad/
 cp -r src $PKG/usr/lib/naad/
-cp Cargo.toml $PKG/usr/lib/naad/
-cp VERSION $PKG/usr/lib/naad/
 '''
 
 [security]

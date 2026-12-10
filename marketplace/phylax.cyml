@@ -6,11 +6,11 @@
 # Bin: phylax (CLI + daemon mode)
 # Lang: Cyrius (was Rust; 1.0.x is the Cyrius rewrite)
 #
-# Status: Released — v1.2.0.
+# Status: Released — v1.3.3.
 
 [package]
 name = "phylax"
-version = "1.2.0"
+version = "1.3.3"
 description = "Phylax — AI-native threat detection engine"
 license = "GPL-3.0-only"
 groups = ["security", "system", "cyrius"]
@@ -20,17 +20,17 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/phylax"
 release_asset = "phylax-*-x86_64-linux"
-sha256 = "be8561159221b217b0951237e44ce889192872ea0a00127238a04ca1945bcd9a"
+sha256 = "37c95993511bf0e276298261684eaafa1885137c69ce8a3acd11516b747f202a"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = []
 
 [marketplace]
 category = "security"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["security", "threat-detection", "yara", "scanner", "antivirus", "ai", "rust"]
+tags = ["security", "threat-detection", "yara", "scanner", "antivirus", "ai", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]

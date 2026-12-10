@@ -1,0 +1,46 @@
+# Sit — sovereign version control, a Cyrius-native git replacement
+# init, add, commit, branch, merge, rebase, stash, clone, fetch, push and the rest, with
+# signed commits and SHA-256 objects. Remotes over file, http, https and ssh.
+#
+# Name: Sit (from Sanskrit smriti — that which is remembered)
+# Written in Cyrius. Recipe installs the released static binary: `cyrius build` clones
+# a git dep (cmdit), and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release has no AGNOS build, and upstream's CI does not compile
+# one.
+
+[package]
+name = "sit"
+version = "1.13.4"
+description = "Sit — sovereign version control, a git replacement"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/sit/releases/download/1.13.4/sit-1.13.4-x86_64-linux"
+sha256 = "24f19674b6ffba838cf5e990bb29e7800fccb8cb862b2b54d655332b97577eba"
+patches = []
+
+[depends]
+# The binary is static. An ssh:// remote also runs `ssh` (openssh), and sit shows files
+# through owl when it is installed.
+runtime = []
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+BIN=$(find . -maxdepth 1 -type f -name 'sit-*-x86_64-linux' | head -1)
+install -Dm755 "$BIN" $PKG/usr/bin/sit
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

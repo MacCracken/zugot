@@ -1,34 +1,37 @@
 # Sharira — Physiology engine for AGNOS
-# Body systems, organ models, physiological processes.
+# Skeletal structures, musculature, locomotion, biomechanics.
 #
 # Name: Sharira (Sanskrit: body)
-# Lib: sharira = "1.1.0" in Cargo.toml
+# Lib: dist/sharira.cyr, and the profile bundles dist/sharira-bio.cyr,
+#      dist/sharira-bio64.cyr, dist/sharira-dual.cyr, dist/sharira-f64.cyr. Consumers
+#      take it as a [deps.sharira] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.1.2.
 
 [package]
 name = "sharira"
-version = "1.1.0"
+version = "2.1.2"
 description = "Sharira — physiology engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/sharira"
-release_asset = "source"
-sha256 = "5b4a61a7f4eab5af6b0d1df77d1b83d6933408389f842155765445e5f1409e5e"
+release_asset = "sharira-*.tar.gz"
+sha256 = "c9c2d827dfd647ab50f7e9a6846ce88ab6172d73bb638dfe788acdaf16ea6305"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["physiology", "body", "organ", "health", "science", "rust"]
+tags = ["physiology", "body", "skeleton", "locomotion", "biomechanics", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/sharira
+mkdir -p $PKG/usr/lib/sharira/dist
+install -m644 dist/* $PKG/usr/lib/sharira/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/sharira/
 cp -r src $PKG/usr/lib/sharira/
-cp Cargo.toml $PKG/usr/lib/sharira/
-cp VERSION $PKG/usr/lib/sharira/
 '''
 
 [security]

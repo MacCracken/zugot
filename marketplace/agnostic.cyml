@@ -6,11 +6,11 @@
 # Lang: Cyrius (was Python/CrewAI in a container through 2026.3.18; 0.x is the
 # port, and the version line restarts with it)
 #
-# Status: Released — v0.3.0. Deployment guide: docs/guides/deployment.md upstream.
+# Status: Released — v0.4.5. Deployment guide: docs/guides/deployment.md upstream.
 
 [package]
 name = "agnostic"
-version = "0.3.0"
+version = "0.4.5"
 description = "Agnostic — QA agent platform: crews, QA tools, reports and a WebGUI over AgnosAI"
 license = "GPL-3.0-only"
 groups = ["server", "agent-automation", "ai-agents", "cyrius"]
@@ -20,7 +20,7 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/agnostic"
 release_asset = "agnostic"
-sha256 = "57a6d15f2a1b6128b4da272fa6fc88e333dfe14a83a8b553ef226b0df630d39c"
+sha256 = "8ee1a8170883d11091ac0206c03c19f2aa0787bce5365230a10c75972e8c983d"
 
 [depends]
 # A static binary: `file` reads "statically linked", and `ldd` finds nothing to load.

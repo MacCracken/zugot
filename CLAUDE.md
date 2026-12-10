@@ -131,7 +131,7 @@ zugot/
 │
 ├── base/                                — 165 recipes (LFS toolchain + kernel + core libs + build tools + auth + crypto + ...)
 ├── desktops/                            — 196 recipes (Wayland, PipeWire, GPU, fonts, apps, toolkits, Hyprland stack, ...)
-├── marketplace/                         — 112 recipes (AGNOS-native MacCracken/* packages)
+├── marketplace/                         — 111 recipes (AGNOS-native MacCracken/* packages)
 ├── ai/                                  —  32 recipes (CUDA, ONNX, PyTorch, container runtimes)
 ├── edge/                                —  31 recipes (fleet, IoT, minimal profile)
 ├── network/                             —  10 recipes (nftables, iproute2, wireless, VPN)

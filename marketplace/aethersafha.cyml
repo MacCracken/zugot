@@ -1,36 +1,37 @@
-# Aethersafha — AI-augmented Wayland compositor for AGNOS
-# Window management, workspace layout, input handling, screen capture,
-# GPU-accelerated rendering via mabda.
+# Aethersafha — AI-augmented desktop compositor for AGNOS
+# Window management, workspaces, input handling, screen capture, accessibility,
+# and a plugin host, drawn in software on the bhumi framebuffer. It speaks its own
+# display protocol (setu), not Wayland; foreign apps run as kavach-sandboxed guests.
 #
 # Name: Aethersafha (Aether + Safha — ethereal page/surface)
 # Bin: aethersafha
-# Lib: aethersafha = "0.1.0" in Cargo.toml
+# Lang: Cyrius (a port of the Rust compositor)
 #
-# Status: Released — v0.1.0.
+# Status: Released — v0.18.2.
 
 [package]
 name = "aethersafha"
-version = "0.1.0"
-description = "Aethersafha — AI-augmented Wayland compositor for AGNOS"
-license = "GPL-3.0-only"
-groups = ["desktops", "compositor", "rust"]
+version = "0.18.2"
+description = "Aethersafha — AI-augmented desktop compositor for AGNOS"
+license = "AGPL-3.0-only"
+groups = ["desktops", "compositor", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
 github_release = "MacCracken/aethersafha"
-release_asset = "aethersafha-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+release_asset = "aethersafha"
+sha256 = "55be8a36700e16e37bf1b34b1b0df26ff6b1574c1cd320ff1635bc854b1c3f41"
 
 [depends]
-runtime = ["glibc", "wayland", "libinput", "mesa"]
-build = ["rust", "wayland", "libinput"]
+runtime = []   # static binary
+build = []
 
 [marketplace]
 category = "desktop"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["compositor", "wayland", "desktop", "window-manager", "gpu", "ai", "rust"]
+tags = ["compositor", "desktop", "window-manager", "framebuffer", "ai", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -38,26 +39,27 @@ seccomp_mode = "desktop"
 network_access = false
 
 [[marketplace.sandbox.landlock]]
-path = "/dev/dri"
+path = "/dev/fb0"
 access = "rw"
-
 [[marketplace.sandbox.landlock]]
 path = "/dev/input"
 access = "ro"
-
+# Client buffers (setu)
+[[marketplace.sandbox.landlock]]
+path = "/dev/shm"
+access = "rw"
 [[marketplace.sandbox.landlock]]
 path = "/run/agnos/"
 access = "rw"
+[[marketplace.sandbox.landlock]]
+path = "/var/log/agnos/"
+access = "rw"
 
 [build]
-make = "cargo build --release"
-check = "cargo test --workspace"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-cp target/release/aethersafha $PKG/usr/bin/aethersafha
-chmod +x $PKG/usr/bin/aethersafha
-
-mkdir -p $PKG/etc/aethersafha
+install -Dm755 aethersafha $PKG/usr/bin/aethersafha
 '''
 
 [security]

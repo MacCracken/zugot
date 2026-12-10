@@ -1,32 +1,36 @@
 # Goonj — Acoustics engine for AGNOS
-# Room simulation, ray tracing, impulse responses, diffraction, resonance.
+# Sound propagation, room simulation, impulse responses, diffraction, resonance.
 #
 # Name: Goonj (Hindi/Urdu: echo, resonance)
-# Status: Stable — v1.4.3.
+# Lib: dist/goonj.cyr. Consumers take it as a [deps.goonj] git dep; it has no program
+#      of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.4.3; 2.x is the port)
+#
+# Status: Released — v2.3.2.
 
 [package]
 name = "goonj"
-version = "1.4.3"
+version = "2.3.2"
 description = "Goonj — Acoustics engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/goonj"
-release_asset = "source"
-sha256 = "44298052d16b7d291248f0cc7fb846000511479c427b1d55ed7a2757db485034"
+release_asset = "goonj-*.tar.gz"
+sha256 = "a29adf93852f0466acb6d771a56bba813bafe15656744eedd5f9f23ac54acf78"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["acoustics", "audio", "room-simulation", "impulse-response", "ray-tracing", "rust"]
+tags = ["acoustics", "audio", "room-simulation", "impulse-response", "ray-tracing", "cyrius"]
 min_agnos_version = "2026.3.25"
 
 [marketplace.sandbox]
@@ -34,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/goonj
+mkdir -p $PKG/usr/lib/goonj/dist
+install -m644 dist/* $PKG/usr/lib/goonj/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/goonj/
 cp -r src $PKG/usr/lib/goonj/
-cp Cargo.toml $PKG/usr/lib/goonj/
-cp VERSION $PKG/usr/lib/goonj/
 '''
 
 [security]

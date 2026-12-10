@@ -7,11 +7,11 @@
 #       binary, no runtime libraries. Upstream keeps this recipe's draft at
 #       deploy/agnosticos/ifran.cyml.
 #
-# Status: Released — v2.5.0.
+# Status: Released — v2.5.1.
 
 [package]
 name = "ifran"
-version = "2.5.0"
+version = "2.5.1"
 description = "ifran — the AGNOS training control plane: jobs, signed checkpoint store, datasets, sweeps, evals, preference data"
 license = "GPL-3.0-only"
 groups = ["ai", "ml", "cyrius"]
@@ -21,8 +21,8 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/ifran"
 release_asset = "ifran-*.tar.gz"
-# The ifran-2.5.0.tar.gz line of the release's SHA256SUMS
-sha256 = "ce932018182bf7532ba18c459bdb966ffc0c3e789d23fd5fd15879b11835647c"
+# The ifran-2.5.1.tar.gz line of the release's SHA256SUMS
+sha256 = "2b25aced853033a908538234eea8ae4f55304ef70dc453d2d19dc8e8f6d96bbc"
 
 [depends]
 runtime = []
@@ -31,7 +31,9 @@ build = ["cyrius"]
 [build]
 pre_build = ""
 configure = ""
-# --locked: lib/ and cyrius.lock must be exactly what the pinned tags resolve
+# --locked: lib/ and cyrius.lock must be exactly what the pinned tags resolve.
+# ⚠ It clones the git deps, so this step needs a network, which takumi's build sandbox
+# does not give it. marketplace/ifran.cyml takes the prebuilt binary.
 make = "cyrius deps --locked && mkdir -p build && cyrius build src/main.cyr build/ifran"
 check = "cyrius test tests/ifran.tcyr"
 install = '''

@@ -1,0 +1,60 @@
+# Kriya — coreutils-equivalent for AGNOS
+# One static binary that is 38 utilities: cp, mv, rm, ls, find, grep, sort and the rest.
+# It picks the utility from the name it is called by, so each one is a symlink to
+# `kriya`; `kriya cp a b` works too, and `kriya --list` describes them all.
+#
+# Name: Kriya (Sanskrit: क्रिया — action, operation)
+# Written in Cyrius. No `cat` (base/owl), no editor (base/cyim).
+#
+# ⚠ The links are not in /usr/bin. Every one of the 38 names there belongs to
+# base/coreutils, base/findutils, base/grep or base/which. They are in
+# /usr/lib/kriya/bin: put that first on PATH to use kriya's, or, in a root filesystem
+# without the GNU tools, link them into /bin.
+#
+# Target: x86_64 Linux. The release also ships an AGNOS build, `kriya_agnos`. This source
+# builds it as well, with `cyrius build --agnos`.
+
+[package]
+name = "kriya"
+version = "1.9.3"
+description = "Kriya — coreutils-equivalent: 38 command-line utilities in one static binary"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/kriya/archive/refs/tags/1.9.3.tar.gz"
+sha256 = "e1153a2bc68f6795696f63fcd64d018e3b0b964e9d41963d785b869ba2ee8881"
+patches = []
+
+[depends]
+runtime = []   # static binary
+build = ["cyrius"]
+
+[build]
+pre_build = ""
+configure = ""
+# Upstream's release command. It needs no git dep, so it runs offline, and it gives the
+# same bytes as the released `kriya` binary.
+make = "cyrius deps && cyrius build src/main.cyr build/kriya"
+check = "cyrius deps --verify"
+install = '''
+install -Dm755 build/kriya $PKG/usr/bin/kriya
+
+mkdir -p $PKG/usr/lib/kriya/bin
+for u in basename cp cut date df dirname du echo env false find grep head ln ls mkdir \
+         mv nl printf pwd readlink realpath rm rmdir seq sleep sort stat \
+         tail tee touch tr true uniq wc which xargs yes; do
+    ln -s ../../../bin/kriya $PKG/usr/lib/kriya/bin/$u
+done
+
+mkdir -p $PKG/usr/share/doc/kriya
+install -m644 LICENSE README.md VERSION $PKG/usr/share/doc/kriya/
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

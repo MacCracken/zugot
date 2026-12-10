@@ -9,11 +9,11 @@
 # Lang: Cyrius (was Rust through 1.x; 2.x is the Cyrius port). One static
 #       binary. For the build-from-source system package, see ai/ifran.cyml.
 #
-# Status: Released — v2.5.0.
+# Status: Released — v2.5.1.
 
 [package]
 name = "ifran"
-version = "2.5.0"
+version = "2.5.1"
 description = "ifran — the AGNOS training control plane (jobs, signed checkpoint store, datasets, sweeps, evals)"
 license = "GPL-3.0-only"
 groups = ["tool", "ai", "ml", "cyrius"]
@@ -24,7 +24,7 @@ arch = "x86_64"
 github_release = "MacCracken/ifran"
 release_asset = "ifran"
 # The build/ifran line of the release's SHA256SUMS (the static x86_64 binary)
-sha256 = "50498793a7d52c6026e30b3791cb387ebfd1936b33039854603439f6093c4b54"
+sha256 = "254ede209f636f3e78167090ee04a0f8ac9700a316f373627228d900df57722a"
 
 [depends]
 runtime = []

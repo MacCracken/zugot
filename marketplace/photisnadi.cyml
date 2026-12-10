@@ -1,15 +1,15 @@
 # Photis Nadi — Productivity app for AGNOS marketplace
 # Cross-platform Kanban task management + daily rituals app.
-# Migrated from Flutter to native Rust binary (2026.3.18-1).
+# The released build is a Flutter bundle.
 #
-# Status: Released — Photis Nadi 2026.3.18-1 (native binary, linux amd64 + arm64).
+# Status: Released — Photis Nadi 2026.3.18-1.
 # Source: https://github.com/MacCracken/PhotisNadi
 
 [package]
 name = "photisnadi"
 version = "2026.3.18-1"
 description = "Photis Nadi — Kanban task management with daily rituals"
-license = "GPL-3.0-only"
+license = "MIT"
 groups = ["desktops", "productivity"]
 release = 1
 arch = "x86_64"
@@ -20,16 +20,21 @@ release_asset = "photisnadi-202603181-linux-x64.tar.gz"
 sha256 = "be446b6bdeaf2ac0250120a9a47fea613f34789b0952fda1b1739236e2194a8e"
 
 [depends]
+# The tray plugin also links libayatana-appindicator3, which has no recipe in zugot yet.
 runtime = [
     "glibc",
-    "openssl",
-    "sqlite",
+    "cairo",
+    "fontconfig",
+    "gdk-pixbuf",
+    "glib",
+    "gtk3",
+    "harfbuzz",
+    "libepoxy",
+    "libsecret",
+    "pango",
+    "zlib",
 ]
-build = [
-    "rust",
-    "gcc",
-    "openssl",
-]
+build = []
 
 [marketplace]
 category = "productivity"
@@ -64,11 +69,16 @@ ports = []
 depends_on = ["daimon"]
 
 [build]
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/local/bin
-cp target/release/photisnadi $PKG/usr/local/bin/photisnadi
+# The program finds lib/ and data/ beside itself.
+mkdir -p $PKG/usr/lib/photisnadi
+cp -r lib data $PKG/usr/lib/photisnadi/
+install -m755 photisnadi $PKG/usr/lib/photisnadi/photisnadi
+mkdir -p $PKG/usr/bin
+ln -sf /usr/lib/photisnadi/photisnadi $PKG/usr/bin/photisnadi
 
 mkdir -p $PKG/usr/share/applications
 cat > $PKG/usr/share/applications/photisnadi.desktop << 'EOF'

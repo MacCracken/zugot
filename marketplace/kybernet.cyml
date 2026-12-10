@@ -1,17 +1,23 @@
 # Kybernet — PID 1 helmsman for AGNOS
 # Console setup, signal handling, zombie reaping, cgroups, mounts, signalfd
-# event loop, capability/privilege drop, seccomp, Landlock. Uses agnosys
-# syscall bindings + agnostik shared types + libro audit chain.
+# event loop, capability/privilege drop, seccomp, Landlock, verified edge boot.
+# argonaut (services), sigil, agnostik and libro are compiled in.
 #
 # Name: Kybernet (Greek: κυβερνήτης — helmsman of the Argo)
 # Bin: kybernet (installed as /sbin/init)
 # Lang: Cyrius (was Rust through 0.51.0; 1.x is fully ported)
 #
-# Status: Released — v1.3.4.
+# Not the first process on the AGNOS kernel, whose own init starts /bin/agnsh: kybernet is
+# PID 1 on a Linux-kernel system.
+#
+# Upstream also releases `agnos-init`, the oneshot that makes /run/agnos at boot
+# (expected at /usr/lib/agnos/agnos-init). A recipe fetches one file, so it is not here.
+#
+# Status: Released — v1.12.0.
 
 [package]
 name = "kybernet"
-version = "1.3.4"
+version = "1.12.0"
 description = "Kybernet — PID 1 helmsman for AGNOS"
 license = "GPL-3.0-only"
 groups = ["system", "init", "cyrius"]
@@ -20,12 +26,14 @@ arch = "x86_64"
 
 [source]
 github_release = "MacCracken/kybernet"
-release_asset = "kybernet-*-src.tar.gz"
-sha256 = "a72ea8a893b9d0875a461cb5437bcb682795414a5dd15bc5b519f03c293a83de"
+release_asset = "kybernet-*-x86_64-linux"
+sha256 = "b88625bf632d38270d7d8c9d7031d3589cb13269537e342c9d8008c2c9207c62"
 
 [depends]
+# The binary is static. An edge boot also runs veritysetup (cryptsetup) and tpm2_pcrread
+# (tpm2-tools).
 runtime = []
-build = ["cyrius"]
+build = []
 
 [marketplace]
 category = "system"
@@ -39,13 +47,11 @@ seccomp_mode = "disabled"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test src/test.cyr"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/sbin
-cp build/kybernet $PKG/sbin/init
-chmod +x $PKG/sbin/init
-
+BIN=$(find . -maxdepth 1 -type f -name 'kybernet-*-x86_64-linux' | head -1)
+install -Dm755 "$BIN" $PKG/sbin/init
 mkdir -p $PKG/usr/bin
 ln -sf /sbin/init $PKG/usr/bin/kybernet
 '''

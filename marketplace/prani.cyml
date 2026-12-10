@@ -1,34 +1,36 @@
 # Prani — Creature vocal synthesis for AGNOS
-# Animal and creature vocalizations, bioacoustic synthesis.
+# Species vocal tracts, call patterns, emotion and fatigue drive.
 #
 # Name: Prani (Sanskrit: living being)
-# Lib: prani = "1.1.0" in Cargo.toml
+# Lib: dist/prani.cyr. Consumers take it as a [deps.prani] git dep; it has no program
+#      of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.3.3.
 
 [package]
 name = "prani"
-version = "1.1.0"
+version = "2.3.3"
 description = "Prani — creature vocal synthesis"
 license = "GPL-3.0-only"
-groups = ["library", "media", "rust"]
+groups = ["library", "media", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/prani"
-release_asset = "source"
-sha256 = "a342aebded6b728849a4daa3161bb6349a18cfed9e1e21605e51052a0b006fdc"
+release_asset = "prani-*.tar.gz"
+sha256 = "3d7f7c3e84fc5e1bfef4e602606c15d65aedd48caa0ae4f135f98bbf664e5b23"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["vocal", "creature", "bioacoustic", "sound", "synthesis", "rust"]
+tags = ["vocal", "creature", "bioacoustic", "sound", "synthesis", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (svara, naad, hisab, goonj), and takumi's build steps have no
+# network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/prani
+mkdir -p $PKG/usr/lib/prani/dist
+install -m644 dist/* $PKG/usr/lib/prani/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/prani/
 cp -r src $PKG/usr/lib/prani/
-cp Cargo.toml $PKG/usr/lib/prani/
-cp VERSION $PKG/usr/lib/prani/
 '''
 
 [security]

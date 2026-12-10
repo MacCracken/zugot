@@ -1,34 +1,36 @@
 # Nidhi — Sample playback engine for AGNOS
-# Audio sample loading, playback, looping, layering.
+# Key/velocity zones, loop modes, time-stretching, SFZ/SF2 import.
 #
 # Name: Nidhi (Sanskrit: treasure/repository)
-# Lib: nidhi = "1.1.0" in Cargo.toml
+# Lib: dist/nidhi.cyr. Consumers take it as a [deps.nidhi] git dep; it has no program
+#      of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.3.0.
 
 [package]
 name = "nidhi"
-version = "1.1.0"
+version = "2.3.0"
 description = "Nidhi — sample playback engine"
 license = "GPL-3.0-only"
-groups = ["library", "media", "rust"]
+groups = ["library", "media", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/nidhi"
-release_asset = "source"
-sha256 = "0c477d34c936ce1684f81be4adf9de7bc546d4081851223ca181897dcbf4e259"
+release_asset = "nidhi-*.tar.gz"
+sha256 = "b500d20fbaa60f877c3289ec7cee20447f0fc3c3a4f7415adb5e5919fcd77e24"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["audio", "sample", "playback", "sound", "media", "rust"]
+tags = ["audio", "sample", "playback", "sound", "media", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (naad, hisab, sankoch, shravan), and takumi's build steps have
+# no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/nidhi
+mkdir -p $PKG/usr/lib/nidhi/dist
+install -m644 dist/* $PKG/usr/lib/nidhi/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/nidhi/
 cp -r src $PKG/usr/lib/nidhi/
-cp Cargo.toml $PKG/usr/lib/nidhi/
-cp VERSION $PKG/usr/lib/nidhi/
 '''
 
 [security]

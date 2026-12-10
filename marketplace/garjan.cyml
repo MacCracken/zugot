@@ -1,34 +1,36 @@
 # Garjan — Environmental sound engine for AGNOS
-# Nature soundscapes, environmental audio synthesis.
+# Thunder, rain, wind, fire, impacts, surfaces, fluids and ambience, synthesized.
 #
 # Name: Garjan (Hindi: thunder/roar)
-# Lib: garjan = "1.1.0" in Cargo.toml
+# Lib: dist/garjan.cyr. Consumers take it as a [deps.garjan] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.8.0.
 
 [package]
 name = "garjan"
-version = "1.1.0"
+version = "2.8.0"
 description = "Garjan — environmental sound engine"
 license = "GPL-3.0-only"
-groups = ["library", "media", "rust"]
+groups = ["library", "media", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/garjan"
-release_asset = "source"
-sha256 = "ac6a4e5cb6a30e5396384c9a9a5025990f1c86457b6476e6ebbdb0be56adf12c"
+release_asset = "garjan-*.tar.gz"
+sha256 = "5fde8a3602b9c34ef3bc2f299e3e3b6c58f1462fb21e261f4abb5015295b807d"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["sound", "environment", "nature", "audio", "synthesis", "rust"]
+tags = ["sound", "environment", "nature", "audio", "synthesis", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (naad, hisab, goonj), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/garjan
+mkdir -p $PKG/usr/lib/garjan/dist
+install -m644 dist/* $PKG/usr/lib/garjan/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/garjan/
 cp -r src $PKG/usr/lib/garjan/
-cp Cargo.toml $PKG/usr/lib/garjan/
-cp VERSION $PKG/usr/lib/garjan/
 '''
 
 [security]

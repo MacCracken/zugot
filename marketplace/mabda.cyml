@@ -1,18 +1,19 @@
-# Mabda — GPU foundation crate for AGNOS
-# Shared GPU abstractions: device lifecycle, buffers, compute, textures,
-# profiling, capability detection. Consumed via `[deps.mabda]` git deps
-# in downstream cyrius.cyml. Recipe ships the source tree for inspection;
-# `cyrius build` only produces a smoke-test binary (build/mabda_smoke).
+# Mabda — GPU foundation layer for AGNOS
+# Device lifecycle, buffers, compute, textures, profiling and capability
+# detection over three backends: wgpu-native, native AMD and native NVIDIA.
 #
 # Name: Mabda (Arabic: origin/foundation)
-# Lang: Cyrius (was a Rust crate through 1.x; 2.x is the Cyrius rewrite)
+# Lib: dist/mabda.cyr, and the profile bundle dist/mabda-wlclient.cyr. Consumers take
+#      it as a [deps.mabda] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.x; 2.x is the Cyrius
+#       rewrite)
 #
-# Status: Released — v3.2.2.
+# Status: Released — v4.5.3.
 
 [package]
 name = "mabda"
-version = "3.2.2"
-description = "Mabda — GPU foundation crate"
+version = "4.5.3"
+description = "Mabda — GPU foundation layer (wgpu-native, native AMD and native NVIDIA backends)"
 license = "GPL-3.0-only"
 groups = ["library", "graphics", "cyrius"]
 release = 1
@@ -21,17 +22,17 @@ arch = "any"
 [source]
 github_release = "MacCracken/mabda"
 release_asset = "mabda-*-src.tar.gz"
-sha256 = "91cf4e5ff53317261f2808ba5f7610a85e7653442c7a5e9a41cd2527d46e75a6"
+sha256 = "f9a3ac2288e4eaebf2f3e0097968bd16bc58c96d686f498ce14199e6e3c45273"
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = []
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["gpu", "wgpu", "graphics", "foundation", "rust"]
+tags = ["gpu", "wgpu", "amd", "nvidia", "graphics", "foundation", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -39,14 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (samvada, chitra), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/mabda
-[ -f cyrius.cyml ] && cp cyrius.cyml $PKG/usr/lib/mabda/
-[ -f VERSION ]     && cp VERSION     $PKG/usr/lib/mabda/
-[ -d src ]         && cp -r src      $PKG/usr/lib/mabda/
-[ -d dist ]        && cp -r dist     $PKG/usr/lib/mabda/
+mkdir -p $PKG/usr/lib/mabda/dist
+install -m644 dist/* $PKG/usr/lib/mabda/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/mabda/
+cp -r src $PKG/usr/lib/mabda/
 '''
 
 [security]

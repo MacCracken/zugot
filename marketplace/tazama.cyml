@@ -2,14 +2,14 @@
 # Non-linear video editing with deep AI integration.
 # Cargo workspace: Rust + GPU compute (Vulkan).
 #
-# Status: Released — 2026.3.19 (tarang 2026.3.18, GStreamer dropped, linux + macos + windows + SBOM).
+# Status: Released — 2026.3.19 (linux + macos + windows + SBOM). The release build links GStreamer.
 # Source: https://github.com/MacCracken/tazama
 
 [package]
 name = "tazama"
 version = "2026.3.19"
 description = "Tazama — AI-Native Video Editor"
-license = "GPL-3.0-only"
+license = "AGPL-3.0-only"
 groups = ["creative", "video"]
 release = 1
 arch = "x86_64"
@@ -20,25 +20,25 @@ arch = "x86_64"
 # Asset format: tazama-YYYY.M.DD-linux.tar.gz
 github_release = "MacCracken/tazama"
 release_asset = "tazama-*-linux.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "d09be2d245a1f660c505c80771edd4f0f63d4f9884cc4e1f023785d15f9bb385"
 
 [depends]
+# The binary also links libdav1d.so.7, and dav1d has no recipe in zugot yet.
 runtime = [
     "glibc",
+    "alsa-lib",
+    "cairo",
+    "gdk-pixbuf",
+    "glib",
+    "gst-plugins-base",
+    "gstreamer",
+    "gtk3",
+    "libsoup",
+    "libvpx",
     "vulkan-loader",
-    "mesa",
-    "pipewire",
-    "sqlite",
+    "webkit2gtk-4.1",
 ]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-    "vulkan-headers",
-    "mesa",
-    "sqlite",
-]
+build = []
 
 [marketplace]
 category = "creative/video"
@@ -72,14 +72,13 @@ ports = []
 depends_on = []
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
-# Install binary
+# Install the editor and its MCP server
 mkdir -p $PKG/usr/local/bin
-cp target/release/tazama $PKG/usr/local/bin/tazama
+install -m755 tazama tazama-mcp $PKG/usr/local/bin/
 
 # Create data directory
 mkdir -p $PKG/usr/share/tazama
@@ -97,25 +96,6 @@ Categories=AudioVideo;Video;
 MimeType=video/mp4;video/webm;video/x-matroska;
 Keywords=video;editor;ai;creative;production;vfx;
 DSKEOF
-
-# Systemd user service (optional background renderer)
-mkdir -p $PKG/usr/lib/systemd/user
-cat > $PKG/usr/lib/systemd/user/tazama-renderer.service << 'SVCEOF'
-[Unit]
-Description=Tazama Video Renderer
-After=pipewire.service
-Wants=pipewire.service
-
-[Service]
-Type=simple
-ExecStart=/usr/local/bin/tazama --renderer-only
-Environment=RUST_LOG=info
-Restart=on-failure
-RestartSec=3
-
-[Install]
-WantedBy=default.target
-SVCEOF
 '''
 post_install = ""
 

@@ -1,36 +1,39 @@
 # Nein — Programmatic nftables firewall for AGNOS
-# Type-safe rule builder, NAT, network policies, container networking,
-# MCP tool integration, inspection engine.
+# Rule builder, NAT, network policies, container networking, MCP tools and
+# inspection. It applies rulesets by running nft(8).
 #
 # Name: Nein (German: no — as in "access denied")
-# Bin: nein
-# Lang: Cyrius (was a Rust crate through 0.90.x; 1.x is the Cyrius rewrite)
+# Lib: dist/nein.cyr, and the profile bundle dist/nein-mcp.cyr. Consumers take it as a
+#      [deps.nein] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.90.x; 1.x is the
+#       Cyrius rewrite)
 #
-# Status: Released — v1.5.3.
+# Status: Released — v1.9.3.
 
 [package]
 name = "nein"
-version = "1.5.3"
+version = "1.9.3"
 description = "Nein — programmatic nftables firewall (policy, NAT, port mapping, MCP, inspection)"
 license = "GPL-3.0-only"
 groups = ["library", "networking", "security", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/nein"
-release_asset = "nein-*-x86_64-linux"
-sha256 = "06d628808379dd32f1975a8f22424ed90d8dbcce4b293099f273f83e3bbe6ee4"
+release_asset = "nein-*-src.tar.gz"
+sha256 = "a91fe6edf4181e3f9128dd13e692e968ee8a24cfd2e6c6265756781511b1fb68"
 
 [depends]
-runtime = ["glibc", "nftables"]
+# It runs /usr/sbin/nft to apply a ruleset.
+runtime = ["nftables"]
 build = []
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["firewall", "nftables", "network", "security", "nat", "policy", "mcp", "inspection", "rust"]
+tags = ["firewall", "nftables", "network", "security", "nat", "policy", "mcp", "inspection", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -38,12 +41,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (libro, majra, bote-core, sigil, patra), and takumi's build
+# steps have no network.
 make = ""
 check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-BIN=$(find . -maxdepth 1 -type f -name 'nein-*-x86_64-linux' | head -1)
-install -Dm755 "$BIN" $PKG/usr/bin/nein
+mkdir -p $PKG/usr/lib/nein/dist
+install -m644 dist/* $PKG/usr/lib/nein/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/nein/
+cp -r src $PKG/usr/lib/nein/
 '''
 
 [security]

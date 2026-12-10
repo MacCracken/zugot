@@ -27,7 +27,7 @@
 name = "bazaar"
 # Versioned in lockstep with zugot — each bazaar release is validated against
 # a specific zugot tag, so they track version numbers together.
-version = "1.0.2"
+version = "1.0.7"
 description = "Bazaar — community recipe overlay for AGNOS (validator + ark integration)"
 license = "GPL-3.0-only"
 groups = ["base", "package-management", "cyrius"]
@@ -35,8 +35,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/bazaar/releases/download/1.0.2/bazaar-1.0.2-src.tar.gz"
-sha256 = "81c5a3833566555d99864b665b8349b77ce9cefe53e31d160b7c7a3338553f05"
+url = "https://github.com/MacCracken/bazaar/releases/download/1.0.7/bazaar-1.0.7-src.tar.gz"
+sha256 = "9d14778c80920f8a06d981fb090714ab975cf69bd66af63869c062f3969dc7fa"
 patches = []
 
 [depends]
@@ -52,6 +52,8 @@ build = ["cyrius"]
 [build]
 pre_build = ""
 configure = ""
+# ⚠ The validator takes zugot as a git dep, so this step needs a network, which takumi's
+# build sandbox does not give it. Upstream releases no prebuilt validator.
 make = "cyrius build"
 check = "cyrius test"
 install = '''

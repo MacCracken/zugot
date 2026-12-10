@@ -3,13 +3,14 @@
 # Extracted from SecureYeoman's soul/brain architecture.
 #
 # Name: Bhava (Sanskrit: emotion, feeling, state of being)
-# Lib: bhava = "2.0.0" in Cargo.toml
+# Lib: bhava = "2.1.0" in Cargo.toml
+# Lang: Rust
 #
-# Status: v2.0.0 stable release. 31 modules, 785 tests, 105 benchmarks.
+# Status: Released — v2.1.0.
 
 [package]
 name = "bhava"
-version = "2.0.0"
+version = "2.1.0"
 description = "Bhava — Emotion and personality engine"
 license = "GPL-3.0-only"
 groups = ["library", "ai", "rust"]
@@ -17,9 +18,9 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/bhava"
-release_asset = "source"
-sha256 = "1cba76d43f40d872e16a5e4639fcaa6f56532edbe70b5b953fb3a1986e4746df"
+# The release attaches no source tarball, so this is the tag archive GitHub generates.
+url = "https://github.com/MacCracken/bhava/archive/refs/tags/2.1.0.tar.gz"
+sha256 = "e2533b0d4184b98f4244480593582130a033cbb05290d7ebda7875bd453b86fd"
 
 [depends]
 runtime = []

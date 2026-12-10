@@ -5,13 +5,14 @@
 # Rust library crate + CLI binary (probe, analyze, transcode, fingerprint).
 #
 # CLI: tarang probe <file>, tarang analyze <file>, tarang codecs
-# Lib: tarang = "2026.3.18" in Cargo.toml
+# Lib: tarang = "1.0.0" in Cargo.toml (crates.io)
+# Lang: Rust. ⚠ 1.0.0 is newer than 2026.3.18: upstream left date versions.
 #
-# Status: Published — v2026.3.18 on crates.io + GitHub.
+# Status: Released — v1.0.0.
 
 [package]
 name = "tarang"
-version = "2026.3.18"
+version = "1.0.0"
 description = "Tarang — AI-native Rust media framework"
 license = "GPL-3.0-only"
 groups = ["tool", "library", "media", "rust"]
@@ -24,19 +25,11 @@ arch = "x86_64"
 crates_io = "tarang"
 github_release = "MacCracken/tarang"
 release_asset = "tarang-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "9b2dd60c8cb2c4f33ac71e5b7c60d2d606ed67fb5a914775f61792c0f136a11b"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-    "zlib",
-]
-build = [
-    "rust",
-    "openssl",
-    "zlib",
-]
+runtime = ["glibc"]
+build = []
 
 [marketplace]
 category = "media-framework"
@@ -64,21 +57,13 @@ path = "/run/agnos/"
 access = "rw"
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release"
-check = "cargo test"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 # Install the CLI binary
 mkdir -p $PKG/usr/bin
-cp target/release/tarang $PKG/usr/bin/tarang
-chmod +x $PKG/usr/bin/tarang
-
-# Install source for offline/air-gapped Cargo builds
-mkdir -p $PKG/usr/lib/tarang
-cp -r src $PKG/usr/lib/tarang/
-cp Cargo.toml $PKG/usr/lib/tarang/
-cp VERSION $PKG/usr/lib/tarang/
+install -m755 tarang $PKG/usr/bin/tarang
 
 # Desktop entry for file association
 mkdir -p $PKG/usr/share/applications

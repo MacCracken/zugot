@@ -5,14 +5,14 @@
 # for all AGNOS agents and services.
 #
 # Name: Daimon (Greek: δαίμων — guiding spirit)
-# Bin: daimon serve --port 8090
-# Lang: Cyrius (ported from Rust — 9,724 LOC Rust → 4,141 LOC Cyrius, 181 KB binary)
+# Bin: daimon serve [port] [--listen ADDR] (127.0.0.1:8090 by default)
+# Lang: Cyrius (ported from Rust at 0.7.0)
 #
-# Status: Released — v1.2.9.
+# Status: Released — v2.5.6.
 
 [package]
 name = "daimon"
-version = "1.2.9"
+version = "2.5.6"
 description = "Daimon — AGNOS agent orchestrator (HTTP API, supervisor, service registry, port 8090)"
 license = "GPL-3.0-only"
 groups = ["server", "system", "cyrius"]
@@ -20,13 +20,15 @@ release = 1
 arch = "x86_64"
 
 [source]
+# The binary, not the source tarball: `cyrius build` clones daimon's ten git deps, and
+# takumi's build steps have no network.
 github_release = "MacCracken/daimon"
-release_asset = "daimon-*-src.tar.gz"
-sha256 = "b46a077594c2bb7b7cda27222b28bc73d092894bb894b725022c68f9b8b228d6"
+release_asset = "daimon-*-x86_64-linux"
+sha256 = "b8ff7087f86c91287cbf6dc62d59e40c949de398ba7c5f322e949d5ad8a27ca5"
 
 [depends]
-runtime = ["glibc"]
-build = ["cyrius"]
+runtime = []   # static binary
+build = []
 
 [marketplace]
 category = "system"
@@ -39,16 +41,14 @@ min_agnos_version = "2026.3.22"
 seccomp_mode = "desktop"
 network_access = true
 allowed_hosts = ["localhost", "127.0.0.1"]
-data_dir = "~/.daimon/"
+data_dir = "/var/lib/agnos/"
 
 [[marketplace.sandbox.landlock]]
-path = "~/.daimon/"
+path = "/var/lib/agnos/"
 access = "rw"
-
 [[marketplace.sandbox.landlock]]
 path = "/run/agnos/"
 access = "rw"
-
 [[marketplace.sandbox.landlock]]
 path = "/tmp"
 access = "rw"
@@ -57,14 +57,14 @@ access = "rw"
 ports = [8090]
 
 [build]
-make = "cyrius build"
-check = "cyrius test tests/daimon.tcyr"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/daimon $PKG/usr/bin/daimon
-chmod +x $PKG/usr/bin/daimon
-
+install -Dm755 daimon-*-x86_64-linux $PKG/usr/bin/daimon
 mkdir -p $PKG/etc/daimon
+mkdir -p $PKG/var/lib/agnos/agent-memory
+
+# The port is a bare argument: daimon has no --port flag.
 mkdir -p $PKG/usr/lib/systemd/system
 cat > $PKG/usr/lib/systemd/system/daimon.service << 'UNIT'
 [Unit]
@@ -73,7 +73,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/daimon serve --port 8090
+ExecStart=/usr/bin/daimon serve 8090
 Restart=always
 RestartSec=5
 

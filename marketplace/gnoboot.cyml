@@ -9,11 +9,11 @@
 # Consumed by agnova's bootloader phase (gnoboot is the default) — staged to the
 # ESP from /usr/lib/gnoboot/BOOTX64.EFI. See agnosticos/scripts/install-media.sh.
 #
-# Status: Pre-1.0 — v0.6.0.
+# Status: Pre-1.0 — v0.9.0.
 
 [package]
 name = "gnoboot"
-version = "0.6.0"
+version = "0.9.0"
 description = "gnoboot — sovereign UEFI bootloader for AGNOS (BOOTX64.EFI, replaces GRUB)"
 license = "GPL-3.0-only"
 groups = ["system", "boot", "cyrius"]
@@ -21,10 +21,9 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/gnoboot"
-release_asset = "gnoboot-*-src.tar.gz"
-# TODO: populate from release tarball (sha256 of the -src.tar.gz asset)
-sha256 = ""
+# The release attaches only the EFI file, so this is the tag archive GitHub generates.
+url = "https://github.com/MacCracken/gnoboot/archive/refs/tags/0.9.0.tar.gz"
+sha256 = "749f8f76e472381eda31820d8d3026a1308167a2e30c18cedbc22e7a899f4e34"
 
 [depends]
 runtime = []
@@ -42,11 +41,12 @@ seccomp_mode = "disabled"
 network_access = false
 
 [build]
+# Upstream's release command. It needs no git dep, so it runs offline, and it gives the
+# same bytes as the released BOOTX64.EFI.
 make = "CYRIUS_TARGET_EFI=1 cyrius build src/main.cyr build/BOOTX64.EFI"
 check = ""
 install = '''
-mkdir -p $PKG/usr/lib/gnoboot
-cp build/BOOTX64.EFI $PKG/usr/lib/gnoboot/BOOTX64.EFI
+install -Dm644 build/BOOTX64.EFI $PKG/usr/lib/gnoboot/BOOTX64.EFI
 '''
 
 [security]

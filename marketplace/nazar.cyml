@@ -17,18 +17,11 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/nazar"
 release_asset = "nazar-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "3e90a7863dd8ab1406f7cb2e56571c0a62dad175a1fe8c7bb41f5824e4c30a62"
 
 [depends]
-runtime = [
-    "glibc",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-]
+runtime = ["glibc"]
+build = []
 
 [marketplace]
 category = "system"
@@ -70,14 +63,13 @@ ports = [8095]
 depends_on = ["daimon", "hoosh"]
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 # Install binary
 mkdir -p $PKG/usr/local/bin
-cp target/release/nazar $PKG/usr/local/bin/nazar
+install -m755 nazar $PKG/usr/local/bin/nazar
 
 # Create data directory
 mkdir -p $PKG/usr/share/nazar
@@ -92,9 +84,8 @@ Wants=daimon.service
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/nazar --serve
+ExecStart=/usr/local/bin/nazar --headless --port 8095
 Environment=RUST_LOG=info
-Environment=NAZAR_PORT=8095
 Restart=on-failure
 RestartSec=3
 

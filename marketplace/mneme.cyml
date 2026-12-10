@@ -1,111 +1,75 @@
 # Mneme — AI-Native Knowledge Base & Notes for AGNOS
-# Personal knowledge management with semantic AI.
-# Cargo workspace: Rust.
+# Markdown notes in a vault, with keyword and semantic search, linking, RAG, and an
+# MCP server. Local-first; the index is patra's.
 #
-# Status: Released — 2026.3.18 (linux amd64 + arm64, SBOM + SHA256).
-# Source: https://github.com/MacCracken/mneme
+# Bin: mneme (the terminal UI) · mneme serve [port] (MCP server, 127.0.0.1:8100)
+# Lang: Cyrius (was a Rust workspace through 2026.3.18; 1.x is the port). ⚠ The
+#       version line restarted with the port, so 1.3.0 is newer than 2026.3.18.
+#
+# Status: Released — v1.3.0.
 
 [package]
 name = "mneme"
-version = "2026.3.18"
+version = "1.3.0"
 description = "Mneme — AI-Native Knowledge Base & Notes"
-license = "GPL-3.0-only"
-groups = ["productivity", "knowledge"]
+license = "AGPL-3.0-only"
+groups = ["productivity", "knowledge", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
 github_release = "MacCracken/mneme"
-release_asset = "mneme-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+release_asset = "mneme-*.tar.gz"
+sha256 = "3daf01a013abbb24f5ce6de28c09ffbe1b9a742df91c4dd7e65a6e398eaea64c"
 
 [depends]
-runtime = [
-    "glibc",
-    "sqlite",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-    "sqlite",
-]
+runtime = []   # static binary
+build = ["cyrius"]
 
 [marketplace]
 category = "productivity/knowledge"
 runtime = "native-binary"
 publisher = "Mneme"
-tags = ["notes", "knowledge", "ai", "rag", "wiki", "semantic"]
+tags = ["notes", "knowledge", "ai", "rag", "wiki", "semantic", "mcp", "cyrius"]
 min_agnos_version = "2026.3.11"
 
 [marketplace.sandbox]
 seccomp_mode = "desktop"
-network_access = false
-data_dir = "~/.local/share/mneme/"
+# daimon, for embeddings (MNEME_DAIMON_URL), and the MCP server's own port
+network_access = true
+allowed_hosts = ["localhost", "127.0.0.1"]
+data_dir = "~/.mneme/"
 
+# The vault. MNEME_VAULT moves it.
 [[marketplace.sandbox.landlock]]
-path = "~/.local/share/mneme/"
+path = "~/.mneme/"
 access = "rw"
 
-[[marketplace.sandbox.landlock]]
-path = "/tmp/.X11-unix/"
-access = "ro"
-
-[marketplace.sandbox.wayland]
-protocols = ["core", "xdg-shell"]
-
 [marketplace.services]
-ports = []
+ports = [8100]
 depends_on = []
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# Upstream's release command. It needs no git dep, so it runs offline, and it gives the
+# same bytes as the released `mneme` binary.
+make = "cyrius deps && cyrius build src/main.cyr build/mneme"
+check = "cyrius deps --verify"
 install = '''
-# Install binary
-mkdir -p $PKG/usr/local/bin
-cp target/release/mneme $PKG/usr/local/bin/mneme
+install -Dm755 build/mneme $PKG/usr/bin/mneme
 
-# Create data directory
-mkdir -p $PKG/usr/share/mneme
-
-# Desktop entry
 mkdir -p $PKG/usr/share/applications
 cat > $PKG/usr/share/applications/mneme.desktop << 'DSKEOF'
 [Desktop Entry]
 Name=Mneme
 Comment=AI-Native Knowledge Base & Notes
-Exec=/usr/local/bin/mneme
+Exec=mneme
 Icon=mneme
+Terminal=true
 Type=Application
 Categories=Office;TextTools;
-MimeType=text/markdown;text/plain;
 Keywords=notes;knowledge;ai;rag;wiki;semantic;
 DSKEOF
-
-# Systemd user service (background semantic indexer)
-mkdir -p $PKG/usr/lib/systemd/user
-cat > $PKG/usr/lib/systemd/user/mneme-indexer.service << 'SVCEOF'
-[Unit]
-Description=Mneme Semantic Indexer
-
-[Service]
-Type=simple
-ExecStart=/usr/local/bin/mneme --indexer-only
-Environment=RUST_LOG=info
-Restart=on-failure
-RestartSec=3
-
-[Install]
-WantedBy=default.target
-SVCEOF
 '''
-post_install = ""
 
 [security]
 hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
-cflags = "-O2 -pipe"
-ldflags = "-Wl,--as-needed"

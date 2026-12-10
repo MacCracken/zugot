@@ -1,50 +1,53 @@
 # Takumi — Package build system for AGNOS
-# Builds .ark packages from CYML/TOML recipes. Used by ark and bazaar.
+# Builds signed, reproducible .ark packages from CYML recipes. Used by ark and bazaar.
 #
 # Name: Takumi (Japanese: 匠 — artisan, craftsman)
-# Bin: takumi
-# Lang: Cyrius (port-in-progress from 2034 lines of Rust; upstream cyrius.cyml at 0.8.0)
+# Bin: takumi (validate, list, order, build)
+# Lang: Cyrius (a port of the Rust original)
 #
-# Status: Pre-release — recipe pinned at 0.1.0; upstream has no published
-#         release yet, only a default-branch cyrius.cyml at 0.8.0. Bump
-#         once MacCracken/takumi cuts its first release.
+# Status: Released — v1.1.3.
 
 [package]
 name = "takumi"
-version = "0.1.0"
-description = "Takumi — package build system for AGNOS (.ark packages from TOML recipes)"
+version = "1.1.3"
+description = "Takumi — package build system for AGNOS (.ark packages from CYML recipes)"
 license = "GPL-3.0-only"
-groups = ["library", "package-management", "cyrius"]
+groups = ["tool", "package-management", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
 github_release = "MacCracken/takumi"
-release_asset = "takumi-*-src.tar.gz"
-sha256 = ""  # TODO: populate once MacCracken/takumi cuts its first release
+release_asset = "takumi"
+sha256 = "78088a840cb4befd75f1b4d2063a5a34e11fd46e44fda12be5a3b21d28d6c42d"
 
 [depends]
-runtime = ["glibc"]
-build = ["cyrius"]
+# The binary is static. It runs build steps through /bin/sh, and patches through patch(1).
+runtime = ["bash", "coreutils", "patch"]
+build = []
 
 [marketplace]
-category = "library"
+category = "system-tools"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["build-system", "package", "recipe", "ark", "rust"]
+tags = ["build-system", "package", "recipe", "ark", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
 seccomp_mode = "basic"
-network_access = false
+# Build steps run with no network; takumi itself downloads each recipe's source.
+network_access = true
+
+# Build roots and finished packages (/tmp/takumi-build)
+[[marketplace.sandbox.landlock]]
+path = "/tmp"
+access = "rw"
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-cp takumi $PKG/usr/bin/takumi
-chmod +x $PKG/usr/bin/takumi
+install -Dm755 takumi $PKG/usr/bin/takumi
 '''
 
 [security]

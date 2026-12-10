@@ -1,0 +1,46 @@
+# Iam — system information for a login banner (a fastfetch equivalent)
+# The inverse of whoami: whoami says who the user is, iam says what the system is.
+# No themes, no plugins.
+#
+# Written in Cyrius. Recipe installs the upstream prebuilt tarball, as base/owl does:
+# `cyrius build` clones git deps, and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release has no AGNOS build, and upstream's CI does not compile
+# one.
+
+[package]
+name = "iam"
+version = "1.2.1"
+description = "Iam — system information display (fastfetch equivalent)"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/iam/releases/download/1.2.1/iam-1.2.1-x86_64-linux.tar.gz"
+sha256 = "f405c91c4becc0a80e549fcba2ae5ad7a3722d3e01b1cfe67dead9a4b513110c"
+patches = []
+
+[depends]
+runtime = []   # static binary
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+# The steps run inside the tarball's one top-level directory.
+install -Dm755 iam $PKG/usr/bin/iam
+
+mkdir -p $PKG/usr/share/doc/iam
+install -m644 LICENSE README.md VERSION $PKG/usr/share/doc/iam/
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

@@ -1,0 +1,47 @@
+# Hapi — dotfile and symlink farm manager (a GNU stow equivalent)
+# Each package lists its links in a hapi.cyml manifest. `hapi link bash`, `hapi sync`,
+# `hapi adopt ~/.zshrc`.
+#
+# Name: Hapi (Hawaiian: happy; also Home Asset Provisioning Interface)
+# Written in Cyrius. Recipe installs the upstream prebuilt tarball, as base/owl does:
+# `cyrius build` clones git deps, and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release has no AGNOS build; upstream's CI compiles one but
+# does not publish it.
+
+[package]
+name = "hapi"
+version = "1.7.1"
+description = "Hapi — dotfile and symlink farm manager (GNU stow equivalent)"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/hapi/releases/download/1.7.1/hapi-1.7.1-x86_64-linux.tar.gz"
+sha256 = "f7d2d064dab9eec6746f54beac112995e2e8ef91903f7ede026dab82e7ec7575"
+patches = []
+
+[depends]
+runtime = []   # static binary
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+# The steps run inside the tarball's one top-level directory.
+install -Dm755 hapi $PKG/usr/bin/hapi
+
+mkdir -p $PKG/usr/share/doc/hapi
+install -m644 LICENSE README.md VERSION $PKG/usr/share/doc/hapi/
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

@@ -1,137 +1,78 @@
-# AgnosAI — Rust-native AI agent orchestration engine for AGNOS marketplace
-# Multi-agent crew execution, LLM routing (15 providers via hoosh), GPU-aware
-# scheduling, WASM/OCI/process sandboxing, adaptive learning, MCP + A2A + SSE.
-# Built in Rust; replaces CrewAI as the core engine for Agnostic platform.
+# AgnosAI — AI agent orchestration engine for the AGNOS marketplace
+# Multi-agent crew execution, LLM routing through hoosh, GPU-aware scheduling,
+# native/WASM/OCI/process tool sandboxing, adaptive learning, MCP + A2A + SSE.
+# The engine under the Agnostic platform.
 #
-# Status: Released — v1.1.0. SemVer for crate consumers.
-# 9 crates: core, orchestrator, llm, fleet, sandbox, tools, learning, definitions, server.
+# Bin: agnosai (an HTTP server; settings come from AGNOSAI_* variables)
+# Lang: Cyrius (was Rust through 1.1.0; 2.x is the port)
+#
+# Status: Released — v2.6.1.
 
 [package]
 name = "agnosai"
-version = "1.1.0"
-description = "AgnosAI — Rust-native AI agent orchestration engine"
+version = "2.6.1"
+description = "AgnosAI — provider-agnostic AI orchestration: crews, tasks, tools, agent delegation"
 license = "GPL-3.0-only"
-groups = ["server", "ai", "agent-automation", "rust"]
+groups = ["server", "ai", "agent-automation", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
-# Rust binary built by GitHub Actions CI.
-# Release: https://github.com/MacCracken/agnosai/releases
-# Asset format: agnosai-server-YYYY.M.DD-linux-{amd64,arm64}.tar.gz
 github_release = "MacCracken/agnosai"
-release_asset = "agnosai-server-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+release_asset = "agnosai"
+sha256 = "5e3d92a2254ad24c59b1b212a14ba5cb136d00ef1f32f6545f7b60cf0afe2b5c"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-    "sqlite",
-    "zlib",
-]
-build = [
-    "rust",
-    "openssl",
-    "zlib",
-    "protobuf",
-]
+# The binary is static. WASM tools also need wasmtime, which has no recipe here.
+runtime = []
+build = []
 
 [marketplace]
 category = "ai-platform"
 runtime = "native-binary"
 publisher = "AgnosAI"
-tags = ["agent-orchestration", "ai-agents", "crew-execution", "llm-routing", "mcp", "a2a", "gpu-scheduling", "wasm-sandbox", "rust"]
+tags = ["agent-orchestration", "ai-agents", "crew-execution", "llm-routing", "mcp", "a2a", "gpu-scheduling", "wasm-sandbox", "cyrius"]
 min_agnos_version = "2026.3.18"
 
 [marketplace.sandbox]
 seccomp_mode = "desktop"
 network_access = true
+# Providers are reached through hoosh (HOOSH_URL, http://127.0.0.1:8088 by default).
 allowed_hosts = [
     "localhost",
     "127.0.0.1",
-    # LLM providers (routed via hoosh, but direct access for fleet federation)
-    "api.anthropic.com",
-    "api.openai.com",
-    "api.groq.com",
-    "api.deepseek.com",
-    "api.mistral.ai",
-    "openrouter.ai",
-    # Ollama / LM Studio local
-    "localhost:11434",
-    "localhost:1234",
-    # HuggingFace (model definitions/presets)
-    "huggingface.co", "*.huggingface.co",
 ]
 data_dir = "~/.agnosai/"
 
 [[marketplace.sandbox.landlock]]
 path = "~/.agnosai/"
 access = "rw"
-
 [[marketplace.sandbox.landlock]]
 path = "/tmp"
 access = "rw"
-
-# GPU device access for GPU-aware fleet scheduling
+# GPU device access for GPU-aware scheduling
 [[marketplace.sandbox.landlock]]
 path = "/dev/dri"
 access = "rw"
-
-# CUDA/ROCm libraries
-[[marketplace.sandbox.landlock]]
-path = "/usr/lib/cuda"
-access = "ro"
-
-[[marketplace.sandbox.landlock]]
-path = "/opt/rocm"
-access = "ro"
-
 # IPC with AGNOS agent runtime (daimon) and LLM gateway (hoosh)
 [[marketplace.sandbox.landlock]]
 path = "/run/agnos/"
 access = "rw"
 
 [marketplace.services]
-# AgnosAI REST/gRPC API + SSE
+# REST API + SSE. 8080 unless AGNOSAI_PORT says otherwise; the unit below keeps 8091.
 ports = [8091]
 depends_on = ["llm-gateway"]
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release"
-check = "cargo test --workspace"
+make = ""
+check = ""
 install = '''
-# Install the server binary
-mkdir -p $PKG/usr/lib/agnosai/bin
-cp target/release/agnosai-server $PKG/usr/lib/agnosai/bin/agnosai-server
-chmod +x $PKG/usr/lib/agnosai/bin/agnosai-server
+install -Dm755 agnosai $PKG/usr/bin/agnosai
 
-# Symlink into PATH
-mkdir -p $PKG/usr/bin
-ln -sf /usr/lib/agnosai/bin/agnosai-server $PKG/usr/bin/agnosai-server
-
-# Default config directory
-mkdir -p $PKG/etc/agnosai
-
-# Desktop entry for aethersafha
-mkdir -p $PKG/usr/share/applications
-cat > $PKG/usr/share/applications/agnosai.desktop << 'EOF'
-[Desktop Entry]
-Name=AgnosAI
-Comment=AI agent orchestration engine
-GenericName=Agent Orchestrator
-Exec=agnosai-server
-Icon=agnosai
-Terminal=false
-Type=Application
-Categories=Development;ArtificialIntelligence;
-StartupNotify=true
-StartupWMClass=agnosai
-EOF
-
-# Systemd service unit
+# ⚠ The server listens on every interface, and has no authentication until
+# AGNOSAI_AUTH_ENABLED=true and a key (AGNOSAI_AUTH_SECRET or AGNOSAI_JWT_PUBLIC_KEY)
+# are set. Put them in ~/.config/agnosai/env before enabling the unit.
 mkdir -p $PKG/usr/lib/systemd/user
 cat > $PKG/usr/lib/systemd/user/agnosai.service << 'EOF'
 [Unit]
@@ -141,8 +82,10 @@ Wants=agnos-llm-gateway.service
 
 [Service]
 Type=simple
-ExecStart=/usr/lib/agnosai/bin/agnosai-server
-Environment=AGNOSAI_DATA_DIR=%h/.agnosai
+ExecStart=/usr/bin/agnosai
+Environment=AGNOSAI_PORT=8091
+Environment=AGNOSAI_STATE_DIR=%h/.agnosai
+EnvironmentFile=-%h/.config/agnosai/env
 Restart=on-failure
 RestartSec=5
 

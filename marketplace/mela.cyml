@@ -1,34 +1,38 @@
 # Mela — App marketplace for AGNOS
-# Agent and application discovery, installation, updates, ratings.
+# Discovery, distribution and trust verification for applications and agents:
+# signed, integrity-checked, recorded in a transparency log. ark consumes it.
 #
 # Name: Mela (Hindi: मेला — fair, gathering)
-# Lib: mela = "0.1.0" in Cargo.toml
+# Lib: dist/mela.cyr. Consumers take it as a [deps.mela] git dep; it has no program of
+#      its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was Rust at 0.1.0; the Cyrius port retired the
+#       Rust original at 1.1.6)
 #
-# Status: Released — v0.1.0.
+# Status: Released — v1.5.2.
 
 [package]
 name = "mela"
-version = "0.1.0"
+version = "1.5.2"
 description = "Mela — app marketplace for AGNOS"
 license = "GPL-3.0-only"
-groups = ["library", "marketplace", "rust"]
+groups = ["library", "marketplace", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/mela"
-release_asset = "source"
-sha256 = ""  # TODO: populate from release tarball
+# The release attaches no source tarball, so this is the tag archive GitHub generates.
+url = "https://github.com/MacCracken/mela/archive/refs/tags/1.5.2.tar.gz"
+sha256 = "08d91321da5659116c349bc6cf28c03cc41e6574e6986d1bbc753cafa50107ba"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["marketplace", "app-store", "discovery", "install", "rust"]
+tags = ["marketplace", "app-store", "discovery", "install", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -36,13 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (agnostik), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/mela
+mkdir -p $PKG/usr/lib/mela/dist
+install -m644 dist/* $PKG/usr/lib/mela/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/mela/
 cp -r src $PKG/usr/lib/mela/
-cp Cargo.toml $PKG/usr/lib/mela/
-cp VERSION $PKG/usr/lib/mela/
 '''
 
 [security]

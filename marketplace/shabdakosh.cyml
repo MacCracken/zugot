@@ -1,34 +1,36 @@
 # Shabdakosh — Pronunciation dictionary for AGNOS
-# Curated pronunciation lexicon, exception handling.
+# ARPABET/IPA to phoneme mapping, CMUdict/PLS/SSML/JSON I/O, user overlay.
 #
 # Name: Shabdakosh (Hindi: dictionary)
-# Lib: shabdakosh = "2.0.0" in Cargo.toml
+# Lib: dist/shabdakosh.cyr. Consumers take it as a [deps.shabdakosh] git dep; it has
+#      no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 2.0.0; 3.x is the port)
 #
-# Status: Released — v2.0.0.
+# Status: Released — v3.2.0.
 
 [package]
 name = "shabdakosh"
-version = "2.0.0"
+version = "3.2.0"
 description = "Shabdakosh — pronunciation dictionary"
 license = "GPL-3.0-only"
-groups = ["library", "media", "rust"]
+groups = ["library", "media", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/shabdakosh"
-release_asset = "source"
-sha256 = "dc42ad5142133d521f2fb82a30d8e36d538a80a7f80f48bb210b3f21ff714518"
+release_asset = "shabdakosh-*.tar.gz"
+sha256 = "bcd4bbf9d2de2196ec2ac7067a2693ede97ebcf6be2e41b09588c9e4484f0ca1"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["pronunciation", "dictionary", "lexicon", "speech", "linguistics", "rust"]
+tags = ["pronunciation", "dictionary", "lexicon", "speech", "linguistics", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (svara, varna), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/shabdakosh
+mkdir -p $PKG/usr/lib/shabdakosh/dist
+install -m644 dist/* $PKG/usr/lib/shabdakosh/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/shabdakosh/
 cp -r src $PKG/usr/lib/shabdakosh/
-cp Cargo.toml $PKG/usr/lib/shabdakosh/
-cp VERSION $PKG/usr/lib/shabdakosh/
+cp -r data $PKG/usr/lib/shabdakosh/
 '''
 
 [security]

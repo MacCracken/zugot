@@ -136,6 +136,19 @@ base/gvisor
 base/firecracker
 
 # =========================================================================
+# TIER 1f: AGNOS command-line tools (static binaries; kriya is compiled by cyrius)
+# =========================================================================
+base/cyrius
+base/kriya
+base/sit
+base/commandress
+base/hapi
+base/iam
+base/chakshu
+base/bannermanor
+base/kii
+
+# =========================================================================
 # TIER 2: Build system tools (needed for desktop stack)
 # =========================================================================
 base/ninja

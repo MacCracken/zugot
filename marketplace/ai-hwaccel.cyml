@@ -5,13 +5,15 @@
 # plans, and training memory estimation.
 #
 # CLI: ai-hwaccel --table, --pretty, --summary, --watch <secs>, --family gpu
+# `--cost` reads data/cloud_pricing.json, which the binary does not carry: pass `--data-dir`
+# or set AI_HWACCEL_DATA_DIR.
 # Lang: Cyrius (was Rust through 1.x; 2.x is the Cyrius rewrite)
 #
-# Status: Released — v2.3.12.
+# Status: Released — v2.5.6.
 
 [package]
 name = "ai-hwaccel"
-version = "2.3.12"
+version = "2.5.6"
 description = "ai-hwaccel — Universal AI hardware accelerator detection and workload planning"
 license = "GPL-3.0-only"
 groups = ["tool", "library", "ai", "hardware", "cyrius"]
@@ -21,17 +23,17 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/ai-hwaccel"
 release_asset = "ai-hwaccel-*-x86_64-linux"
-sha256 = "9c04f2767d2b272aa51d57d0bc3d86200611ebb49cdbf018825d5fb1fd897782"
+sha256 = "09436db2d8204230b55d899f55cbc10110a8b3c87ae647fb1897fe52f0c63049"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = []
 
 [marketplace]
 category = "system-tools"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["gpu", "tpu", "npu", "cuda", "rocm", "metal", "vulkan", "gaudi", "inferentia", "trainium", "hardware-detection", "accelerator", "quantization", "sharding", "rust"]
+tags = ["gpu", "tpu", "npu", "cuda", "rocm", "metal", "vulkan", "gaudi", "inferentia", "trainium", "hardware-detection", "accelerator", "quantization", "sharding", "cyrius"]
 min_agnos_version = "2026.3.19"
 
 [marketplace.sandbox]

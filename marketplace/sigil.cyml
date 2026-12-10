@@ -1,37 +1,38 @@
 # Sigil — System-wide trust verification for AGNOS
-# Ed25519 signing, SHA-256/512 integrity, HMAC, HKDF, AES-256-GCM,
-# publisher keyring, revocation, key rotation, batch verification, key
-# pinning, trust delegation, cross-signing, CRL distribution, audit logging.
+# Ed25519 and ML-DSA signing, SHA-256/512 integrity, HMAC, HKDF, AES-256-GCM,
+# X.509, publisher keyring, revocation, trust delegation, audit logging.
 #
 # Name: Sigil (Latin: seal)
-# Bin: sigil (smoke verifier CLI; the library is consumed via `[deps.sigil]`)
-# Lang: Cyrius (was a Rust crate through 2.4.x; 2.9.x is the Cyrius rewrite)
+# Lib: dist/sigil.cyr, and 13 profile bundles beside it. Consumers take it as a
+#      [deps.sigil] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 2.4.x; 2.9.x is the
+#       Cyrius rewrite)
 #
-# Status: Released — v3.7.16.
+# Status: Released — v3.14.0.
 
 [package]
 name = "sigil"
-version = "3.7.16"
+version = "3.14.0"
 description = "Sigil — system-wide trust verification (signing, integrity, revocation, delegation)"
 license = "GPL-3.0-only"
 groups = ["library", "security", "crypto", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/sigil"
 release_asset = "sigil-*.tar.gz"
-sha256 = "236dc72aa968bfee9bb171218ed0697810f93f20410f286c3a1157b4737168cd"
+sha256 = "eeb758d4af91f85f9147b2340e5fb7e155b9afba50b7408295d774080a0e9f09"
 
 [depends]
-runtime = ["glibc"]
+runtime = []
 build = ["cyrius"]
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["trust", "verification", "signing", "integrity", "revocation", "ed25519", "security", "crypto", "rust"]
+tags = ["trust", "verification", "signing", "integrity", "revocation", "ed25519", "security", "crypto", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -39,12 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/sigil $PKG/usr/bin/sigil
-chmod +x $PKG/usr/bin/sigil
+mkdir -p $PKG/usr/lib/sigil/dist
+install -m644 dist/* $PKG/usr/lib/sigil/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/sigil/
+cp -r src $PKG/usr/lib/sigil/
 '''
 
 [security]

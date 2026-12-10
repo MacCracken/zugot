@@ -7,8 +7,179 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ## [Unreleased]
 
+### Security
+
+- `shakti` 0.7.0 → **0.7.4** (`9fe1f8e3…`): fixes a root hole. In every earlier version any user could
+  choose the policy file with `-p`, and so run commands as root. The old recipe also installed the program
+  mode 0755, so it could not escalate at all; it is now 4755, as upstream's installer sets it. The source is
+  a pinned URL, because GitHub's "latest release" for shakti is still 0.2.2. No policy is shipped.
+
+### Added
+
+Eight recipes in `base/` for the AGNOS image's command-line tools, at their latest releases. Each SHA256 was
+computed from the download and matches upstream's checksum file, except `kriya`: it uses GitHub's tag
+archive, because its release has no checksum file and no source tarball. Their install steps have been
+checked against the release contents, not run.
+
+- `kriya` **1.9.3** (`e1153a2b…`): coreutils-equivalent, 38 utilities in one program. Their names belong to
+  coreutils, findutils, grep and which, so the links are in `/usr/lib/kriya/bin` and not in `/usr/bin`.
+  Built from source, with no network, to the same bytes as the released binary.
+- `commandress` **1.6.0** (`420e25e5…`): shell prompt, installed as `cmdrs`.
+- `sit` **1.13.4** (`24f19674…`): version control.
+- `hapi` **1.7.1** (`f7d2d064…`): dotfile manager.
+- `iam` **1.2.1** (`f405c91c…`): system information.
+- `chakshu` **0.12.1** (`6b82edf6…`): system monitor, installed as `shu`. Upstream marks it a pre-release,
+  so it uses a pinned URL.
+- `bannermanor` **1.10.0** (`ad1535e8…`): ASCII banners, installed as `bnrmr`, with its fonts and man page.
+- `kii` **2.7.0** (`eb339ca9…`): image to terminal art.
+
+All eight are Linux builds, and each recipe says so. `kriya` and `kii` also release an AGNOS build.
+
+- `build-order.txt` gains a tier for them, with `base/cyrius`, which compiles kriya: 225 → 234.
+- Base count 165 → 173, total 563 → 571.
+- ⚠ `dist/zugot.cyr` is stale until `scripts/gen-dist.sh` is run. bazaar validates against that index.
+
+### First-party release sync — 2026-12-10
+
+Every recipe whose source is a `MacCracken/*` repo, checked against that repo's latest published release:
+120 recipes, 99 changed (88 to a new version, 11 repaired at the version they had), 15 already current, and
+6 that cannot move (below). **Every SHA256 was computed from the downloaded file.** Release assets also
+match GitHub's asset digest, and the release's own checksum file where there is one (`agnova`, `ark`,
+`bhava`, `bullshift`, `kiran`, `mela` and `takumi` have none). `bhava`, `kiran`, `agnova`, `gnoboot` and
+`mela` use GitHub's tag archive, which no upstream checksum covers.
+
+⚠ The new install steps have been checked against the contents of each release, not run end to end.
+
+#### base
+
+- `cyrius` 6.2.12 → **6.7.18** (`1411e773…`), here and in marketplace. **The old layout did not work**:
+  `cyrius` looks for its compiler and stdlib under `$CYRIUS_HOME/versions/<version>`, and the recipe put
+  them in `/usr/bin` and `/usr/lib/cyrius/lib`, so a packaged `cyrius` could build nothing. It now installs
+  that tree at `/usr/lib/cyrius`, with a small `/usr/bin/cyrius` that points at it. Checked by rebuilding
+  hisab 3.5.0 with it, offline: the same bytes as the released binary. The `cc5` and `cyrc` symlinks are
+  gone, and so is `/usr/bin/ark`, a stub that collided with the `ark` package.
+- `agnos-kernel` 1.45.10 → **1.57.19** (`29c4daef…`), here and in marketplace. Both install the released
+  image. The source tarball now needs sibling checkouts of kashi and rekha to build.
+- `kybernet` 1.3.4 → **1.12.0** (`b88625bf…`), here and in marketplace. Both install the released binary,
+  because compiling it clones four git deps. As before, base installs it as
+  `/usr/bin/kybernet` and marketplace as `/sbin/init`.
+- `cyim` 1.7.3 → **1.13.2** (`a0c6ae79…`): its grammars are built in, so the copy in `/usr/share/cyim`,
+  which it never read, is no longer installed.
+- `owl` 1.4.0 → **1.6.1** (`0528cfc8…`): the tarball has no `grammars/` any more (49 are built in), so the
+  old install step would have failed.
+- `bazaar` 1.0.2 → **1.0.7** (`9d14778c…`).
+
+#### marketplace — Rust recipes rewritten for the Cyrius releases
+
+Language, groups, tags, dependencies, build steps and header comments all changed.
+
+- Libraries, which now install `dist/` (the bundles and their `.deps`), `src/`, `cyrius.cyml` and `VERSION`
+  under `/usr/lib/<name>`: `bijli` 1.1.0 → **2.0.1** (`55ce0b53…`), `bodh` 1.0.0 → **2.0.2** (`35373e3a…`),
+  `dhvani` 1.1.0 → **2.11.3** (`98dc5549…`), `garjan` 1.1.0 → **2.8.0** (`5fde8a36…`), `ghurni` 1.0.0 →
+  **2.8.0** (`c97da523…`), `goonj` 1.4.3 → **2.3.2** (`a29adf93…`), `impetus` 1.3.0 → **2.0.0**
+  (`6c7df766…`), `jantu` 1.1.0 → **2.0.2** (`e685cb3a…`), `jivanu` 1.0.0 → **2.0.3** (`b5ae00ad…`), `kimiya`
+  1.1.1 → **2.0.2** (`c42c5553…`), `mastishk` 1.1.0 → **2.0.2** (`50233a66…`), `mela` 0.1.0 → **1.5.2**
+  (`08d91321…`), `naad` 1.2.5 → **2.3.5** (`47e10735…`), `nidhi` 1.1.0 → **2.3.0** (`b500d20f…`), `prakash`
+  1.2.0 → **2.15.2** (`e5894e05…`), `prani` 1.1.0 → **2.3.3** (`3d7f7c3e…`), `pravash` 1.2.0 → **2.0.1**
+  (`316ff19d…`), `ranga` 1.0.0 → **2.4.0** (`9b336adf…`), `samay` 0.1.0 → **1.5.1** (`841df0c7…`), `sangha`
+  1.0.0 → **2.0.2** (`1ebea2f2…`), `sankhya` 2.0.0 → **3.4.0** (`9b020119…`), `shabda` 2.0.0 → **3.2.0**
+  (`df763afa…`), `shabdakosh` 2.0.0 → **3.2.0** (`bcd4bbf9…`), `sharira` 1.1.0 → **2.1.2** (`c9c2d827…`),
+  `soorat` 1.0.0 → **2.0.1** (`e6127a86…`), `svara` 2.0.0 → **3.14.0** (`1a1f374d…`), `szal` 2.0.0 →
+  **2.3.3** (`98f09493…`), `tanmatra` 1.2.1 → **2.1.0** (`d5d3f768…`), `ushma` 1.3.0 → **2.0.1**
+  (`6dc3b69a…`).
+- `selah` 2026.3.17 → **1.0.2** (`3bf5cc11…`): the number goes **down**, because upstream left date
+  versions. selah is now a library; its GUI and CLI moved to taswir, which has no release yet.
+- `jalwa` 2026.3.22 → **1.5.2** (`6de7f26c…`): the number goes **down** with the port. Audio only for now.
+- `mneme` 2026.3.18 → **1.3.0** (`3daf01a0…`): the number goes **down** with the port. License corrected to
+  `AGPL-3.0-only`. Built from source, byte-identical to the released binary.
+- `aethersafha` 0.1.0 → **0.18.2** (`55be8a36…`): no longer a Wayland compositor, so the Wayland, libinput
+  and Mesa dependencies are gone. License corrected to `AGPL-3.0-only`.
+- `agnosai` 1.1.0 → **2.6.1** (`5e3d92a2…`): the program is `agnosai` now, not `agnosai-server`. ⚠ It
+  listens on every interface with authentication off until it is configured. The recipe says how.
+- `stiva` 2.0.0 → **3.2.0** (`33832a64…`): now a program, not a crate. License is `GPL-3.0-or-later`, which
+  upstream's LICENSE, manifest and README all say.
+
+#### marketplace — program recipes that were really libraries
+
+These installed a self-test or a "ready" message as `/usr/bin/<name>`, and not the library. They now install
+the library, as above, and no program: `abaco` 2.3.0 → **2.8.0** (`d6d809e9…`), `avatara` 2.7.2 → **2.17.0**
+(`d8d23240…`), `hisab` 2.6.6 → **3.5.0** (`733bc50e…`), `itihas` 2.3.5 → **2.7.0** (`f125d268…`), `kavach`
+3.4.2 → **3.14.9** (`bc4d9586…`), `libro` 2.7.4 → **2.11.3** (`b0b38c99…`), `majra` 2.4.7 → **2.13.0**
+(`79b6e1e6…`), `nein` 1.5.3 → **1.9.3** (`a91fe6ed…`), `nous` 1.2.6 → **1.7.4** (`d0f497f0…`), `shravan`
+2.3.2 → **2.12.6** (`691e1c28…`), `sigil` 3.7.16 → **3.14.0** (`eeb758d4…`), `t-ron` 2.1.6 → **2.2.5**
+(`3cb123d2…`).
+
+#### marketplace — other Cyrius recipes
+
+- Built from source now, with no network, byte-identical to the released binaries: `agnoshi` 1.7.0 →
+  **2.2.0** (`40b5e253…`), `agnova` 0.1.0 → **0.7.2** (`49687334…`), `gnoboot` 0.6.0 → **0.9.0**
+  (`749f8f76…`), `yukti` 2.2.5 → **2.5.0** (`83aab2df…`).
+- Prebuilt binary now, because compiling them clones git deps: `argonaut` 1.8.3 → **1.20.0** (`843b1737…`),
+  `daimon` 1.2.9 → **2.5.6** (`b8ff7087…`) (its unit passes the port as a bare argument; there is no
+  `--port`).
+- `ark` 0.8.0 → **1.5.1** (`c4fb3bae…`): its install step held a literal `\n`, which put the binary at a
+  wrong path.
+- `aegis` 1.0.1 → **1.2.2** (`3449c667…`): the service unit is gone. The program prints one line and exits,
+  so `Restart=always` would have restarted it every five seconds.
+- `vidya` 2.7.3 → **3.0.0** (`eb51d376…`): installs the prebuilt tarball, with a wrapper that starts it in
+  `/usr/share/vidya`, the only place it finds its content.
+- `takumi` 0.1.0 → **1.1.3** (`78088a84…`): first real release in the recipe.
+- Version and hash, with small changes to dependencies and steps (static binaries no longer list `glibc`,
+  and the libraries install as above): `agnostic` 0.4.0 → **0.4.5** (`8ee1a817…`), `agnostik` 1.3.1 →
+  **2.0.0** (`3ae710a6…`), `ai-hwaccel` 2.3.12 → **2.5.6** (`09436db2…`), `bote` 2.7.6 → **3.8.15**
+  (`1bdc83c6…`), `hoosh` 2.4.6 → **2.12.3** (`4d869754…`), `ifran` 2.5.0 → **2.5.1** (`254ede20…`), `mabda`
+  3.2.2 → **4.5.3** (`f9a3ac22…`), `patra` 1.11.2 → **1.17.0** (`42233334…`), `phylax` 1.2.0 → **1.3.3**
+  (`37c95993…`), `pramana` 2.0.0 → **2.0.2** (`76817f90…`), `varna` 2.4.3 → **2.6.0** (`183cda86…`).
+
+#### marketplace — still Rust or prebuilt
+
+- `bhava` 2.0.0 → **2.1.0** (`e2533b0d…`).
+- SecureYeoman: `secureyeoman` 0.5.3 → **0.5.5** (`76ac2a4c…`), `secureyeoman-agent` 0.5.3 → **0.5.5**
+  (`8bd210a1…`), `secureyeoman-lite` 0.5.3 → **0.5.5** (`8bd210a1…`), `secureyeoman-primary` 0.5.3 →
+  **0.5.5** (`76ac2a4c…`), `secureyeoman-sqlite` 0.5.3 → **0.5.5** (`cd61bc05…`). They start with `start`,
+  the documented command, not `--serve`.
+- `tarang` 2026.3.18 → **1.0.0** (`9b2dd60c…`): the number goes **down**, because upstream left date
+  versions.
+- `shruti` 2026.3.21 → **2026.3.20** (`03964fdd…`): 2026.3.21 is a tag with no release, so the recipe moves
+  back to the published one. The `--engine-only` service is gone; the program has no such option.
+- Same version, repaired. Their source is a prebuilt tarball, but the steps ran `cargo build`. They now
+  install what the tarball holds, and all but `photisnadi` gain the `sha256` they lacked: `aequi`
+  (`98ad55b0…`), `bullshift` (`bb990276…`), `delta` (`655d6ab6…`), `nazar` (`3e90a786…`), `photisnadi`
+  (`be446b6b…`), `rahd` (`261becfd…`), `rasa` (`77eaddac…`), `sutra` (`4df3b55f…`), `tazama` (`d09be2d2…`),
+  `vidhana` (`7c7b2834…`). `bullshift` and `rasa` release only a server, not the application.
+- `kiran` 1.0.0 (`643a4861…`): no release file, so it uses the tag archive, and its `sha256` is filled.
+- Licenses corrected against upstream: `rasa` and `tazama` `AGPL-3.0-only`, `bullshift` and `photisnadi`
+  `MIT`, `aequi` `MIT OR AGPL-3.0-only`.
+
+#### ai, edge
+
+- `ai/ifran` 2.5.0 → **2.5.1** (`2b25aced…`), from upstream's own draft of this recipe.
+- `secureyeoman-edge` 0.5.3 → **0.5.5** (`34d7a553…`): it needs `glibc`; the recipe said it was static.
+
+#### Not updated
+
+- `marketplace/agnosys` 1.4.3: upstream renamed the repo to `agnodrm` (1.8.1) and narrowed it.
+- `abacus`, `salai`, `seema`, `tanur`: no release yet.
+- `edge/agnos-edge-agent`: its asset answers 404, and no later agnosticos release has one.
+- ⚠ takumi 1.1.3 cannot unpack a release asset that is a bare binary. 26 of these recipes use one, and 3 of
+  the new ones (`commandress`, `sit`, `kii`). See `docs/development/roadmap.md`, which lists this and the
+  other open items.
+- Validators: `validate_recipes.py` is clean, as before. `takumi validate` goes from 25 invalid recipes to
+  5, the five above that have no file to hash.
+
+### Removed
+
+- **`marketplace/murti.cyml`**: the recipe built a repo that no longer exists. `MacCracken/murti` was a pre-pivot Rust crate (0.1.0, a broker over 15 external inference engines; the recipe's `sha256` was never populated). It was deleted from GitHub on 2026-11-10. AGNOS's plan has no murti package: the model-load seam it was meant to provide lives inside hoosh (agnosticos `docs/development/planning/murti.md`). This reverses the earlier call to keep it as a roadmapped placeholder, since there is no longer anything to wait for. No other recipe depended on it.
+  - Marketplace count 112 → 111, total 563.
+  - `docs/development/roadmap.md` no longer lists it among the recipes awaiting a first tag.
+  - ⚠ `dist/zugot.cyr` still lists `murti`. The file is generated (`scripts/gen-dist.sh`, which reads `git rev-parse` for its header), so it was not edited by hand. It has not been regenerated since 2026-07-03 and also lags the other recipes added since. bazaar's vendored `lib/zugot.cyr` follows on the next zugot tag after regeneration.
+
 ### Changed
 
+- **`marketplace/agnostic.cyml`** 0.3.0 → **0.4.0**, the latest release. Nothing in the recipe's shape moved:
+  still the static native binary, and a crew's new `target` needs no change here, because
+  `AGNOSTIC_TARGET_HOSTS` is the operator's to set. **SHA256 verified** (`84bf92b5…`): computed from the
+  downloaded release asset, and it matches the GitHub API asset digest and the release's `SHA256SUMS`.
 - **`marketplace/agnostic.cyml`** 2026.3.18 → **0.3.0**: rewritten for the native
   binary agnostic has been since its Cyrius port. The recipe still described the
   Python container (`pip install`, `docker build`, `python run_tests.py`, a

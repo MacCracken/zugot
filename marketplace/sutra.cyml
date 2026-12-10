@@ -18,18 +18,11 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/sutra"
 release_asset = "sutra-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "4df3b55f88f8667dff8d66bb7cea9fdd3302d6e0e5ec34c97a5d2b05a580af46"
 
 [depends]
-runtime = [
-    "glibc",
-    "openssl",
-]
-build = [
-    "rust",
-    "gcc",
-    "openssl",
-]
+runtime = ["glibc"]
+build = []
 
 [marketplace]
 category = "infrastructure"
@@ -68,11 +61,12 @@ ports = []
 depends_on = ["daimon"]
 
 [build]
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 mkdir -p $PKG/usr/local/bin
-cp target/release/sutra $PKG/usr/local/bin/sutra
+install -m755 sutra $PKG/usr/local/bin/sutra
 
 mkdir -p $PKG/etc/sutra
 mkdir -p $PKG/usr/share/sutra/playbooks

@@ -8,11 +8,11 @@
 # Bin: vidya (queryable CLI)
 # Lang: Cyrius (was a Rust crate through 1.x; 2.x is fully ported)
 #
-# Status: Released — v2.7.3.
+# Status: Released — v3.0.0.
 
 [package]
 name = "vidya"
-version = "2.7.3"
+version = "3.0.0"
 description = "Vidya — programming reference engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -21,12 +21,12 @@ arch = "x86_64"
 
 [source]
 github_release = "MacCracken/vidya"
-release_asset = "vidya-*-src.tar.gz"
-sha256 = "471e78329de00850dd664164773abd23d7630555730de8a84715a29a2edb071b"
+release_asset = "vidya-*-x86_64-linux.tar.gz"
+sha256 = "eb51d376324eab0373d02f9c769ae8878a0bb6233a928238b249d851f680f304"
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = []
 
 [marketplace]
 category = "library"
@@ -48,16 +48,22 @@ path = "/tmp"
 access = "rw"
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/vidya $PKG/usr/bin/vidya
-chmod +x $PKG/usr/bin/vidya
+install -Dm755 build/vidya $PKG/usr/lib/vidya/vidya
 
 # Content corpus — read-only at runtime, queried by the CLI
 mkdir -p $PKG/usr/share/vidya
 cp -r content $PKG/usr/share/vidya/
+
+# vidya reads `content/` from its working directory and has no option to move it.
+mkdir -p $PKG/usr/bin
+cat > $PKG/usr/bin/vidya << 'EOF'
+#!/bin/sh
+cd /usr/share/vidya && exec /usr/lib/vidya/vidya "$@"
+EOF
+chmod 755 $PKG/usr/bin/vidya
 '''
 
 [security]

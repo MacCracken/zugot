@@ -1,35 +1,38 @@
 # Itihas — World history engine for AGNOS
-# Civilizations, eras, events, historical figures, calendar metadata.
+# Civilizations, eras, events, figures, campaigns, sites, trade routes and
+# calendar metadata as queryable Cyrius types.
 #
 # Name: Itihas (Sanskrit: history/thus it was)
-# Bin: itihas
-# Lang: Cyrius (was a Rust crate through 1.x; 2.x is the Cyrius rewrite)
+# Lib: dist/itihas.cyr. Consumers take it as a [deps.itihas] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.5.0; 2.x is the
+#       Cyrius rewrite)
 #
-# Status: Released — v2.3.5.
+# Status: Released — v2.7.0.
 
 [package]
 name = "itihas"
-version = "2.3.5"
+version = "2.7.0"
 description = "Itihas — world history engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/itihas"
-release_asset = "itihas"
-sha256 = "527e928386bcc5868c19ac16981da9a6e544a4f68fe2e7260bad0c86fbe0d73a"
+release_asset = "itihas-*-src.tar.gz"
+sha256 = "f125d2682154e2cff9386a4d252f46f03b7d0e973ba903454091eea9d74a0ed0"
 
 [depends]
-runtime = ["glibc"]
-build = []
+runtime = []
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["history", "civilization", "calendar", "events", "science", "rust"]
+tags = ["history", "civilization", "calendar", "events", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -37,11 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = ""
-check = ""
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/bin
-install -Dm755 itihas $PKG/usr/bin/itihas
+mkdir -p $PKG/usr/lib/itihas/dist
+install -m644 dist/* $PKG/usr/lib/itihas/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/itihas/
+cp -r src $PKG/usr/lib/itihas/
 '''
 
 [security]

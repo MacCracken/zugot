@@ -2,14 +2,15 @@
 # System security policy enforcement, access control, audit integration.
 #
 # Name: Aegis (Greek: αἰγίς — shield of Zeus)
-# Bin: aegis
+# Bin: aegis. ⚠ Not a daemon yet: at 1.2.2 it opens its event log, prints "aegis ready"
+#      and exits. The library (src/lib.cyr upstream) is the working part.
 # Lang: Cyrius (was a Rust crate at 0.1.0; 1.x is the Cyrius rewrite)
 #
-# Status: Released — v1.0.1.
+# Status: Released — v1.2.2.
 
 [package]
 name = "aegis"
-version = "1.0.1"
+version = "1.2.2"
 description = "Aegis — security daemon for AGNOS"
 license = "GPL-3.0-only"
 groups = ["system", "security", "cyrius"]
@@ -19,10 +20,10 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/aegis"
 release_asset = "aegis-*-x86_64-linux"
-sha256 = "450a424a4a9ae2e55b237bdf1862e32e5061b4fdc1189b0bae66f25e5f32501c"
+sha256 = "3449c6678856710c3e1f4ab75db52dfea7727fed384b919026888a39939ca345"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binary
 build = []
 
 [marketplace]
@@ -46,22 +47,8 @@ check = ""
 install = '''
 mkdir -p $PKG/usr/bin
 install -Dm755 aegis-*-x86_64-linux $PKG/usr/bin/aegis
-
-mkdir -p $PKG/usr/lib/systemd/system
-cat > $PKG/usr/lib/systemd/system/aegis.service << 'EOF'
-[Unit]
-Description=Aegis Security Daemon
-After=network.target
-
-[Service]
-Type=simple
-ExecStart=/usr/bin/aegis daemon
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-EOF
+# No service unit: the program exits at once, so `Restart=always` would start it
+# every five seconds for ever. Add one when upstream's serve loop lands.
 '''
 
 [security]

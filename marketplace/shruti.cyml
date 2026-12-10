@@ -2,12 +2,12 @@
 # Multi-track recording, mixing, DSP, and AI-assisted production.
 # Cargo workspace: 6 crates (engine, dsp, session, plugin, ui, ai).
 #
-# Status: Released — 2026.3.20 (linux + macOS arm64). Now uses tarang + dhvani crates.
+# Status: Released — 2026.3.20 (linux + macOS arm64). 2026.3.21 is a tag with no release.
 # Source: https://github.com/MacCracken/shruti
 
 [package]
 name = "shruti"
-version = "2026.3.21"
+version = "2026.3.20"
 description = "Shruti — Rust-native Digital Audio Workstation"
 license = "GPL-3.0-only"
 groups = ["creative", "audio"]
@@ -17,26 +17,11 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/shruti"
 release_asset = "shruti-*-linux.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "03964fdd0f3aab2b670f5a85dffe9dd39c8b1162d5ad04166fecf58674356270"
 
 [depends]
-runtime = [
-    "glibc",
-    "alsa-lib",
-    "pipewire",
-    "pipewire-jack",
-    "sqlite",
-    "tarang",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-    "alsa-lib",
-    "pipewire",
-    "sqlite",
-]
+runtime = ["glibc", "alsa-lib"]
+build = []
 
 [marketplace]
 category = "creative/audio"
@@ -71,17 +56,16 @@ protocols = ["core", "xdg-shell"]
 
 [marketplace.services]
 ports = []
-depends_on = ["tarang"]
+depends_on = []
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 # Install binary
 mkdir -p $PKG/usr/local/bin
-cp target/release/shruti $PKG/usr/local/bin/shruti
+install -m755 shruti $PKG/usr/local/bin/shruti
 
 # Create data directory
 mkdir -p $PKG/usr/share/shruti
@@ -99,25 +83,6 @@ Categories=AudioVideo;Audio;Music;
 MimeType=audio/wav;audio/flac;audio/ogg;
 Keywords=daw;audio;music;production;recording;mixing;
 DSKEOF
-
-# Systemd user service (optional background engine)
-mkdir -p $PKG/usr/lib/systemd/user
-cat > $PKG/usr/lib/systemd/user/shruti-engine.service << 'SVCEOF'
-[Unit]
-Description=Shruti Audio Engine
-After=pipewire.service
-Wants=pipewire.service
-
-[Service]
-Type=simple
-ExecStart=/usr/local/bin/shruti --engine-only
-Environment=RUST_LOG=info
-Restart=on-failure
-RestartSec=3
-
-[Install]
-WantedBy=default.target
-SVCEOF
 '''
 post_install = ""
 

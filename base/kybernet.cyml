@@ -2,12 +2,19 @@
 # The helmsman. Manages boot, mounts, signals, cgroups, shutdown.
 # Written in Cyrius. Zero external dependencies at runtime.
 #
-# Upstream ships pre-built source tarball with cyrius.cyml + cyrius.lock.
-# Recipe builds from source via `cyrius build` using the cycc toolchain.
+# Not the first process on the AGNOS kernel, whose own init starts /bin/agnsh: kybernet is
+# PID 1 on a Linux-kernel system.
+#
+# Upstream also releases `agnos-init`, the oneshot that makes /run/agnos at boot
+# (expected at /usr/lib/agnos/agnos-init). A recipe fetches one file, so it is not here.
+#
+# Recipe installs the released static binary: `cyrius build` clones kybernet's git deps
+# (sigil, agnostik, libro, argonaut), and takumi's build steps have no network.
+# marketplace/kybernet.cyml is the same binary, installed as /sbin/init.
 
 [package]
 name = "kybernet"
-version = "1.3.4"
+version = "1.12.0"
 description = "Kybernet — PID 1 init system for AGNOS"
 license = "GPL-3.0-only"
 groups = ["base", "core", "init", "tier1"]
@@ -15,21 +22,24 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/kybernet/releases/download/1.3.4/kybernet-1.3.4-src.tar.gz"
-sha256 = "a72ea8a893b9d0875a461cb5437bcb682795414a5dd15bc5b519f03c293a83de"
+url = "https://github.com/MacCracken/kybernet/releases/download/1.12.0/kybernet-1.12.0-x86_64-linux"
+sha256 = "b88625bf632d38270d7d8c9d7031d3589cb13269537e342c9d8008c2c9207c62"
 patches = []
 
 [depends]
-runtime = []            # static binary, no runtime deps
-build = ["cyrius"]      # needs the cyrius toolchain (5.7.12+) to build from source
+# The binary is static. An edge boot also runs veritysetup (cryptsetup) and tpm2_pcrread
+# (tpm2-tools).
+runtime = []
+build = []
 
 [build]
 pre_build = ""
 configure = ""
-make = "cyrius build"
-check = "cyrius test src/test.cyr"
+make = ""
+check = ""
 install = '''
-install -Dm755 build/kybernet $PKG/usr/bin/kybernet
+BIN=$(find . -maxdepth 1 -type f -name 'kybernet-*-x86_64-linux' | head -1)
+install -Dm755 "$BIN" $PKG/usr/bin/kybernet
 '''
 post_install = ""
 

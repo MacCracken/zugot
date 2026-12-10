@@ -17,18 +17,11 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/rahd"
 release_asset = "rahd-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+sha256 = "261becfd54ade70a45c140c3d09a685de1bf8a45e3b99aea6c87a5a27fa92615"
 
 [depends]
-runtime = [
-    "glibc",
-]
-build = [
-    "rust",
-    "gcc",
-    "make",
-    "pkgconf",
-]
+runtime = ["glibc"]
+build = []
 
 [marketplace]
 category = "productivity"
@@ -55,13 +48,12 @@ access = "rw"
 allowed = ["127.0.0.1:8088"]
 
 [build]
-pre_build = ""
-configure = ""
-make = "cargo build --release --workspace"
-check = "cargo test --workspace"
+# The release asset is the built program, so there is nothing to compile.
+make = ""
+check = ""
 install = '''
 mkdir -p $PKG/usr/local/bin
-cp target/release/rahd $PKG/usr/local/bin/rahd
+install -m755 rahd $PKG/usr/local/bin/rahd
 '''
 post_install = ""
 

@@ -17,9 +17,9 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/kiran"
-release_asset = "kiran-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+# The release attaches no files, so this is the tag archive GitHub generates.
+url = "https://github.com/MacCracken/kiran/archive/refs/tags/1.0.0.tar.gz"
+sha256 = "643a4861da3dc0d580be53e3482de347b8d1496f16636b137e5c8d1f5375aaa7"
 
 [depends]
 runtime = ["glibc"]

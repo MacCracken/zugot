@@ -2,33 +2,35 @@
 # Social networks, game theory, group dynamics.
 #
 # Name: Sangha (Sanskrit: community/assembly)
-# Lib: sangha = "1.0.0" in Cargo.toml
+# Lib: dist/sangha.cyr. Consumers take it as a [deps.sangha] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.0.0.
+# Status: Released — v2.0.2.
 
 [package]
 name = "sangha"
-version = "1.0.0"
+version = "2.0.2"
 description = "Sangha — sociology engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/sangha"
-release_asset = "source"
-sha256 = "47f3ee1e99aff45d5ffc4e3999204176d575a1377a3ccc1e952921e180497d3b"
+release_asset = "sangha-*.tar.gz"
+sha256 = "1ebea2f2ca0a250de5d778308ccb9def8f8d777889ffb11eeabc908f91bd59b6"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["sociology", "social-network", "game-theory", "group-dynamics", "science", "rust"]
+tags = ["sociology", "social-network", "game-theory", "group-dynamics", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -36,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/sangha
+mkdir -p $PKG/usr/lib/sangha/dist
+install -m644 dist/* $PKG/usr/lib/sangha/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/sangha/
 cp -r src $PKG/usr/lib/sangha/
-cp Cargo.toml $PKG/usr/lib/sangha/
-cp VERSION $PKG/usr/lib/sangha/
 '''
 
 [security]

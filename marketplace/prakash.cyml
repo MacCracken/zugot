@@ -1,35 +1,38 @@
 # Prakash — Optics and light simulation for AGNOS
-# Ray optics, wave optics, spectral math, lens geometry, PBR primitives.
-# Physics of light: how it travels, bends, reflects, interferes, diffracts.
+# Ray optics, wave optics, spectral math, lens geometry, PBR, atmospheric
+# scattering.
 #
 # Name: Prakash (Sanskrit: light, illumination, to make visible)
-# Lib: prakash = "1.2.0" in Cargo.toml
+# Lib: dist/prakash.cyr, and the profile bundles dist/prakash-ai.cyr,
+#      dist/prakash-fft.cyr. Consumers take it as a [deps.prakash] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Stable — v1.2.0.
+# Status: Released — v2.15.2.
 
 [package]
 name = "prakash"
-version = "1.2.0"
+version = "2.15.2"
 description = "Prakash — Optics and light simulation"
 license = "GPL-3.0-only"
-groups = ["library", "physics", "optics", "rust"]
+groups = ["library", "physics", "optics", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/prakash"
-release_asset = "source"
-sha256 = "2225ec96e3a67d0e940704e26dc5be2a8accc2bb9635c60d01b26c174c76297d"
+release_asset = "prakash-*-src.tar.gz"
+sha256 = "e5894e05480fbc4b6a3438431840a0af7fa7f801e456b562f671e34586601555"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["optics", "light", "ray-tracing", "pbr", "physics", "spectral", "fresnel", "rust"]
+tags = ["optics", "light", "ray-tracing", "pbr", "physics", "spectral", "fresnel", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -37,13 +40,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/prakash
+mkdir -p $PKG/usr/lib/prakash/dist
+install -m644 dist/* $PKG/usr/lib/prakash/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/prakash/
 cp -r src $PKG/usr/lib/prakash/
-cp Cargo.toml $PKG/usr/lib/prakash/
-cp VERSION $PKG/usr/lib/prakash/
 '''
 
 [security]

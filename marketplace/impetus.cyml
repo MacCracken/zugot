@@ -1,35 +1,37 @@
 # Impetus — Physics engine for AGNOS
-# 2D/3D rigid body simulation, collision detection, constraints, spatial queries.
-# Wraps rapier with deterministic stepping, serializable state, unit-aware quantities.
+# 2D/3D rigid bodies, collision detection, constraints, spatial queries,
+# particles and springs.
 #
 # Name: Impetus (Latin: driving force)
-# Lib: impetus = "1.3.0" in Cargo.toml
+# Lib: dist/impetus.cyr, and the profile bundle dist/impetus-3d.cyr. Consumers take it
+#      as a [deps.impetus] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.4.0; 2.x is the port)
 #
-# Status: Stable — v1.3.0.
+# Status: Released — v2.0.0.
 
 [package]
 name = "impetus"
-version = "1.3.0"
+version = "2.0.0"
 description = "Impetus — Physics engine"
 license = "GPL-3.0-only"
-groups = ["library", "simulation", "physics", "rust"]
+groups = ["library", "simulation", "physics", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/impetus"
-release_asset = "source"
-sha256 = "15fdc33ec1f5ca9b2c06946508fc3ae625ea5cc60390b6ad309f2057c554ae9a"
+release_asset = "impetus-*.tar.gz"
+sha256 = "6c7df766cc891feff5504a35d97becd45dc79c7196f489262a37c2eb20a700b4"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["physics", "simulation", "collision", "rigid-body", "game", "rapier", "deterministic", "rust"]
+tags = ["physics", "simulation", "collision", "rigid-body", "game", "deterministic", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -37,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/impetus
+mkdir -p $PKG/usr/lib/impetus/dist
+install -m644 dist/* $PKG/usr/lib/impetus/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/impetus/
 cp -r src $PKG/usr/lib/impetus/
-cp Cargo.toml $PKG/usr/lib/impetus/
-cp VERSION $PKG/usr/lib/impetus/
 '''
 
 [security]

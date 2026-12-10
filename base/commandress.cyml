@@ -1,0 +1,46 @@
+# Commandress — structured shell prompt for agnoshi, zsh and bash
+# Prints one prompt line from segments: directory, version control, last exit code,
+# time, host, user, language environments. Configured in ~/.commandress (CYML).
+#
+# Bin: cmdrs. For zsh: PROMPT="$(cmdrs)". Upstream's shell adapters and themes are in its
+# source tree, not in the release.
+#
+# Written in Cyrius. Recipe installs the released static binary: `cyrius build` clones
+# the git deps (bayan, cmdit, darshini), and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release has no AGNOS build; upstream's CI compiles one but
+# does not publish it.
+
+[package]
+name = "commandress"
+version = "1.6.0"
+description = "Commandress — structured prompt renderer for agnoshi, zsh and bash (cmdrs)"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/commandress/releases/download/1.6.0/cmdrs"
+sha256 = "420e25e536938a1499b131aff53e8636c0fc1f1ba53f740caa993f51ee09352a"
+patches = []
+
+[depends]
+# The binary is static. Its version-control segment, on by default, runs `sit status`.
+runtime = ["sit"]
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+install -Dm755 cmdrs $PKG/usr/bin/cmdrs
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

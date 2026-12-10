@@ -1,58 +1,59 @@
 # Stiva — OCI-compatible container runtime for AGNOS
-# Image management, container lifecycle, overlay FS, networking, compose.
-# Builds on kavach (sandbox) and majra (queue/heartbeat).
+# Images, container lifecycle, builds, compose conversion, scheduled containers.
+# Builds on kavach (sandbox), majra (pub/sub) and nein (firewall), all compiled in.
 #
 # Name: Stiva (Romanian: stivă — stack, pile)
-# Lib: stiva = "2.0.0" in Cargo.toml
+# Bin: stiva (run, ps, exec, pull, push, build, inspect, stats, logs, ...)
+# Lang: Cyrius (was a Rust crate through 2.0.x; 3.x is the port)
 #
-# Status: Released — v2.0.0.
+# ⚠ Upstream's README: every container runs as root, an image's `User` included.
+# `run -d` has no network but the rootless one, which needs slirp4netns or pasta.
+#
+# Status: Released — v3.2.0.
 
 [package]
 name = "stiva"
-version = "2.0.0"
+version = "3.2.0"
 description = "Stiva — OCI container runtime"
-license = "GPL-3.0-only"
-groups = ["library", "container", "oci", "rust"]
+# Upstream's LICENSE, cyrius.cyml and README all say "or later".
+license = "GPL-3.0-or-later"
+groups = ["tool", "container", "oci", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
 github_release = "MacCracken/stiva"
-release_asset = "source"
-sha256 = ""  # TODO: populate from release tarball
+release_asset = "stiva-*-x86_64-linux"
+sha256 = "33832a646009b4f0d91b513c00201b48f60079115d38a112e3e11e7268f6ea0b"
 
 [depends]
-runtime = [
-    "glibc",
-    "kavach",
-    "majra",
-]
-build = [
-    "rust",
-]
+# The binary is static. `stiva exec` runs nsenter (util-linux).
+runtime = ["util-linux"]
+build = []
 
 [marketplace]
-category = "library"
-runtime = "rust-crate"
+category = "system-tools"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["container", "oci", "docker", "runtime", "isolation", "compose", "rust"]
+tags = ["container", "oci", "docker", "runtime", "isolation", "compose", "cyrius"]
 min_agnos_version = "2026.3.21"
 
 [marketplace.sandbox]
 seccomp_mode = "desktop"
 network_access = true
+data_dir = "/var/lib/agnos/"
+
+[[marketplace.sandbox.landlock]]
+path = "/var/lib/agnos/"
+access = "rw"
 
 [build]
-make = "cargo build --release"
-check = "cargo test"
+make = ""
+check = ""
 install = '''
-# Library crate — consumers add to Cargo.toml:
-#   stiva = "2.0.0"
-# Install source for offline/air-gapped Cargo builds.
-mkdir -p $PKG/usr/lib/stiva
-cp -r src $PKG/usr/lib/stiva/
-cp Cargo.toml $PKG/usr/lib/stiva/
-cp VERSION $PKG/usr/lib/stiva/
+install -Dm755 stiva-*-x86_64-linux $PKG/usr/bin/stiva
+mkdir -p $PKG/var/lib/agnos/images
+mkdir -p $PKG/var/lib/agnos/containers
 '''
 
 [security]

@@ -1,16 +1,19 @@
 # Ark — Unified package manager CLI for AGNOS
 # System, marketplace, and community package management.
-# Builds on nous (resolver) and takumi (build system).
+# Builds on nous (resolver) and mela (marketplace), both compiled in.
 #
 # Name: Ark (vessel/container — carries packages)
 # Bin: ark
 # Lang: Cyrius (was a Rust crate through 0.7.x; 0.8.x is the Cyrius rewrite)
 #
-# Status: Released — v0.8.0.
+# base/cyrius does not install the `ark` stub in its own tarball, so /usr/bin/ark is
+# this package's.
+#
+# Status: Released — v1.5.1.
 
 [package]
 name = "ark"
-version = "0.8.0"
+version = "1.5.1"
 description = "Ark — unified package manager CLI for AGNOS"
 license = "GPL-3.0-only"
 groups = ["tool", "package-management", "cyrius"]
@@ -20,17 +23,18 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/ark"
 release_asset = "ark"
-sha256 = "863ff4b3e4a0c1e8965782a4d0b3bb45dee4626681d5755ed2b3efab8051cc1d"
+sha256 = "c4fb3bae5c1d5851a6f08930972a914b7a7fb5a4981627cb65d3aa86838b43ce"
 
 [depends]
-runtime = ["glibc"]
+# The binary is static. It runs /usr/bin/shakti to apply a plan as root.
+runtime = ["shakti"]
 build = []
 
 [marketplace]
 category = "system-tools"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["package-manager", "cli", "install", "update", "rust"]
+tags = ["package-manager", "cli", "install", "update", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -55,7 +59,8 @@ make = ""
 check = ""
 install = '''
 mkdir -p $PKG/usr/bin
-install -Dm755 ark $PKG/usr/bin/ark\nmkdir -p $PKG/var/lib/ark
+install -Dm755 ark $PKG/usr/bin/ark
+mkdir -p $PKG/var/lib/ark
 mkdir -p $PKG/var/cache/ark
 mkdir -p $PKG/etc/ark
 '''

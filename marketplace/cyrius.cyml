@@ -1,19 +1,20 @@
 # Cyrius — Sovereign, self-hosting systems language
-# Compiler toolchain: cycc (compiler, renamed from cc5 at 6.0.0), cyrius
-# (build tool), ark (package manager), cyriusly (workspace runner), cyrld
-# (linker driver), plus cybs (build-script tool, was cyrc), cyaudit,
-# cyrius-lsp, cyrfmt, cyrlint, cyrdoc, asm seed, and helper scripts.
+# Compiler toolchain: cycc (compiler), cyrius (build tool), cyriusly (version
+# manager), cyrld (linker driver), plus cybs (build-script tool), cyaudit,
+# cyrius-lsp, cyrfmt, cyrlint, cyrdoc, cyrsign and the cross-compilers.
 # Self-hosting on x86_64 + aarch64. No Rust, no LLVM, no Python, no libc.
 #
 # Name: Cyrius (sovereign self-hosting systems language)
-# Bin: cycc, cyrius, ark, cybs, cyaudit, cyrius-lsp, cyrfmt, cyrlint, cyrdoc, cyriusly, cyrld
-# Lib: stdlib in /usr/lib/cyrius/lib (88 .cyr modules)
+# Bin: cycc, cyrius, cybs, cyaudit, cyrius-init, cyrius-lsp, cyrfmt, cyrlint, cyrdoc, cyriusly, cyrld, cyrsign
+# Lib: stdlib in /usr/lib/cyrius/lib
 #
-# Status: Released — v6.2.12. Self-hosting, multi-target, production.
+# base/cyrius.cyml installs the same files; keep the two install steps equal.
+#
+# Status: Released — v6.7.18. Self-hosting, multi-target, production.
 
 [package]
 name = "cyrius"
-version = "6.2.12"
+version = "6.7.18"
 description = "Cyrius — sovereign self-hosting systems language and compiler toolchain"
 license = "GPL-3.0-only"
 groups = ["tool", "compiler", "language"]
@@ -23,10 +24,10 @@ arch = "x86_64"
 [source]
 github_release = "MacCracken/cyrius"
 release_asset = "cyrius-*-x86_64-linux.tar.gz"
-sha256 = "ff2f05eb87b5318e555f8c55720859c6553d3453ec7311c9023b12d7836e3ec3"
+sha256 = "1411e773c565ebcc5d9995e4920dedc9ff9d848babe0a570fd347c81702c47fe"
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binaries
 build = []
 
 [marketplace]
@@ -48,47 +49,37 @@ access = "rw"
 make = ""
 check = ""
 install = '''
-TARBALL_ROOT=$(find . -maxdepth 1 -type d -name 'cyrius-*-linux' | head -1)
-cd "$TARBALL_ROOT"
+# The steps run inside the tarball's one top-level directory.
+#
+# cyrius finds its compiler and stdlib through CYRIUS_HOME, as
+# $CYRIUS_HOME/versions/<version>/{bin,lib}. /usr/lib/cyrius is laid out that way.
+V=$(cat VERSION)
+H=$PKG/usr/lib/cyrius
+mkdir -p $H/versions/$V $PKG/usr/bin
+cp -r bin lib programs scripts VERSION $H/versions/$V/
+ln -s versions/$V/bin $H/bin
+ln -s versions/$V/lib $H/lib
+echo $V > $H/current
 
-# Core toolchain — must always be present. (6.0.0 renamed cc5 → cycc.)
-mkdir -p $PKG/usr/bin
-install -vm755 bin/cycc            $PKG/usr/bin/cycc
-install -vm755 bin/cyrius          $PKG/usr/bin/cyrius
-install -vm755 bin/cyriusly        $PKG/usr/bin/cyriusly
-install -vm755 bin/cyrld           $PKG/usr/bin/cyrld
-install -vm755 bin/cyrfmt          $PKG/usr/bin/cyrfmt
-install -vm755 bin/cyrlint         $PKG/usr/bin/cyrlint
-install -vm755 bin/cyrdoc          $PKG/usr/bin/cyrdoc
-install -vm755 bin/ark             $PKG/usr/bin/ark
-
-# Tools that landed during the 6.x cycle — guarded so a future minor
-# that renames or drops one fails soft (the core set above must not).
-for tool in cybs cyaudit cyrius-lsp; do
-    [ -f "bin/$tool" ] && install -vm755 "bin/$tool" "$PKG/usr/bin/$tool"
+for t in cycc cycc_aarch64 cycc_win cybs cyaudit cyrdoc cyrfmt cyrius-init \
+         cyrius-lsp cyriusly cyrld cyrlint cyrsign; do
+    ln -s ../lib/cyrius/bin/$t $PKG/usr/bin/$t
 done
 
-# Helper scripts — drop the .sh suffix on the user-facing names.
-for s in cyrius-init cyrius-port cyrius-repl cyrius-watch; do
-    [ -f "bin/$s.sh" ] && install -vm755 "bin/$s.sh" "$PKG/usr/bin/$s"
-done
-
-if [ -f bin/cycc_aarch64 ]; then
-    install -vm755 bin/cycc_aarch64 $PKG/usr/bin/cycc_aarch64
+# A user's own toolchain (~/.cyrius, from cyriusly) still wins. A project with git deps
+# needs one, or a writable CYRIUS_HOME: they are cloned into $CYRIUS_HOME/deps.
+cat > $PKG/usr/bin/cyrius << 'EOF'
+#!/bin/sh
+if [ -z "$CYRIUS_HOME" ] && [ ! -d "$HOME/.cyrius" ]; then
+    export CYRIUS_HOME=/usr/lib/cyrius
 fi
-if [ -f bin/asm ]; then
-    install -Dvm755 bin/asm        $PKG/usr/lib/cyrius/asm
-fi
+exec "${CYRIUS_HOME:-$HOME/.cyrius}/bin/cyrius" "$@"
+EOF
+chmod 755 $PKG/usr/bin/cyrius
 
-# v6.0.x back-compat symlinks (cc5 → cycc, cyrc → cybs). Drop at the 6.1 bump.
-ln -sf cycc $PKG/usr/bin/cc5
-[ -f $PKG/usr/bin/cybs ] && ln -sf cybs $PKG/usr/bin/cyrc
+# bin/ark is not linked into /usr/bin: it is a stub, and that path is the ark package's.
 
-mkdir -p $PKG/usr/lib/cyrius/lib
-cp -rv lib/* $PKG/usr/lib/cyrius/lib/
-
-mkdir -p $PKG/usr/share/doc/cyrius
-[ -f LICENSE ] && cp LICENSE $PKG/usr/share/doc/cyrius/
+install -Dm644 LICENSE $PKG/usr/share/doc/cyrius/LICENSE
 '''
 
 [security]

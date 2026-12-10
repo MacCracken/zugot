@@ -1,34 +1,37 @@
 # Samay — Task scheduler for AGNOS
-# Cron-style scheduling, resource-aware job placement, priority queues.
+# Cron scheduling and resource-aware job placement.
 #
 # Name: Samay (Hindi: समय — time)
-# Lib: samay = "0.1.0" in Cargo.toml
+# Lib: dist/samay.cyr. Consumers take it as a [deps.samay] git dep; it has no program
+#      of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate at 0.1.x; 0.2 is the Cyrius
+#       port)
 #
-# Status: Released — v0.1.0.
+# Status: Released — v1.5.1.
 
 [package]
 name = "samay"
-version = "0.1.0"
+version = "1.5.1"
 description = "Samay — task scheduler for AGNOS (cron, resource-aware scheduling)"
 license = "GPL-3.0-only"
-groups = ["library", "system", "scheduler", "rust"]
+groups = ["library", "system", "scheduler", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
 github_release = "MacCracken/samay"
-release_asset = "source"
-sha256 = ""  # TODO: populate from release tarball
+release_asset = "samay-*.tar.gz"
+sha256 = "841df0c790e8173ec5bd678ef6a3ef4052914aca50cb22fcd51c1d1ddfc28901"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["scheduler", "cron", "task", "resource-aware", "rust"]
+tags = ["scheduler", "cron", "task", "resource-aware", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -36,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (bayan, ai-hwaccel), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/samay
+mkdir -p $PKG/usr/lib/samay/dist
+install -m644 dist/* $PKG/usr/lib/samay/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/samay/
 cp -r src $PKG/usr/lib/samay/
-cp Cargo.toml $PKG/usr/lib/samay/
-cp VERSION $PKG/usr/lib/samay/
 '''
 
 [security]

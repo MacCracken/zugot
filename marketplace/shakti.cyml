@@ -1,32 +1,34 @@
 # Shakti — Privilege escalation tool for AGNOS
-# PAM authentication, audit logging, session management.
+# PAM authentication, TOML policy, audit logging, session recording.
 # Replacement for sudo with AGNOS-native integration.
 #
 # Name: Shakti (Sanskrit: शक्ति — power, energy)
 # Bin: shakti
 # Lang: Cyrius (was Rust through 0.1.x; 0.2.x is the Cyrius rewrite)
 #
-# Status: Released — v0.7.0. (Upstream 0.x tags are flagged pre-release.)
+# Status: Released — v0.7.4 (2026-12-10, security release). Every earlier version
+# lets any user choose the policy file with `-p`, and so run commands as root:
+# never move this recipe below 0.7.4.
 
 [package]
 name = "shakti"
-version = "0.7.0"
-description = "Shakti — AGNOS privilege escalation tool with PAM authentication and audit logging"
+version = "0.7.4"
+description = "Shakti — AGNOS privilege escalation tool (PAM authentication, TOML policy, audit logging)"
 license = "GPL-3.0-only"
 groups = ["system", "security", "cyrius"]
 release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/shakti"
-# 0.4.0+ ships a versioned binary asset (shakti-<version>-x86_64-linux);
-# the bare `shakti` asset no longer exists. Verified against the
-# shakti-0.7.0-x86_64-linux release asset (GitHub asset digest + SHA256SUMS).
-release_asset = "shakti-*-x86_64-linux"
-sha256 = "332e212f83986247994f31176c5c4b594b731f244ac540f36329633c673f40e6"
+# A pinned URL, not `github_release`: upstream flags every release from 0.3 on as a
+# pre-release, so GitHub's "latest release" (what takumi resolves `github_release`
+# through) is still 0.2.2.
+url = "https://github.com/MacCracken/shakti/releases/download/0.7.4/shakti-0.7.4-x86_64-linux"
+sha256 = "9fe1f8e3ef7b06c7b693698ab8192f720e103c9fe7729f7ff37aae2c9799f9e3"
 
 [depends]
-runtime = ["glibc", "linux-pam"]
+# The binary is static. linux-pam is for its unix_chkpwd helper, which checks passwords.
+runtime = ["linux-pam"]
 build = []
 
 [marketplace]
@@ -44,9 +46,15 @@ network_access = false
 make = ""
 check = ""
 install = '''
-mkdir -p $PKG/usr/bin
 BIN=$(find . -maxdepth 1 -type f -name 'shakti-*-x86_64-linux' | head -1)
-install -Dm755 "$BIN" $PKG/usr/bin/shakti
+
+# Setuid root, as upstream's scripts/install.sh installs it: without the bit an
+# ordinary user cannot escalate at all.
+install -Dm4755 "$BIN" $PKG/usr/bin/shakti
+
+# No policy is shipped: shakti refuses to run anything until the administrator
+# writes /etc/agnos/sudoers.toml. Check one with `shakti -c`, as root.
+install -dm755 $PKG/etc/agnos/sudoers.d
 '''
 
 [security]

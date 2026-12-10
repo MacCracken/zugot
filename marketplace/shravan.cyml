@@ -1,36 +1,37 @@
-# Shravan — Audio analysis library for AGNOS
-# Audio fingerprinting, transcription routing, format detection.
-# Used by hoosh whisper integration and aethersafha sound design.
+# Shravan — Audio codecs for AGNOS
+# WAV, FLAC, AIFF, ALAC, Ogg/Opus, MP3, AAC-LC and MP4/M4A.
 #
 # Name: Shravan (Sanskrit: श्रवण — hearing, listening)
-# Bin: shravan (audio CLI)
-# Lang: Cyrius (was a Rust crate through 1.x; 2.x is the Cyrius rewrite)
+# Lib: dist/shravan.cyr. Consumers take it as a [deps.shravan] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.x; 2.x is the Cyrius
+#       rewrite)
 #
-# Status: Released — v2.3.2.
+# Status: Released — v2.12.6.
 
 [package]
 name = "shravan"
-version = "2.3.2"
+version = "2.12.6"
 description = "Shravan — audio codecs"
 license = "GPL-3.0-only"
 groups = ["library", "media", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/shravan"
-release_asset = "shravan-*-src.tar.gz"
-sha256 = "c9e4d6cea43e9961179ef59a7e69b775e8b5c676550a78702ce947bd15e806e9"
+release_asset = "shravan-*.tar.gz"
+sha256 = "691e1c289719748c5b378f0fd4d1253ce7b5eb82a9b503093784b93ce931cf81"
 
 [depends]
-runtime = ["glibc"]
-build = ["cyrius"]
+runtime = []
+build = []
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["audio", "codec", "decode", "encode", "media", "rust"]
+tags = ["audio", "codec", "decode", "encode", "media", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -38,12 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# deps in cyrius.cyml (sankoch, bayan), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/shravan $PKG/usr/bin/shravan
-chmod +x $PKG/usr/bin/shravan
+mkdir -p $PKG/usr/lib/shravan/dist
+install -m644 dist/* $PKG/usr/lib/shravan/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/shravan/
+cp -r src $PKG/usr/lib/shravan/
 '''
 
 [security]

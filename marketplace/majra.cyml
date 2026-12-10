@@ -1,37 +1,39 @@
 # Majra — Distributed queue and multiplex engine for the AGNOS ecosystem
-# Lock-free MPMC queues, topic-based pub/sub, connection pooling,
-# backpressure, message dedup. Unifies patterns from daimon, AgnosAI,
-# and SecureYeoman A2A.
+# Queues, topic-based pub/sub, relay, IPC, heartbeat and rate limiting.
+# Unifies patterns from daimon, AgnosAI and SecureYeoman A2A.
 #
 # Name: Majra (Arabic/Persian: مجرا — channel, conduit, waterway)
-# Bin: majra (queue introspection CLI)
-# Lang: Cyrius (was a Rust crate through 2.2.x; 2.4.x is the Cyrius rewrite)
+# Lib: dist/majra.cyr, and the profile bundles dist/majra-admin.cyr,
+#      dist/majra-backends.cyr, dist/majra-signed.cyr. Consumers take it as a
+#      [deps.majra] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.0.x; 2.x is the
+#       Cyrius rewrite)
 #
-# Status: Released — v2.4.7.
+# Status: Released — v2.13.0.
 
 [package]
 name = "majra"
-version = "2.4.7"
+version = "2.13.0"
 description = "Majra — Distributed queue and multiplex engine"
 license = "GPL-3.0-only"
 groups = ["library", "networking", "concurrency", "cyrius"]
 release = 1
-arch = "x86_64"
+arch = "any"
 
 [source]
 github_release = "MacCracken/majra"
 release_asset = "majra-*-src.tar.gz"
-sha256 = "9169894d9bb2d8f873c8306be8b78f50706c83e65fe1f7cec3829edd2b3721b0"
+sha256 = "79b6e1e695144be24d7de11caf005e885904073505ee5ca28c7e55f5b4ac42de"
 
 [depends]
-runtime = ["glibc"]
+runtime = []
 build = ["cyrius"]
 
 [marketplace]
 category = "library"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["queue", "pubsub", "multiplex", "concurrency", "lock-free", "messaging", "fleet", "a2a", "rust"]
+tags = ["queue", "pubsub", "multiplex", "concurrency", "lock-free", "messaging", "fleet", "a2a", "cyrius"]
 min_agnos_version = "2026.3.21"
 
 [marketplace.sandbox]
@@ -39,12 +41,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cyrius build"
-check = "cyrius test"
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/bin
-cp build/majra $PKG/usr/bin/majra
-chmod +x $PKG/usr/bin/majra
+mkdir -p $PKG/usr/lib/majra/dist
+install -m644 dist/* $PKG/usr/lib/majra/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/majra/
+cp -r src $PKG/usr/lib/majra/
 '''
 
 [security]

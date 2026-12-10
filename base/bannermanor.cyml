@@ -1,0 +1,51 @@
+# BannerManor — ASCII-art banner generator (a figlet equivalent)
+# Text to large letters, for a login message or a script. Four fonts ship with it, and it
+# reads figlet's .flf files.
+#
+# Bin: bnrmr. It finds its fonts in ../share/bannermanor/fonts beside its own directory.
+# Written in Cyrius. Recipe installs the upstream prebuilt tarball, as base/owl does:
+# `cyrius build` clones git deps, and takumi's build steps have no network.
+#
+# Target: x86_64 Linux. The release has no AGNOS build; upstream's CI compiles one but
+# does not publish it.
+
+[package]
+name = "bannermanor"
+version = "1.10.0"
+description = "BannerManor — ASCII-art banner generator (figlet equivalent, bnrmr)"
+license = "GPL-3.0-only"
+groups = ["base", "core", "tier1"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/bannermanor/releases/download/1.10.0/bnrmr-1.10.0-x86_64-linux.tar.gz"
+sha256 = "ad1535e83ae9cc4cb5547752596aba35e115b4a56a116df2d4e1c497841cd5b4"
+patches = []
+
+[depends]
+runtime = []   # static binary
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+# The steps run inside the tarball's one top-level directory.
+install -Dm755 bin/bnrmr $PKG/usr/bin/bnrmr
+
+mkdir -p $PKG/usr/share/bannermanor/fonts
+install -m644 share/bannermanor/fonts/*.cyml $PKG/usr/share/bannermanor/fonts/
+install -Dm644 share/man/man1/bnrmr.1 $PKG/usr/share/man/man1/bnrmr.1
+
+mkdir -p $PKG/usr/share/doc/bannermanor
+install -m644 LICENSE README.md $PKG/usr/share/doc/bannermanor/
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

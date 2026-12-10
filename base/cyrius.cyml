@@ -1,17 +1,18 @@
 # Cyrius — Sovereign self-hosting systems language
 # The compiler toolchain for AGNOS. Everything else depends on this.
 #
-# Upstream ships a pre-built release tarball containing cycc (main compiler,
-# renamed from cc5 at 6.0.0), cycc_aarch64 (cross-compiler when present),
-# cyrius (build tool), ark (package manager), cyriusly (workspace runner),
-# cyrld (linker driver), cybs (build-script tool, renamed from cyrc),
-# cyaudit, cyrius-lsp, cyrfmt, cyrlint, cyrdoc, helper scripts, and the stdlib.
+# Upstream ships a pre-built release tarball containing cycc (main compiler),
+# cycc_aarch64 and cycc_win (cross-compilers), cyrius (build tool), cyriusly
+# (version manager), cyrld (linker driver), cybs (build-script tool), cyaudit,
+# cyrius-lsp, cyrfmt, cyrlint, cyrdoc, cyrsign, and the stdlib.
 # Recipe installs directly from this tarball — the bootstrap-from-seed
 # flow is only for upstream development, not distribution builds.
+#
+# marketplace/cyrius.cyml installs the same files; keep the two install steps equal.
 
 [package]
 name = "cyrius"
-version = "6.2.12"
+version = "6.7.18"
 description = "Cyrius — self-hosting systems language compiler and toolchain"
 license = "GPL-3.0-only"
 groups = ["base", "core", "toolchain", "tier1"]
@@ -19,12 +20,12 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/cyrius/releases/download/6.2.12/cyrius-6.2.12-x86_64-linux.tar.gz"
-sha256 = "ff2f05eb87b5318e555f8c55720859c6553d3453ec7311c9023b12d7836e3ec3"
+url = "https://github.com/MacCracken/cyrius/releases/download/6.7.18/cyrius-6.7.18-x86_64-linux.tar.gz"
+sha256 = "1411e773c565ebcc5d9995e4920dedc9ff9d848babe0a570fd347c81702c47fe"
 patches = []
 
 [depends]
-runtime = ["glibc"]
+runtime = []   # static binaries
 build = []
 
 [build]
@@ -33,52 +34,37 @@ configure = ""
 make = ""
 check = ""
 install = '''
-# The upstream tarball extracts to cyrius-<version>-<arch>-<os>/
-# Find the extracted root regardless of version.
-TARBALL_ROOT=$(find . -maxdepth 1 -type d -name 'cyrius-*-linux' | head -1)
-cd "$TARBALL_ROOT"
+# The steps run inside the tarball's one top-level directory.
+#
+# cyrius finds its compiler and stdlib through CYRIUS_HOME, as
+# $CYRIUS_HOME/versions/<version>/{bin,lib}. /usr/lib/cyrius is laid out that way.
+V=$(cat VERSION)
+H=$PKG/usr/lib/cyrius
+mkdir -p $H/versions/$V $PKG/usr/bin
+cp -r bin lib programs scripts VERSION $H/versions/$V/
+ln -s versions/$V/bin $H/bin
+ln -s versions/$V/lib $H/lib
+echo $V > $H/current
 
-# Core toolchain — must always be present. (6.0.0 renamed cc5 → cycc.)
-mkdir -p $PKG/usr/bin
-install -vm755 bin/cycc            $PKG/usr/bin/cycc
-install -vm755 bin/cyrius          $PKG/usr/bin/cyrius
-install -vm755 bin/cyriusly        $PKG/usr/bin/cyriusly
-install -vm755 bin/cyrld           $PKG/usr/bin/cyrld
-install -vm755 bin/cyrfmt          $PKG/usr/bin/cyrfmt
-install -vm755 bin/cyrlint         $PKG/usr/bin/cyrlint
-install -vm755 bin/cyrdoc          $PKG/usr/bin/cyrdoc
-install -vm755 bin/ark             $PKG/usr/bin/ark
-
-# Tools that landed during the 6.x cycle — guarded so a future minor
-# that renames or drops one fails soft (the core set above must not).
-for tool in cybs cyaudit cyrius-lsp; do
-    [ -f "bin/$tool" ] && install -vm755 "bin/$tool" "$PKG/usr/bin/$tool"
+for t in cycc cycc_aarch64 cycc_win cybs cyaudit cyrdoc cyrfmt cyrius-init \
+         cyrius-lsp cyriusly cyrld cyrlint cyrsign; do
+    ln -s ../lib/cyrius/bin/$t $PKG/usr/bin/$t
 done
 
-# Helper scripts — drop the .sh suffix on the user-facing names.
-for s in cyrius-init cyrius-port cyrius-repl cyrius-watch; do
-    [ -f "bin/$s.sh" ] && install -vm755 "bin/$s.sh" "$PKG/usr/bin/$s"
-done
-
-# aarch64 cross-compiler (if present in this tarball variant)
-if [ -f bin/cycc_aarch64 ]; then
-    install -vm755 bin/cycc_aarch64 $PKG/usr/bin/cycc_aarch64
+# A user's own toolchain (~/.cyrius, from cyriusly) still wins. A project with git deps
+# needs one, or a writable CYRIUS_HOME: they are cloned into $CYRIUS_HOME/deps.
+cat > $PKG/usr/bin/cyrius << 'EOF'
+#!/bin/sh
+if [ -z "$CYRIUS_HOME" ] && [ ! -d "$HOME/.cyrius" ]; then
+    export CYRIUS_HOME=/usr/lib/cyrius
 fi
+exec "${CYRIUS_HOME:-$HOME/.cyrius}/bin/cyrius" "$@"
+EOF
+chmod 755 $PKG/usr/bin/cyrius
 
-# asm seed (bootstrap helper)
-if [ -f bin/asm ]; then
-    install -Dvm755 bin/asm        $PKG/usr/lib/cyrius/asm
-fi
+# bin/ark is not linked into /usr/bin: it is a stub, and that path is the ark package's.
 
-# v6.0.x back-compat symlinks (cc5 → cycc, cyrc → cybs). Upstream's own
-# installer ships these through the 6.0 line for 5.x consumers; drop at
-# the 6.1 bump when upstream retires them.
-ln -sf cycc $PKG/usr/bin/cc5
-[ -f $PKG/usr/bin/cybs ] && ln -sf cybs $PKG/usr/bin/cyrc
-
-# Stdlib (6.x nests subdirs, e.g. lib/unicode/ — copy recursively)
-mkdir -p $PKG/usr/lib/cyrius/lib
-cp -rv lib/* $PKG/usr/lib/cyrius/lib/
+install -Dm644 LICENSE $PKG/usr/share/doc/cyrius/LICENSE
 '''
 post_install = ""
 
