@@ -1,7 +1,7 @@
 # dist/zugot.cyr — auto-generated index of zugot package names.
 # Do not edit by hand. Regenerate with scripts/gen-dist.sh
 #
-# Source: 536 packages at zugot 5dfbe1c804d0 (2026-07-03T13:03:31Z)
+# Source: 543 packages at zugot e9e9c406e518 (2026-12-10T22:21:57Z)
 #
 # Consumers (e.g. bazaar) declare this repo as a cyrius dep and call
 # zugot_names(vec) to populate a vec with every package name in zugot.
@@ -18,6 +18,7 @@ fn zugot_names(out) {
     vec_push(out, str_from("aequi"));
     vec_push(out, str_from("aethersafha"));
     vec_push(out, str_from("aethersafta"));
+    vec_push(out, str_from("agnodrm"));
     vec_push(out, str_from("agnos-desktop"));
     vec_push(out, str_from("agnos-edge-agent"));
     vec_push(out, str_from("agnos-kernel"));
@@ -25,7 +26,6 @@ fn zugot_names(out) {
     vec_push(out, str_from("agnoshi"));
     vec_push(out, str_from("agnostic"));
     vec_push(out, str_from("agnostik"));
-    vec_push(out, str_from("agnosys"));
     vec_push(out, str_from("agnova"));
     vec_push(out, str_from("ai-hwaccel"));
     vec_push(out, str_from("alsa-lib"));
@@ -47,6 +47,7 @@ fn zugot_names(out) {
     vec_push(out, str_from("avatara"));
     vec_push(out, str_from("babl"));
     vec_push(out, str_from("badal"));
+    vec_push(out, str_from("bannermanor"));
     vec_push(out, str_from("bash"));
     vec_push(out, str_from("bazaar"));
     vec_push(out, str_from("bc"));
@@ -71,11 +72,13 @@ fn zugot_names(out) {
     vec_push(out, str_from("cairo"));
     vec_push(out, str_from("cairomm"));
     vec_push(out, str_from("cbindgen"));
+    vec_push(out, str_from("chakshu"));
     vec_push(out, str_from("chromium"));
     vec_push(out, str_from("clang"));
     vec_push(out, str_from("cliphist"));
     vec_push(out, str_from("cmake"));
     vec_push(out, str_from("cni-plugins"));
+    vec_push(out, str_from("commandress"));
     vec_push(out, str_from("conmon"));
     vec_push(out, str_from("containerd"));
     vec_push(out, str_from("coreutils"));
@@ -174,6 +177,7 @@ fn zugot_names(out) {
     vec_push(out, str_from("gvisor"));
     vec_push(out, str_from("gyp"));
     vec_push(out, str_from("gzip"));
+    vec_push(out, str_from("hapi"));
     vec_push(out, str_from("harfbuzz"));
     vec_push(out, str_from("helix"));
     vec_push(out, str_from("hicolor-icon-theme"));
@@ -185,6 +189,7 @@ fn zugot_names(out) {
     vec_push(out, str_from("hwdata"));
     vec_push(out, str_from("hyprcursor"));
     vec_push(out, str_from("hyprwayland-scanner"));
+    vec_push(out, str_from("iam"));
     vec_push(out, str_from("iana-etc"));
     vec_push(out, str_from("icu"));
     vec_push(out, str_from("ifran"));
@@ -214,10 +219,12 @@ fn zugot_names(out) {
     vec_push(out, str_from("kbd"));
     vec_push(out, str_from("kernel-edge"));
     vec_push(out, str_from("khanij"));
+    vec_push(out, str_from("kii"));
     vec_push(out, str_from("kimiya"));
     vec_push(out, str_from("kiran"));
     vec_push(out, str_from("kitty"));
     vec_push(out, str_from("kmod"));
+    vec_push(out, str_from("kriya"));
     vec_push(out, str_from("kybernet"));
     vec_push(out, str_from("lame"));
     vec_push(out, str_from("lapack"));
@@ -343,7 +350,6 @@ fn zugot_names(out) {
     vec_push(out, str_from("msgpack-c"));
     vec_push(out, str_from("mtdev"));
     vec_push(out, str_from("muharrir"));
-    vec_push(out, str_from("murti"));
     vec_push(out, str_from("naad"));
     vec_push(out, str_from("nasm"));
     vec_push(out, str_from("nazar"));
@@ -459,6 +465,7 @@ fn zugot_names(out) {
     vec_push(out, str_from("shruti"));
     vec_push(out, str_from("sigil"));
     vec_push(out, str_from("simde"));
+    vec_push(out, str_from("sit"));
     vec_push(out, str_from("slirp4netns"));
     vec_push(out, str_from("soorat"));
     vec_push(out, str_from("spdlog"));
@@ -545,5 +552,5 @@ fn zugot_names(out) {
     vec_push(out, str_from("zip"));
     vec_push(out, str_from("zlib"));
     vec_push(out, str_from("zstd"));
-    return 536;
+    return 543;
 }

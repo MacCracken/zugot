@@ -1,7 +1,7 @@
 # Zugot
 
 **Zugot** (Hebrew: זוּגוֹת — pairs) — Recipe repository for AGNOS.
-Current release: **1.0.7** (2026-07-03) — see [CHANGELOG.md](./CHANGELOG.md).
+Current release: **1.0.8** (2026-12-10) — see [CHANGELOG.md](./CHANGELOG.md).
 
 Named after the paired creatures that entered the ark. Each recipe is a *zug* — a matched pair of definition and source that [ark](https://github.com/MacCracken/ark) carries to build the system. Without zugot, ark is an empty vessel.
 
@@ -9,7 +9,7 @@ Named after the paired creatures that entered the ark. Each recipe is a *zug* �
 
 Zugot is the package database for AGNOS. Every package that can be built or installed — from the C library to the desktop compositor to the science crates — has a recipe here. Recipes are CYML files (Cyrius Markup Language — TOML syntax, `.cyml` extension) that define what to download, how to build it, what it depends on, and how to harden it.
 
-**Zugot ships 564 recipes** across 10 categories with a validator, CI, a dated CVE audit process, and documented naming conventions.
+**Zugot ships 571 recipes** across 10 categories with a validator, CI, a dated CVE audit process, and documented naming conventions.
 
 Zugot is consumed by:
 - **[ark](https://github.com/MacCracken/ark)** — the package manager (installs from recipes)
@@ -20,7 +20,7 @@ Zugot is consumed by:
 
 ```
 zugot/
-├── VERSION                       — 1.0.7
+├── VERSION                       — 1.0.8
 ├── base/                         — 173 recipes (toolchain, kernel, core libs, build tools, crypto, auth)
 ├── desktops/                     — 196 recipes (Wayland, GTK/Qt, fonts, A/V codecs, Hyprland, XFCE, X11 libs)
 ├── marketplace/                  — 111 recipes (AGNOS-native MacCracken/* packages)
@@ -117,7 +117,7 @@ network_access = false
 | **database** | 3 | postgresql17, redis7, pgvector |
 | **sandbox** | 3 | Hardened AGNOS sandbox images (sy-agnos family) |
 
-Total: **571 recipes**. 1.0.7 shipped 564; after it `marketplace/murti` was removed and eight `base/` tools were added.
+Total: **571 recipes**. 1.0.7 shipped 564; 1.0.8 removed `marketplace/murti` and added eight `base/` tools.
 
 ## Naming Conventions
 

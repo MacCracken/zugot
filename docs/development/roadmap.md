@@ -94,11 +94,11 @@ upstream releases again, and cannot see a pre-release at all, which is why shakt
 their `sha256` matches GitHub's tag archive, but takumi finds no asset called `source`. The archive URL works
 (`bhava`, `kiran`). jyotish's archive also holds an absolute symlink, which takumi refuses.
 
-### `marketplace/agnosys.cyml` — needs a decision
+### agnova still asks for `agnosys`
 
-Upstream renamed the repo to `agnodrm` and cut it down to the udev/DRM device model, so `agnosys-*-src.tar.gz`
-no longer resolves. The recipe stays at 1.4.3. Renaming it to `agnodrm` (1.8.1) changes the package list, and
-agnova's `default_packages` still asks for `agnosys`.
+`marketplace/agnosys` became `marketplace/agnodrm` on 2026-12-10, following upstream. agnova 0.7.2's
+`default_packages` names `agnosys`, so its package list has one entry that no longer resolves. The fix is
+upstream, in agnova: the device library is compiled into its consumers, so the entry can probably just go.
 
 ### The recipes package Linux builds, and the image needs AGNOS ones
 

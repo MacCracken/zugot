@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-10 — first-party release sync, ISO tool recipes
+
 ### Security
 
 - `shakti` 0.7.0 → **0.7.4** (`9fe1f8e3…`): fixes a root hole. In every earlier version any user could
@@ -37,13 +39,14 @@ All eight are Linux builds, and each recipe says so. `kriya` and `kii` also rele
 
 - `build-order.txt` gains a tier for them, with `base/cyrius`, which compiles kriya: 225 → 234.
 - Base count 165 → 173, total 563 → 571.
-- ⚠ `dist/zugot.cyr` is stale until `scripts/gen-dist.sh` is run. bazaar validates against that index.
+- `dist/zugot.cyr` regenerated with `scripts/gen-dist.sh`: 536 → 543 names. It gains these eight and `agnodrm`,
+  and drops `agnosys` and `murti`. bazaar's vendored `lib/zugot.cyr` follows on the next zugot tag.
 
 ### First-party release sync — 2026-12-10
 
 Every recipe whose source is a `MacCracken/*` repo, checked against that repo's latest published release:
-120 recipes, 99 changed (88 to a new version, 11 repaired at the version they had), 15 already current, and
-6 that cannot move (below). **Every SHA256 was computed from the downloaded file.** Release assets also
+120 recipes, 100 changed (89 to a new version, 11 repaired at the version they had), 15 already current, and
+5 that cannot move (below). **Every SHA256 was computed from the downloaded file.** Release assets also
 match GitHub's asset digest, and the release's own checksum file where there is one (`agnova`, `ark`,
 `bhava`, `bullshift`, `kiran`, `mela` and `takumi` have none). `bhava`, `kiran`, `agnova`, `gnoboot` and
 `mela` use GitHub's tag archive, which no upstream checksum covers.
@@ -109,6 +112,13 @@ the library, as above, and no program: `abaco` 2.3.0 → **2.8.0** (`d6d809e9…
 2.3.2 → **2.12.6** (`691e1c28…`), `sigil` 3.7.16 → **3.14.0** (`eeb758d4…`), `t-ron` 2.1.6 → **2.2.5**
 (`3cb123d2…`).
 
+#### marketplace — renamed
+
+- **`agnosys` 1.4.3 → `agnodrm` 1.8.1** (`949bbbc8…`), following upstream, which renamed the project and cut it
+  down to the udev and DRM device model. Its trust, security, syscall and logging modules now live in sigil,
+  kavach, aegis, cyrius and sakshi. The old recipe could no longer find its release file. No recipe depended
+  on `agnosys`. ⚠ agnova 0.7.2 still lists `agnosys` in its default packages, and needs a release that drops it.
+
 #### marketplace — other Cyrius recipes
 
 - Built from source now, with no network, byte-identical to the released binaries: `agnoshi` 1.7.0 →
@@ -158,7 +168,6 @@ the library, as above, and no program: `abaco` 2.3.0 → **2.8.0** (`d6d809e9…
 
 #### Not updated
 
-- `marketplace/agnosys` 1.4.3: upstream renamed the repo to `agnodrm` (1.8.1) and narrowed it.
 - `abacus`, `salai`, `seema`, `tanur`: no release yet.
 - `edge/agnos-edge-agent`: its asset answers 404, and no later agnosticos release has one.
 - ⚠ takumi 1.1.3 cannot unpack a release asset that is a bare binary. 26 of these recipes use one, and 3 of
@@ -172,7 +181,7 @@ the library, as above, and no program: `abaco` 2.3.0 → **2.8.0** (`d6d809e9…
 - **`marketplace/murti.cyml`**: the recipe built a repo that no longer exists. `MacCracken/murti` was a pre-pivot Rust crate (0.1.0, a broker over 15 external inference engines; the recipe's `sha256` was never populated). It was deleted from GitHub on 2026-11-10. AGNOS's plan has no murti package: the model-load seam it was meant to provide lives inside hoosh (agnosticos `docs/development/planning/murti.md`). This reverses the earlier call to keep it as a roadmapped placeholder, since there is no longer anything to wait for. No other recipe depended on it.
   - Marketplace count 112 → 111, total 563.
   - `docs/development/roadmap.md` no longer lists it among the recipes awaiting a first tag.
-  - ⚠ `dist/zugot.cyr` still lists `murti`. The file is generated (`scripts/gen-dist.sh`, which reads `git rev-parse` for its header), so it was not edited by hand. It has not been regenerated since 2026-07-03 and also lags the other recipes added since. bazaar's vendored `lib/zugot.cyr` follows on the next zugot tag after regeneration.
+  - `dist/zugot.cyr` dropped it when the index was regenerated on 2026-12-10.
 
 ### Changed
 

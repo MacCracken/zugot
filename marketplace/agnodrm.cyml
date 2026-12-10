@@ -1,0 +1,57 @@
+# Agnodrm — AGNOS device / DRM model
+# udev device enumeration and DRM/KMS device-node access (version and capability
+# queries, no mode-setting), over a small error and helper layer.
+#
+# Name: Agnodrm (agnos + DRM). Formerly agnosys, renamed at 1.4.4: its trust, security,
+#       syscall and logging modules moved to sigil, kavach, aegis, cyrius and sakshi.
+# Lib: dist/agnodrm-core.cyr (the device model) and dist/agnodrm.cyr (all nine modules).
+#      Consumers take it as a [deps.agnodrm] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.50.x; 0.60 is the
+#       Cyrius rewrite)
+#
+# Status: Released — v1.8.1.
+
+[package]
+name = "agnodrm"
+version = "1.8.1"
+description = "Agnodrm — AGNOS device / DRM model (udev enumeration, DRM/KMS device-node access)"
+license = "GPL-3.0-only"
+groups = ["library", "system", "hardware", "cyrius"]
+release = 1
+arch = "any"
+
+[source]
+github_release = "MacCracken/agnodrm"
+release_asset = "agnodrm-*-src.tar.gz"
+sha256 = "949bbbc8a06a6d4d5b77ec73c96e3a9d54e9b75653e3904c47fb35fd6d575417"
+
+[depends]
+# It enumerates devices by running udevadm.
+runtime = ["eudev"]
+build = ["cyrius"]
+
+[marketplace]
+category = "library"
+runtime = "native-binary"
+publisher = "AGNOS"
+tags = ["device", "udev", "drm", "kms", "gpu", "hardware", "linux", "cyrius"]
+min_agnos_version = "2026.3.22"
+
+[marketplace.sandbox]
+seccomp_mode = "basic"
+network_access = false
+
+[build]
+# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
+# lib/, and `distlib` regenerates dist/ from src/.
+make = "cyrius deps && cyrius distlib --all"
+check = "cyrius deps --verify && cyrius distlib --check"
+install = '''
+mkdir -p $PKG/usr/lib/agnodrm/dist
+install -m644 dist/* $PKG/usr/lib/agnodrm/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/agnodrm/
+cp -r src $PKG/usr/lib/agnodrm/
+'''
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
