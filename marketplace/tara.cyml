@@ -16,8 +16,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/tara"
-release_asset = "source"
+url = "https://github.com/MacCracken/tara/archive/refs/tags/1.0.0.tar.gz"
 sha256 = "c721dc82dd3ee653ea5dba03cfdcf90a4b8114a47f2ff40034ebc90a5a03d462"
 
 [depends]

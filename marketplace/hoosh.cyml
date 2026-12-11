@@ -24,8 +24,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/hoosh"
-release_asset = "hoosh-*-x86_64-linux"
+url = "https://github.com/MacCracken/hoosh/releases/download/2.12.3/hoosh-2.12.3-x86_64-linux"
 sha256 = "4d869754f270a6a61fe41efb66692ddd29b8f861d350bdc2c45647f532d8a750"
 
 [depends]

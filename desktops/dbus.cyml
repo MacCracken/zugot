@@ -18,14 +18,33 @@ patches = []
 
 [depends]
 runtime = ["glibc", "expat"]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "pkgconf", "meson", "ninja"]
 
 [build]
 pre_build = ""
-configure = "./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --runstatedir=/run --disable-static"
-make = "make -j$(nproc)"
-check = "make check || true"
-install = "make DESTDIR=$PKG install"
+# See base/dbus.
+configure = '''
+meson setup build \
+    --prefix=/usr \
+    --libdir=lib \
+    --buildtype=release \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    -Druntime_dir=/run \
+    -Dsession_socket_dir=/tmp \
+    -Ddoxygen_docs=disabled \
+    -Dducktype_docs=disabled \
+    -Dxml_docs=disabled \
+    -Dmodular_tests=disabled \
+    -Dapparmor=disabled \
+    -Dlibaudit=disabled \
+    -Dselinux=disabled \
+    -Dsystemd=disabled \
+    -Dx11_autolaunch=disabled
+'''
+make = "ninja -C build -j$(nproc)"
+check = "meson test -C build || true"
+install = "DESTDIR=$PKG ninja -C build install"
 post_install = ""
 
 [security]

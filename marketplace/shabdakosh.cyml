@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/shabdakosh"
-release_asset = "shabdakosh-*.tar.gz"
+url = "https://github.com/MacCracken/shabdakosh/releases/download/3.2.0/shabdakosh-3.2.0.tar.gz"
 sha256 = "bcd4bbf9d2de2196ec2ac7067a2693ede97ebcf6be2e41b09588c9e4484f0ca1"
 
 [depends]

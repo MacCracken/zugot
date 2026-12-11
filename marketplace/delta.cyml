@@ -15,8 +15,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/delta"
-release_asset = "delta-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/delta/releases/download/2026.3.16/delta-2026.3.16-linux-amd64.tar.gz"
 sha256 = "655d6ab62e11e2862fea13b31ce378052e43c967e23a1cbdb97b7eaca59cba3c"
 
 [depends]

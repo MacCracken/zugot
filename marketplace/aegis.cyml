@@ -18,8 +18,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/aegis"
-release_asset = "aegis-*-x86_64-linux"
+url = "https://github.com/MacCracken/aegis/releases/download/1.2.2/aegis-1.2.2-x86_64-linux"
 sha256 = "3449c6678856710c3e1f4ab75db52dfea7727fed384b919026888a39939ca345"
 
 [depends]

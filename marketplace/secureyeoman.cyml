@@ -19,8 +19,7 @@ arch = "x86_64"
 # Upstream ships a prebuilt signed binary (.sig + .cert) per platform,
 # built by GitHub Actions CI. Installed directly — no source build.
 # Release: https://github.com/MacCracken/secureyeoman/releases
-github_release = "MacCracken/secureyeoman"
-release_asset = "secureyeoman-0.5.5-linux-x64"
+url = "https://github.com/MacCracken/secureyeoman/releases/download/0.5.5/secureyeoman-0.5.5-linux-x64"
 sha256 = "76ac2a4c322044f4a517cb01642304da18c0071e8e1359f97c0e1c6a6bfd5112"
 
 [depends]

@@ -20,8 +20,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/bote"
-release_asset = "bote-*-x86_64-linux"
+url = "https://github.com/MacCracken/bote/releases/download/3.8.15/bote-3.8.15-x86_64-linux"
 sha256 = "1bdc83c6d3646865a5ceb70209af30f02bb7dd744f61eeb127c960e01248f63c"
 
 [depends]

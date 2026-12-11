@@ -16,8 +16,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/sutra"
-release_asset = "sutra-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/sutra/releases/download/2026.3.18/sutra-2026.3.18-linux-amd64.tar.gz"
 sha256 = "4df3b55f88f8667dff8d66bb7cea9fdd3302d6e0e5ec34c97a5d2b05a580af46"
 
 [depends]

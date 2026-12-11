@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/kimiya"
-release_asset = "kimiya-*.tar.gz"
+url = "https://github.com/MacCracken/kimiya/releases/download/2.0.2/kimiya-2.0.2.tar.gz"
 sha256 = "c42c5553fae5c0236b0f831aad3f9f51663972d1777d039adce67d43b409326b"
 
 [depends]

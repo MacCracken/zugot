@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/garjan"
-release_asset = "garjan-*.tar.gz"
+url = "https://github.com/MacCracken/garjan/releases/download/2.8.0/garjan-2.8.0.tar.gz"
 sha256 = "5fde8a3602b9c34ef3bc2f299e3e3b6c58f1462fb21e261f4abb5015295b807d"
 
 [depends]

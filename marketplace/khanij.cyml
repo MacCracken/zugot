@@ -16,8 +16,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/khanij"
-release_asset = "source"
+url = "https://github.com/MacCracken/khanij/archive/refs/tags/1.1.0.tar.gz"
 sha256 = "a99ff9282e54cc3647458bc944ffd05d06897ef8e3d68eec67a0d25c279f4767"
 
 [depends]

@@ -17,8 +17,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/agnos"
-release_asset = "agnos-x86_64"
+url = "https://github.com/MacCracken/agnos/releases/download/1.57.19/agnos-x86_64"
 sha256 = "29c4daef3731e439a63edfcf9504af0b1e900aadbe4ad213e98b4b822f4d13d2"
 
 [depends]

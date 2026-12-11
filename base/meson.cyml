@@ -26,8 +26,16 @@ pre_build = ""
 configure = ""
 make = ""
 check = ""
+# Not with pip: that needs setuptools, which no recipe provides, and a build has no network to
+# fetch it. meson also runs from a directory of its own, and then works with any python3.
 install = '''
-python3 -m pip install --no-build-isolation --prefix=/usr --root=$PKG .
+mkdir -p $PKG/usr/lib/meson $PKG/usr/bin
+cp -r meson.py mesonbuild $PKG/usr/lib/meson/
+chmod 755 $PKG/usr/lib/meson/meson.py
+ln -s ../lib/meson/meson.py $PKG/usr/bin/meson
+python3 -m compileall -q -s $PKG --invalidation-mode unchecked-hash $PKG/usr/lib/meson/mesonbuild
+install -Dm644 man/meson.1 $PKG/usr/share/man/man1/meson.1
+install -Dm644 data/com.mesonbuild.install.policy -t $PKG/usr/share/polkit-1/actions/
 '''
 post_install = ""
 

@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/nidhi"
-release_asset = "nidhi-*.tar.gz"
+url = "https://github.com/MacCracken/nidhi/releases/download/2.3.0/nidhi-2.3.0.tar.gz"
 sha256 = "b500d20fbaa60f877c3289ec7cee20447f0fc3c3a4f7415adb5e5919fcd77e24"
 
 [depends]

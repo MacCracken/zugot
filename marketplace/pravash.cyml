@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/pravash"
-release_asset = "pravash-*.tar.gz"
+url = "https://github.com/MacCracken/pravash/releases/download/2.0.1/pravash-2.0.1.tar.gz"
 sha256 = "316ff19dd65064addedd1d14b5c2bb7e3755e631cb7718d7e02c3998261e1ea5"
 
 [depends]

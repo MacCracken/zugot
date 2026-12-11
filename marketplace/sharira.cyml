@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/sharira"
-release_asset = "sharira-*.tar.gz"
+url = "https://github.com/MacCracken/sharira/releases/download/2.1.2/sharira-2.1.2.tar.gz"
 sha256 = "c9c2d827dfd647ab50f7e9a6846ce88ab6172d73bb638dfe788acdaf16ea6305"
 
 [depends]

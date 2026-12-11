@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/naad"
-release_asset = "naad-*.tar.gz"
+url = "https://github.com/MacCracken/naad/releases/download/2.3.5/naad-2.3.5.tar.gz"
 sha256 = "47e10735068ec3f8999da3b8880d2c6655a9633f404d9b0336847aa2e484e2dc"
 
 [depends]

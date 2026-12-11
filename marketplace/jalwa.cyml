@@ -20,8 +20,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/jalwa"
-release_asset = "jalwa"
+url = "https://github.com/MacCracken/jalwa/releases/download/1.5.2/jalwa"
 sha256 = "6de7f26c0ed94d1c7136028134108bd5d07d8ff26dd8f2779140a15407cb84e5"
 
 [depends]

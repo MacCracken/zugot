@@ -12,20 +12,28 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://download.videolan.org/pub/videolan/libdvdread/7.0.1/libdvdread-7.0.1.tar.bz2"
-sha256 = "cf9be91f18e11cf4bf9caf1181753266a2b7f159327bb3d0081bcc02260d27c2"
+url = "https://download.videolan.org/pub/videolan/libdvdread/7.0.1/libdvdread-7.0.1.tar.xz"
+sha256 = "2e3e04a305c15c3963aa03ae1b9a83c1d239880003fcf3dde986d3943355d407"
 patches = []
 
 [depends]
 runtime = ["glibc"]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "pkgconf", "meson", "ninja"]
 
 [build]
 pre_build = ""
-configure = "./configure --prefix=/usr --disable-static"
-make = "make -j$(nproc)"
+# libdvdcss is not in [depends], so it is loaded at run time if it is there, and never linked.
+configure = '''
+meson setup build \
+    --prefix=/usr \
+    --libdir=lib \
+    --buildtype=release \
+    --default-library=shared \
+    -Dlibdvdcss=disabled
+'''
+make = "ninja -C build -j$(nproc)"
 check = ""
-install = "make DESTDIR=$PKG install"
+install = "DESTDIR=$PKG ninja -C build install"
 post_install = ""
 
 [security]

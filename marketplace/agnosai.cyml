@@ -18,8 +18,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/agnosai"
-release_asset = "agnosai"
+url = "https://github.com/MacCracken/agnosai/releases/download/2.6.1/agnosai"
 sha256 = "5e3d92a2254ad24c59b1b212a14ba5cb136d00ef1f32f6545f7b60cf0afe2b5c"
 
 [depends]

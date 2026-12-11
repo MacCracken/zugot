@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/prakash"
-release_asset = "prakash-*-src.tar.gz"
+url = "https://github.com/MacCracken/prakash/releases/download/2.15.2/prakash-2.15.2-src.tar.gz"
 sha256 = "e5894e05480fbc4b6a3438431840a0af7fa7f801e456b562f671e34586601555"
 
 [depends]

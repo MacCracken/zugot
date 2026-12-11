@@ -1,16 +1,17 @@
 # Phylax — Threat detection and security scanning engine for AGNOS
-# YARA-compatible rules, entropy analysis, magic bytes, ML classification,
-# LLM triage via hoosh, fanotify real-time scanning.
+# 18 built-in rules and your own in YARA syntax (a subset; the rest is an error), entropy
+# analysis, magic bytes, binary classification, optional LLM triage through hoosh, and an
+# inotify watch mode.
 #
 # Name: Phylax (Greek: guardian, watchman)
-# Bin: phylax (CLI + daemon mode)
+# Bin: phylax (CLI + daemon mode). `scan` exits 2 when it could not check everything.
 # Lang: Cyrius (was Rust; 1.0.x is the Cyrius rewrite)
 #
-# Status: Released — v1.3.3.
+# Status: Released — v1.4.0.
 
 [package]
 name = "phylax"
-version = "1.3.3"
+version = "1.4.0"
 description = "Phylax — AI-native threat detection engine"
 license = "GPL-3.0-only"
 groups = ["security", "system", "cyrius"]
@@ -18,9 +19,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/phylax"
-release_asset = "phylax-*-x86_64-linux"
-sha256 = "37c95993511bf0e276298261684eaafa1885137c69ce8a3acd11516b747f202a"
+url = "https://github.com/MacCracken/phylax/releases/download/1.4.0/phylax-1.4.0-x86_64-linux"
+sha256 = "14f60277109269587f634fbba433e553daf3a5934735666b9959711a787b8a13"
 
 [depends]
 runtime = []   # static binary
@@ -36,14 +36,19 @@ min_agnos_version = "2026.3.22"
 [marketplace.sandbox]
 seccomp_mode = "basic"
 network_access = true
-data_dir = "~/.phylax/"
+data_dir = "~/.config/phylax/"
 
 [[marketplace.sandbox.landlock]]
-path = "~/.phylax/"
-access = "rw"
+path = "~/.config/phylax/"
+access = "ro"
 
 [[marketplace.sandbox.landlock]]
 path = "/run/agnos/"
+access = "rw"
+
+# The daemon's default socket is /tmp/phylax.sock.
+[[marketplace.sandbox.landlock]]
+path = "/tmp"
 access = "rw"
 
 [[marketplace.sandbox.landlock]]

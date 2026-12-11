@@ -25,24 +25,22 @@ build = ["gcc", "make", "meson", "ninja"]
 [build]
 pre_build = ""
 configure = '''
-mkdir build && cd build
-meson setup .. \
+# Not `build`: the source has a directory of that name.
+meson setup _build \
     --prefix=/usr \
     --buildtype=release \
     -Dtrust_paths=/etc/pki/anchors
 '''
-make = "cd build && ninja -j$(nproc)"
-check = "cd build && ninja test || true"
+make = "ninja -C _build -j$(nproc)"
+check = "ninja -C _build test || true"
 install = '''
-cd build
-DESTDIR=$PKG ninja install
+DESTDIR=$PKG ninja -C _build install
 
 # Create the trust anchor directory
 mkdir -p $PKG/etc/pki/anchors
 
-# Symlink for the system trust module
-ln -sfv /usr/lib/pkcs11/p11-kit-trust.so \
-    $PKG/usr/lib/libnssckbi.so 2>/dev/null || true
+# /usr/lib/libnssckbi.so is nss's own file, with Mozilla's roots built in. A link to
+# p11-kit-trust.so there would replace them with /etc/pki/anchors, which nothing fills yet.
 '''
 post_install = ""
 

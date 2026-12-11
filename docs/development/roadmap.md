@@ -65,40 +65,134 @@ All four transitions applied:
 
 ---
 
-## P1 · First-party recipes — open after the 2026-12-10 release sync
+## P1 · First-party recipes — after the 2026-12-10 release sync
 
-### takumi 1.1.3 cannot unpack a bare binary (29 recipes)
+Where they stand at zugot 1.0.9: 123 first-party recipes name a release that exists, and every file was downloaded and
+matches its `sha256`. **105 build with takumi 1.1.6 and install with ark 1.5.4.** With takumi 1.1.5 and ark 1.5.3, 79 built
+and 74 of those installed. The sections below say why, and what stops the other 18.
 
-takumi treats every source as a tar archive, so a release asset that is the program itself fails with
-`build: source extract failed` (seen on shakti). The recipes below are right for what upstream ships and
-wait for takumi to accept a single file: `agnos-kernel` and `kybernet` (base and marketplace), `aegis`,
-`aethersafha`, `agnosai`, `agnostic`, `ai-hwaccel`, `argonaut`, `ark`, `bote`, `daimon`, `hoosh`,
-`marketplace/ifran`, `jalwa`, `phylax`, the six `secureyeoman*`, `shakti`, `stiva`, `takumi`, and
-`base/`'s `commandress`, `sit` and `kii`.
+### ✅ takumi could not unpack, and ark could not install, more than 16 MiB — resolved 2026-12-10
 
-### Builds that need a network
+Both said their limit was 256 MiB, but the decompressor they share (sankoch) stops at 16 MiB of output unless the
+caller asks for more. takumi 1.1.5 fails with `source extract failed … damaged, truncated or too large`, and
+ark 1.5.3 with `package read or verification failed`. Measured on ark: a package holding 16,777,216 bytes
+installs, and one byte more is refused.
 
-takumi gives build steps none, and `cyrius deps` clones git deps. `base/bazaar` and `ai/ifran` still
-compile such a project and cannot finish in the sandbox. Upstream could release a prebuilt
-`bazaar-validate`.
+- **takumi, 27 recipes:** `base/cyrius` and `marketplace/cyrius`, `ai/ifran`, and in `marketplace/` `aequi`,
+  `bijli`, `delta`, `dhvani`, `hisab`, `impetus`, `kimiya`, `nazar`, `nidhi`, `photisnadi`, `prakash`,
+  `pravash`, `rahd`, `sangha`, `selah`, `shabda`, `shabdakosh`, `shruti`, `soorat`, `sutra`, `tanmatra`,
+  `tazama`, `ushma` and `vidhana`.
+- **ark, 5 packages that takumi does build:** `secureyeoman`, `secureyeoman-agent`, `secureyeoman-lite`,
+  `secureyeoman-primary` and `secureyeoman-sqlite` (84 to 138 MB unpacked).
+- ⚠ **It is not only ours.** 59 of the 155 archives that `base/` uses are past 16 MiB. `bash`, `binutils` and
+  `coreutils` were tried, and fail the same way.
 
-### `github_release` is not pinned to the version
+Fixed in takumi 1.1.6 and ark 1.5.4. Both tools' own limit went from 256 to 2000 MiB, which 8 more `base/` sources need.
+With them:
 
-takumi resolves it through GitHub's "latest release". A recipe in this form fails its hash check as soon as
-upstream releases again, and cannot see a pre-release at all, which is why shakti uses a pinned `url`.
+- 26 of the 27 build and install. `ai/ifran` unpacks, but needs a network.
+- The five `secureyeoman` packages install.
+- `linux`, `gcc`, `glibc`, `binutils`, `boost`, `nodejs`, `linux-firmware` and `amd-ucode` unpack, every file checked.
+  Of these only `glibc` has been built.
+- `rust` (3,595 MiB) and `llvm` (2,062 MiB) are still over the limit.
+- `bash` and `coreutils` build.
 
-### `release_asset = "source"` names no real asset (15 recipes)
+### ✅ takumi's `pie` flag broke shared libraries, and its sandbox refused some hard links — resolved 2026-12-10
 
-`aethersafta`, `badal`, `brahmanda`, `dravya`, `falak`, `hisab-mimamsa`, `jyotish`, `kana`, `khanij`,
-`muharrir`, `pavan`, `raasta`, `sutra-community`, `tara`, `vanaspati`. All are at their latest release, and
-their `sha256` matches GitHub's tag archive, but takumi finds no asset called `source`. The archive URL works
-(`bhava`, `kiran`). jyotish's archive also holds an absolute symlink, which takumi refuses.
+Fixed in takumi 1.1.6. takumi 1.1.5:
 
-### agnova still asks for `agnosys`
+- turns `pie` into `-pie` in `LDFLAGS` for every link. After `-shared` it makes the linker look for a `main()`, so a
+  package that links a library with plain `LDFLAGS` fails with "undefined reference to `main'". libtool drops the
+  flag; CMake, Python and hand-written Makefiles do not. 410 recipes set it. takumi 1.1.6 leaves it out when gcc
+  makes PIE programs by default, as `base/gcc` does.
+- answers "Invalid cross-device link" to a hard link from one directory to another.
 
-`marketplace/agnosys` became `marketplace/agnodrm` on 2026-12-10, following upstream. agnova 0.7.2's
-`default_packages` names `agnosys`, so its package list has one entry that no longer resolves. The fix is
-upstream, in agnova: the device library is compiled into its consumers, so the entry can probably just go.
+Tried on 52 `base/` libraries. 22 built with takumi 1.1.5, and **39 with 1.1.6**, every program in them
+position-independent: `brotli`, `c-ares`, `lvm2`, `mimalloc`, `nspr`, `openssl`, `python` and `e2fsprogs` are the ones these
+two faults stopped. The other 9 could not be fetched the first time. Tests were left out; with them, `libcap` fails on
+takumi 1.1.5 as well.
+
+`coreutils` and `libaio` do not set `pie`, so that takumi 1.1.5 can build them. They also build with it on 1.1.6.
+
+### ✅ `base/` libraries that did not build — resolved 2026-12-10
+
+`glibc`, `bzip2`, `gmp`, `json-c`, `dbus`, `linux-pam`, `util-linux`, `libcap`, `kmod`, `libpsl`, `p11-kit` and `nss`, and the `meson`
+and `gyp` that five of them need. The causes are in the CHANGELOG. All but `bzip2`, `gyp` and `kmod` need takumi 1.1.6.
+What they leave open:
+
+- **System users.** No recipe makes `messagebus`, so `dbus-daemon --system` does not start, and its launch helper should be
+  `root:messagebus` mode 4750. A `.ark` records modes but no owner, so ark would have to set it.
+- `unix_chkpwd` is not setuid. Programs that run as root do not need it. A screen locker would.
+- `/etc/pki/anchors`, which `p11-kit` reads, is empty: the `ca-certificates` recipes install one bundle for OpenSSL.
+- `nss` installs no `nss.pc`, so a package that looks for it with pkg-config will not find it.
+
+### Seven `browser/` recipes still do not build
+
+They named patch files that nobody had written (`agnos-defaults.patch`, `wayland-primary.patch`, `wayland-ozone.patch`). The
+names are gone: the recipes' own configuration, preference files and launchers already choose Wayland and AGNOS's
+defaults. Tried after that with takumi 1.1.6, they stop here:
+
+- **Too large: `firefox`, `librewolf` and `chromium`.** See "Packages over 2 GB".
+- **A network: `midori`**, for `npm install`.
+- **The wrong source: `zen` and `brave`.** Their archives hold the project's scripts and changes, which fetch the source of
+  Firefox or Chromium, and a build has no network. `zen` has no `./mach`, and `brave` no `npm run build`.
+- `falkon` was not tried to the end: it needs Qt WebEngine, which the host does not have. ⚠ Its `install` step writes the
+  launcher over the program, at `/usr/bin/falkon`, and the launcher starts `/usr/lib/falkon/falkon`, which nothing puts there.
+
+### Twelve `ai/` recipes use pip
+
+`pip install .` fetches `setuptools`, and takumi gives build steps no network. No recipe provides it. A `python-setuptools`
+recipe (and `wheel`, or `--no-build-isolation`) would be the first step. They are `cython`, `huggingface-hub-cli`,
+`jupyter-server`, `pycups`, `pycurl`, `python-numpy`, `python-pandas`, `python-pytorch`, `python-safetensors`, `python-scipy`,
+`python-transformers` and `vllm`.
+
+### `xmlto` cannot validate
+
+It checks a document against the DocBook DTD by default, and no recipe ships one, so it needs `--skip-validation`.
+A `docbook-xml` recipe, with its own entries in `/etc/xml/catalog`, would fix it.
+
+### ✅ Three base sources could not be verified — resolved 2026-12-10
+
+- `libaio` and `xmlto`: pagure.io closed. Now from Codeberg, and from Fedora's permanent store.
+- `gn`: googlesource never serves the same bytes twice. Now from Fedora's permanent store, checked against upstream.
+
+### Builds that need a network (16 recipes, and `ai/ifran`)
+
+takumi gives build steps none.
+
+- `cyrius deps` clones git deps: `base/bazaar`, and `ai/ifran` once its source unpacks. Upstream could release a
+  prebuilt `bazaar-validate`.
+- `cargo build` fetches crates: `aethersafta`, `badal`, `bhava`, `brahmanda`, `dravya`, `falak`,
+  `hisab-mimamsa`, `kana`, `khanij`, `kiran`, `muharrir`, `pavan`, `raasta`, `tara`, `vanaspati`. All were
+  tried with cargo in the sandbox. All but `kiran` only install their own source, so they may not need the
+  `cargo build` at all.
+
+### Two recipes that need work of their own
+
+- `jyotish`: its archive holds an absolute symlink, which takumi refuses.
+- `sutra-community`: builds and installs, but the package holds only a README. The recipe copies `modules/`,
+  and upstream keeps its modules in `crates/`, as Rust.
+
+### ✅ takumi could not unpack a bare binary (29 recipes) — resolved 2026-12-10
+
+takumi 1.1.4 accepts a source that is one plain file, and 1.1.5 records file modes in the package. All 29 were
+built with 1.1.5, in its sandbox, and installed into scratch roots with ark 1.5.3. 29 build and 24 install, each
+the same bytes as the release. The programs are mode 0755, shakti 4755 and the kernel images 0644.
+
+- `shakti` needs `--allow-setuid`, or a trusted signature: ark 1.5.3 refuses an unsigned setuid file, and
+  nothing signs these packages yet.
+- The other five are the `secureyeoman*` packages above.
+- ⚠ takumi's packages are now `.ark` format 2, which ark 1.5.2 and earlier cannot read.
+
+### ✅ `github_release` was not pinned to the version — resolved 2026-12-10
+
+All 103 recipes that used it now name their release file by `url`, and the validator rejects the old form for a
+released package ([ADR 0006](../adr/0006-pinned-first-party-sources.md)). This also fixed the 15 recipes with
+`release_asset = "source"`, which matched no file: they use GitHub's tag archive.
+
+### ✅ agnova still asked for `agnosys` — resolved 2026-12-10
+
+agnova 0.7.3 drops the entry, and tests that every package it names is a zugot recipe.
 
 ### The recipes package Linux builds, and the image needs AGNOS ones
 
@@ -118,6 +212,49 @@ Four are first-party: `agnos-kernel`, `cyim`, `kybernet` and `owl`. The file nee
 ### Dependencies with no recipe
 
 `dav1d` (tazama), `libayatana-appindicator` (photisnadi), `wasmtime` (optional, agnosai's WASM tools).
+
+---
+
+## P1 · Packages over 2 GB
+
+takumi and ark stop at 2000 MiB, because both hold a whole source or package in memory. AGNOS wants large external packages
+for the long term, browsers and compilers first, so both have to work in pieces. This is the plan for all the
+repositories; each has its own part in its roadmap.
+
+**What waits for it.** All 404 external sources were checked on 2026-12-10, with the unpacked size of each one over 120 MiB:
+
+| Recipe | Download, MiB | Unpacked, MiB | Format |
+|---|---|---|---|
+| `browser/chromium` | 5,429 | 24,104 | xz |
+| `ai/nvidia-cuda-toolkit` | 5,133 | (one file) | `.run` |
+| `browser/librewolf` | 1,037 | 3,978 | gzip |
+| `desktops/qt6-webengine` (`falkon` needs it) | 552 | 3,945 | xz |
+| `browser/firefox` | 761 | 3,873 | xz |
+| `base/rust` | 230 | 3,595 | xz |
+| `desktops/noto-fonts` | (not given) | 2,068 | gzip |
+| `base/llvm` | 159 | 2,062 | xz |
+
+`ai/python-pytorch` (1,964), `base/amd-ucode` and `base/linux-firmware` (1,817 each) are just under, and will pass it in some
+later version.
+
+**The steps, in order:**
+
+1. **agnos: write files over 4 MiB.** On agnos the limit is not 2 GB: its ext2 writer stops at 4,243,456 bytes a file,
+   so most packages cannot be installed there at all, and replacing a larger file loses its space. Measured, and filed
+   as agnos `docs/development/issues/2026-12-10-ext2-writer-stops-at-4-mib-and-cannot-free-larger-files.md`. Building
+   and installing on Linux does not wait for it.
+2. **takumi: gzip sources and plain files in pieces.** Needs nothing from another repo. Unlocks `librewolf`, `noto-fonts` and
+   `nvidia-cuda-toolkit`. With it: a build folder that is not in `/tmp`, and more than an hour for a step that asks.
+3. **sankoch 2.10.4: xz in pieces**, then takumi uses it. Unlocks the other five.
+4. **sankoch 2.10.6: a compressor that hands out its output.** takumi needs it to write a package over 2000 MiB.
+5. **cyrius: carry that sankoch.** ark, mela and agnova get theirs from cyrius, which carries 2.8.9. Not filed there yet.
+6. **ark: read packages in pieces.** ⚠ Released before step 7, or the packages cannot be installed.
+7. **takumi: write packages in pieces.** The `.ark` format does not change: its sizes are 64-bit.
+8. **mela: downloads over 100 MiB.** ark downloads through it. **agnova: base archives in pieces.**
+
+Steps 2 and 3 are what the recipes need. Steps 4 to 7 are for packages that are themselves over 2000 MiB, and of these
+eight only `nvidia-cuda-toolkit` certainly is. When a step lands, build the recipes it unlocks: none of the eight has ever been
+built with takumi, so expect faults of their own.
 
 ---
 
@@ -149,11 +286,12 @@ zugot recipe calls either name.
 
 ### ✅ Validator + CI — resolved 2026-04-17
 
-Delivered as `scripts/validate_recipes.py` + `.github/workflows/validate-recipes.yml`. The script checks four classes of problem:
+Delivered as `scripts/validate_recipes.py` + `.github/workflows/validate-recipes.yml`. The script checks five classes of problem:
 1. TOML/CYML parse errors (via stdlib `tomllib` — catches invalid backslash escapes like `\.` that the lax Cyrius parser accepts; **covers the "TOML-compatible parsing" item below too**)
 2. Filename ≠ `[package].name` mismatches
 3. Empty `sha256` without a `# TODO` comment
 4. Unresolved deps in `[depends].runtime` / `[depends].build`
+5. A released first-party source that is not pinned to its version (added 2026-12-10)
 
 Usage:
 ```sh
@@ -162,6 +300,11 @@ scripts/validate_recipes.py --check-against ../bazaar  # cross-check bazaar
 ```
 
 First run against the current zugot tree surfaced **151 legitimate issues** — see "Follow-ups surfaced by the validator" below.
+
+### CI checks `dist/zugot.cyr` with an old toolchain
+
+`validate-recipes.yml` pins `CYRIUS_VERSION` 6.0.3 and says to move it with `base/cyrius.cyml`, which is at
+6.7.18. `cyrius lint dist/zugot.cyr` is clean at 6.7.18.
 
 ### Roadmap maintenance — ongoing
 

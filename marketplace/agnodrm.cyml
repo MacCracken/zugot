@@ -21,8 +21,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/agnodrm"
-release_asset = "agnodrm-*-src.tar.gz"
+url = "https://github.com/MacCracken/agnodrm/releases/download/1.8.1/agnodrm-1.8.1-src.tar.gz"
 sha256 = "949bbbc8a06a6d4d5b77ec73c96e3a9d54e9b75653e3904c47fb35fd6d575417"
 
 [depends]

@@ -28,9 +28,11 @@ pre_build = '''
 sed -i '/install -m.*STA/d' libcap/Makefile
 '''
 configure = ""
-make = "make prefix=/usr lib=lib -j$(nproc)"
-check = "make test"
-install = "make prefix=/usr lib=lib DESTDIR=$PKG install"
+# GOLANG=no: if Go is installed, the makefile also builds its Go packages, which need a home
+# directory for Go's cache. Nothing here installs them.
+make = "make GOLANG=no prefix=/usr lib=lib -j$(nproc)"
+check = "make GOLANG=no prefix=/usr lib=lib test"
+install = "make GOLANG=no prefix=/usr lib=lib DESTDIR=$PKG install"
 post_install = ""
 
 [security]

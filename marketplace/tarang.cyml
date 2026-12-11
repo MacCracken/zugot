@@ -23,8 +23,7 @@ arch = "x86_64"
 # crates.io: https://crates.io/crates/tarang
 # GitHub: https://github.com/MacCracken/tarang/releases
 crates_io = "tarang"
-github_release = "MacCracken/tarang"
-release_asset = "tarang-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/tarang/releases/download/1.0.0/tarang-1.0.0-linux-amd64.tar.gz"
 sha256 = "9b2dd60c8cb2c4f33ac71e5b7c60d2d606ed67fb5a914775f61792c0f136a11b"
 
 [depends]

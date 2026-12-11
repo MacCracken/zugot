@@ -18,7 +18,7 @@ arch = "x86_64"
 url = "https://ftp.gnu.org/gnu/glibc/glibc-2.43.tar.xz"
 sha256 = "d9c86c6b5dbddb43a3e08270c5844fc5177d19442cf5b8df4be7c07cd5fa3831"
 patches = [
-    "glibc-2.43-fhs-1.patch",
+    "glibc-fhs-1.patch",
 ]
 
 [depends]
@@ -36,14 +36,12 @@ build = [
 
 [build]
 pre_build = '''
-# Apply FHS patch for /var/cache/nscd and /var/db
-patch -Np1 -i ../glibc-2.43-fhs-1.patch
-
-# LSB compliance symlinks (x86_64)
+# Every dynamic program names /lib64/ld-linux-x86-64.so.2 as its loader; ld-lsb is the LSB's
+# name for it. The links go to /usr/lib itself, because agnova makes /lib a real directory.
 case $(uname -m) in
     x86_64) mkdir -p $PKG/lib64
-            ln -sfv ../lib/ld-linux-x86-64.so.2 $PKG/lib64
-            ln -sfv ../lib/ld-linux-x86-64.so.2 $PKG/lib64/ld-lsb-x86-64.so.3
+            ln -sfv ../usr/lib/ld-linux-x86-64.so.2 $PKG/lib64
+            ln -sfv ../usr/lib/ld-linux-x86-64.so.2 $PKG/lib64/ld-lsb-x86-64.so.3
     ;;
 esac
 
@@ -65,14 +63,16 @@ cd build
 '''
 make = "cd build && make -j$(nproc)"
 check = '''
-# Glibc tests are critical but some are known to fail in constrained envs.
+# Glibc tests are critical but some are known to fail in constrained envs. One at a time
+# they can take longer than the hour takumi gives a step, and that fails the build.
 cd build
-make check || true
+make -j$(nproc) check || true
 '''
 install = '''
 cd build
 
 # Prevent a warning about missing /etc/ld.so.conf
+mkdir -p $PKG/etc
 touch $PKG/etc/ld.so.conf
 
 # Install

@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/jantu"
-release_asset = "jantu-*.tar.gz"
+url = "https://github.com/MacCracken/jantu/releases/download/2.0.2/jantu-2.0.2.tar.gz"
 sha256 = "e685cb3acd4161189348d81c6dcf7de6c51e97e6f5117c8600ad30d9e7fb4065"
 
 [depends]

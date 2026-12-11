@@ -20,3 +20,4 @@ Status values:
 | [0003](./0003-naming-conventions.md) | Canonical package naming conventions | accepted | 2026-04-17 |
 | [0004](./0004-validator-ci.md) | Recipe validator + CI workflow | accepted | 2026-04-17 |
 | [0005](./0005-audit-cadence.md) | Dated CVE audit cadence + format | accepted | 2026-04-17 |
+| [0006](./0006-pinned-first-party-sources.md) | First-party recipes name their exact release file | accepted | 2026-12-10 |

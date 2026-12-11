@@ -13,7 +13,7 @@ arch = "x86_64"
 [source]
 url = "https://archive.mozilla.org/pub/firefox/releases/152.0/source/firefox-152.0.source.tar.xz"
 sha256 = "5e5f9acb550d065a43934e0fcd11ed3ec22f7266fc9ad63df757406b432a5127"
-patches = ["agnos-defaults.patch", "wayland-primary.patch"]
+patches = []
 
 [depends]
 runtime = [

@@ -18,8 +18,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/agnoshi"
-release_asset = "agnoshi-*-src.tar.gz"
+url = "https://github.com/MacCracken/agnoshi/releases/download/2.2.0/agnoshi-2.2.0-src.tar.gz"
 sha256 = "40b5e253deffd061452e9000b4878fdd911b6fa6ea3850be3b49a5120598c30e"
 
 [depends]

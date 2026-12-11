@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/hisab"
-release_asset = "hisab-*-src.tar.gz"
+url = "https://github.com/MacCracken/hisab/releases/download/3.5.0/hisab-3.5.0-src.tar.gz"
 sha256 = "733bc50e13e1f23a80b7468120a3ee475e597eb9036144c147731313df52a5b8"
 
 [depends]

@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/nein"
-release_asset = "nein-*-src.tar.gz"
+url = "https://github.com/MacCracken/nein/releases/download/1.9.3/nein-1.9.3-src.tar.gz"
 sha256 = "a91fe6edf4181e3f9128dd13e692e968ee8a24cfd2e6c6265756781511b1fb68"
 
 [depends]

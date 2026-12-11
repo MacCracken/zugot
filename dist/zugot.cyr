@@ -1,7 +1,7 @@
 # dist/zugot.cyr — auto-generated index of zugot package names.
 # Do not edit by hand. Regenerate with scripts/gen-dist.sh
 #
-# Source: 543 packages at zugot e9e9c406e518 (2026-12-10T22:21:57Z)
+# Source: 543 packages at zugot d57f4c458468 (2026-12-11T04:36:11Z)
 #
 # Consumers (e.g. bazaar) declare this repo as a cyrius dep and call
 # zugot_names(vec) to populate a vec with every package name in zugot.

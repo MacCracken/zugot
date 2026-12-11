@@ -24,7 +24,7 @@ pre_build = ""
 configure = '''
 mkdir -p build && cd build && \
 meson setup .. --prefix=/usr --buildtype=release \
-  -Druntime=libicu -Dbuiltin=libicu -Dtests=false
+  -Druntime=libicu -Dbuiltin=true -Dtests=false
 '''
 make = "cd build && ninja -j$(nproc)"
 check = ""

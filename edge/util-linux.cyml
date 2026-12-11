@@ -19,13 +19,16 @@ sha256 = "5c1daf733b04e9859afdc3bd87cc481180ee0f88b5c0946b16fdec931975fb79"
 patches = []
 
 [depends]
-runtime = ["glibc", "zlib", "ncurses"]
+runtime = ["glibc", "libxcrypt", "zlib", "ncurses"]
 build = ["gcc", "make", "pkgconf"]
 
 [build]
 strip = true
 install_docs = false
 pre_build = ""
+# --disable-makeinstall-chown: the build does not run as root; see base/util-linux.
+# --disable-lsfd: 2.40's does not compile with glibc 2.43, where bsearch is a macro.
+# The rest would be used if the build host happened to have eudev, file, readline or sqlite.
 configure = '''
 ./configure \
     --prefix=/usr \
@@ -46,6 +49,12 @@ configure = '''
     --disable-last \
     --disable-utmpdump \
     --disable-raw \
+    --disable-lsfd \
+    --disable-makeinstall-chown \
+    --disable-liblastlog2 \
+    --without-udev \
+    --without-libmagic \
+    --without-readline \
     --without-python \
     --without-systemd
 '''

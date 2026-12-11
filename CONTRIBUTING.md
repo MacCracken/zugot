@@ -18,6 +18,8 @@ AGNOS install builds on; small drift here becomes large drift everywhere else.
    documented in [`README.md`](./README.md) and [`CLAUDE.md`](./CLAUDE.md).
 3. **Fill every field.** `sha256` can be empty (`""`) only if followed by a
    `# TODO` comment for packages that haven't released yet.
+   Put each file named in `patches` beside the recipe. takumi applies it with
+   `patch -p1` before the build starts, so the steps must not apply it again.
 4. **Run the validator:**
    ```sh
    ./scripts/validate_recipes.py
@@ -66,7 +68,10 @@ subsection and optionally open a roadmap item in
 A bump is **never** just a `version =` field change. Every bump requires:
 
 1. `version` field updated
-2. `[source] url` updated (the version typically appears in the URL)
+2. `[source] url` updated (the version typically appears in the URL). Name the
+   exact file. `github_release` follows upstream's latest release, so its hash
+   check fails as soon as upstream releases again; it is only for a package
+   that has no release yet, and the validator rejects it anywhere else
 3. `sha256` re-verified against the new tarball (download it; don't trust
    the upstream's own checksum file without fetching)
 4. Header comment version references updated

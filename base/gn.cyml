@@ -1,11 +1,13 @@
 # gn — Generate Ninja (Chromium's meta-build system)
 # Used by Chromium, Qt WebEngine, and other Google-originated builds.
-# Upstream is a single C++ source that bootstraps itself — no tags, rolling main branch.
-# Pinned to a specific commit for reproducibility; bump periodically.
+# Upstream has no tags or releases, only a rolling main branch, so this is one commit.
+#
+# To bump: take a commit that Fedora keeps (the `sources` file of its gn package), and check
+# it against googlesource with `diff -r`. From late 2026 gn carries Rust bridge code.
 
 [package]
 name = "gn"
-version = "20260417-ab5eb178"
+version = "20260509-78e67afc"
 description = "gn — Generate Ninja meta-build system (main-branch commit snapshot)"
 license = "BSD-3-Clause"
 groups = ["base", "build", "tier2"]
@@ -13,29 +15,42 @@ release = 1
 arch = "x86_64"
 
 [source]
-# GN has no tagged releases. Pinned to commit ab5eb178 (main-branch head 2026-04-17).
-# googlesource archive endpoint requires `Accept: application/x-gzip` for binary tarball;
-# fetchers should set that header or use `curl -L`.
-url = "https://gn.googlesource.com/gn/+archive/ab5eb1783d8d5c1a40e56393b1b52c4b25692cf1.tar.gz"
-sha256 = "5fbe3e56e13ce4e426d4c4ae8a687d43ac631715ac751af69acb35a959e8aca2"
+# googlesource makes an archive afresh for every request and dates each file in it with the
+# time of the request, so two downloads never have the same hash. Fedora keeps the one it
+# built from for good, at an address that holds its sha512. Its 915 files are the same as
+# upstream's at commit 78e67afc82faf52b2f7025265d412fd7418d88c2 (position 2395).
+url = "https://src.fedoraproject.org/repo/pkgs/gn/gn-78e67afc82fa.tar.gz/sha512/d31cc198de3f2ab637af15ac8df9541e7c768d24848b9e04e72343d88c0663f9939a161bbf206a9ebd16ef05e42e5d0a6c677e78b0594d30f7735871ec7cd7d7/gn-78e67afc82fa.tar.gz"
+sha256 = "d12db3fd147552cd7ea2c5aae5c1d46db13a112368ce9dbd44709866e760e3de"
 patches = []
 
 [depends]
 runtime = ["glibc"]
-build = ["gcc", "make", "clang", "ninja", "python"]
+build = ["gcc", "ninja", "python"]
 
 [build]
 pre_build = ""
-configure = "python build/gen.py"
-make = "ninja -C out"
-check = ""
+configure = '''
+# gen.py asks git for the version it compiles in, and there is no git tree here, so it is
+# written by hand: the commit's position on main, then the commit. It also defaults to clang.
+CXX=g++ AR=ar python3 build/gen.py --no-last-commit-position --allow-warnings
+cat > out/last_commit_position.h <<'EOF_H'
+#ifndef OUT_LAST_COMMIT_POSITION_H_
+#define OUT_LAST_COMMIT_POSITION_H_
+#define LAST_COMMIT_POSITION_NUM 2395
+#define LAST_COMMIT_POSITION "2395 (78e67afc82fa)"
+#endif  // OUT_LAST_COMMIT_POSITION_H_
+EOF_H
+'''
+make = "ninja -C out gn gn_unittests"
+check = "out/gn_unittests"
 install = '''
-mkdir -p $PKG/usr/bin
-install -vm755 out/gn $PKG/usr/bin/gn
+install -Dm755 out/gn $PKG/usr/bin/gn
+install -Dm644 LICENSE $PKG/usr/share/licenses/gn/LICENSE
 '''
 post_install = ""
 
 [security]
 hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
 cflags = "-O2 -pipe"
-ldflags = "-Wl,--as-needed"
+# gen.py links libstdc++ statically. libgcc too, or gn would need the compiler at run time.
+ldflags = "-Wl,--as-needed -static-libgcc"

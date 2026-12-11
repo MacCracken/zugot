@@ -20,8 +20,7 @@ arch = "x86_64"
 [source]
 # Upstream prebuilt signed binary (sqlite target) from GitHub Actions CI.
 # Release: https://github.com/MacCracken/secureyeoman/releases
-github_release = "MacCracken/secureyeoman"
-release_asset = "secureyeoman-*-sqlite-linux-x64"
+url = "https://github.com/MacCracken/secureyeoman/releases/download/0.5.5/secureyeoman-0.5.5-sqlite-linux-x64"
 sha256 = "cd61bc054ed6611ac69964c558631981c4a2c2161f4a7f86bb49e133623a0fd9"
 
 [depends]

@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/mastishk"
-release_asset = "mastishk-*.tar.gz"
+url = "https://github.com/MacCracken/mastishk/releases/download/2.0.2/mastishk-2.0.2.tar.gz"
 sha256 = "50233a66492b8209aeef36b70c198c5f3f7b0d3de08e9da8f9e6669ac9611577"
 
 [depends]

@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/szal"
-release_asset = "szal-*-src.tar.gz"
+url = "https://github.com/MacCracken/szal/releases/download/2.3.3/szal-2.3.3-src.tar.gz"
 sha256 = "98f09493c6680078ada6ff6ddee284e122bd801fb71a2e29c552d2d33521248c"
 
 [depends]

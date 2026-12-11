@@ -1,18 +1,18 @@
 # Sigil — System-wide trust verification for AGNOS
 # Ed25519 and ML-DSA signing, SHA-256/512 integrity, HMAC, HKDF, AES-256-GCM,
-# X.509, publisher keyring, revocation, trust delegation, audit logging.
+# X.509, CMS, publisher keyring, revocation, trust delegation, audit logging.
 #
 # Name: Sigil (Latin: seal)
-# Lib: dist/sigil.cyr, and 13 profile bundles beside it. Consumers take it as a
+# Lib: dist/sigil.cyr, and 14 profile bundles beside it. Consumers take it as a
 #      [deps.sigil] git dep; it has no program of its own.
 # Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 2.4.x; 2.9.x is the
 #       Cyrius rewrite)
 #
-# Status: Released — v3.14.0.
+# Status: Released — v3.14.4.
 
 [package]
 name = "sigil"
-version = "3.14.0"
+version = "3.14.4"
 description = "Sigil — system-wide trust verification (signing, integrity, revocation, delegation)"
 license = "GPL-3.0-only"
 groups = ["library", "security", "crypto", "cyrius"]
@@ -20,9 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/sigil"
-release_asset = "sigil-*.tar.gz"
-sha256 = "eeb758d4af91f85f9147b2340e5fb7e155b9afba50b7408295d774080a0e9f09"
+url = "https://github.com/MacCracken/sigil/releases/download/3.14.4/sigil-3.14.4.tar.gz"
+sha256 = "86b425e9666b42f28097b7aab13cef0274539aade5320daca6e0ae8d7e5461c4"
 
 [depends]
 runtime = []

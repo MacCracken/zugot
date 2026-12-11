@@ -25,8 +25,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/kybernet"
-release_asset = "kybernet-*-x86_64-linux"
+url = "https://github.com/MacCracken/kybernet/releases/download/1.12.0/kybernet-1.12.0-x86_64-linux"
 sha256 = "b88625bf632d38270d7d8c9d7031d3589cb13269537e342c9d8008c2c9207c62"
 
 [depends]

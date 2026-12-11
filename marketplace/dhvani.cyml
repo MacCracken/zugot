@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/dhvani"
-release_asset = "dhvani-*.tar.gz"
+url = "https://github.com/MacCracken/dhvani/releases/download/2.11.3/dhvani-2.11.3.tar.gz"
 sha256 = "98dc5549b08a3a533855baa9d347990d5e68efd5a0a9c16435a12a518e45453b"
 
 [depends]

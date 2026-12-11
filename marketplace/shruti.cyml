@@ -15,8 +15,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/shruti"
-release_asset = "shruti-*-linux.tar.gz"
+url = "https://github.com/MacCracken/shruti/releases/download/2026.3.20/shruti-2026.3.20-1-linux.tar.gz"
 sha256 = "03964fdd0f3aab2b670f5a85dffe9dd39c8b1162d5ad04166fecf58674356270"
 
 [depends]

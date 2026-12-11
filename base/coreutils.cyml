@@ -45,9 +45,11 @@ make RUN_EXPENSIVE_TESTS=yes check || true
 install = '''
 make DESTDIR=$PKG install
 
-# Move critical binaries to /usr/sbin as expected by some scripts
+# chroot goes to /usr/sbin, as expected by some scripts. Every command is a link to the one
+# program in /usr/bin, so it is made again there: moved, it would point at nothing.
 mkdir -p $PKG/usr/sbin
-mv -v $PKG/usr/bin/chroot $PKG/usr/sbin/chroot
+rm $PKG/usr/bin/chroot
+ln -s ../bin/coreutils $PKG/usr/sbin/chroot
 
 # Install AGNOS default dircolors
 mkdir -p $PKG/etc
@@ -56,6 +58,9 @@ dircolors -p > $PKG/etc/dircolors 2>/dev/null || true
 post_install = ""
 
 [security]
-hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+# No `pie`: takumi before 1.1.6 puts `-pie` into LDFLAGS for every link, after `-shared`, and
+# src/libstdbuf.so (stdbuf needs it) then fails with "undefined reference to `main'". The
+# programs are PIE without it, because base/gcc is built with --enable-default-pie.
+hardening = ["fullrelro", "fortify", "stackprotector", "bindnow"]
 cflags = "-O2 -pipe"
 ldflags = "-Wl,--as-needed"

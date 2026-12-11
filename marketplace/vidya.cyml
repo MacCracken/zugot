@@ -20,8 +20,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/vidya"
-release_asset = "vidya-*-x86_64-linux.tar.gz"
+url = "https://github.com/MacCracken/vidya/releases/download/3.0.0/vidya-3.0.0-x86_64-linux.tar.gz"
 sha256 = "eb51d376324eab0373d02f9c769ae8878a0bb6233a928238b249d851f680f304"
 
 [depends]

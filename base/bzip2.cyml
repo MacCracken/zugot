@@ -25,20 +25,19 @@ build = ["gcc", "make"]
 
 [build]
 pre_build = '''
-# Apply docs installation patch if present
-[ -f ../bzip2-1.0.8-install_docs-1.patch ] && \
-    patch -Np1 -i ../bzip2-1.0.8-install_docs-1.patch || true
-
-# Fix relative symlinks and ensure shared library is built
-sed -i 's@\\(ln -s -f \\)$(PREFIX)/bin/@\\1@' Makefile
+# Make the links in bin/ relative. As they are, they point into the build's own directory.
+sed -i 's@\(ln -s -f \)$(PREFIX)/bin/@\1@' Makefile
 sed -i "s@(PREFIX)/man@(PREFIX)/share/man@g" Makefile
 '''
 configure = ""
 make = '''
+# Its makefiles set CC and CFLAGS themselves, so the flags have to be given here.
+bz() { make -j$(nproc) CC="gcc $LDFLAGS" CFLAGS="$CFLAGS -fPIC -D_FILE_OFFSET_BITS=64" "$@"; }
+
 # Build shared library first, then static
-make -f Makefile-libbz2_so -j$(nproc)
-make clean
-make -j$(nproc)
+bz -f Makefile-libbz2_so &&
+make clean &&
+bz
 '''
 check = ""
 install = '''

@@ -20,8 +20,7 @@ arch = "x86_64"
 [source]
 # Upstream prebuilt signed binary (edge target) from SecureYeoman CI.
 # Release: https://github.com/MacCracken/secureyeoman/releases
-github_release = "MacCracken/secureyeoman"
-release_asset = "secureyeoman-*-edge-linux-x64"
+url = "https://github.com/MacCracken/secureyeoman/releases/download/0.5.5/secureyeoman-0.5.5-edge-linux-x64"
 sha256 = "34d7a5530c2422bba911383da1e779bf181e8655b688c2585b00d2b093d14938"
 
 [depends]

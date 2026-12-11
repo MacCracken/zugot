@@ -8,6 +8,10 @@ Checks:
   4. Every `[depends].runtime` and `[depends].build` entry resolves to a
      package that exists in zugot itself OR in an optional bazaar tree
      passed via --check-against
+  5. A released package names its exact file: `github_release` (GitHub's
+     "latest release") only where `sha256` is still empty, and a
+     `MacCracken/*` release URL holds the recipe's version
+  6. Every file in `[source].patches` is beside the recipe, where takumi looks
 
 Exit code: 0 on success, 1 on any failure.
 
@@ -23,6 +27,11 @@ import pathlib
 import re
 import sys
 import tomllib
+
+# A release file or a tag archive of one of our own repos, and the tag it names.
+FIRST_PARTY_URL = re.compile(
+    r"https://github\.com/MacCracken/[^/]+/(?:releases/download/v?([^/]+)/.+|archive/refs/tags/v?(.+)\.tar\.gz)"
+)
 
 
 def extract_name(path: pathlib.Path) -> str | None:
@@ -80,6 +89,25 @@ def check_recipe(path: pathlib.Path, provided: set[str]) -> list[str]:
             if dep not in provided:
                 errors.append(f"{rel}: unresolved {section} dep '{dep}'")
 
+    # 5. The source is pinned. `github_release` means "whatever upstream released last", so
+    # its hash check breaks on the next release; it is only for a package with no release yet.
+    url = source.get("url") or ""
+    if github_release and sha:
+        errors.append(
+            f"{rel}: `github_release` with a sha256: use the release file's own `url`"
+        )
+    version = pkg.get("version") or ""
+    first_party = FIRST_PARTY_URL.match(url)
+    if first_party:
+        tag = first_party.group(1) or first_party.group(2)
+        if tag != version:
+            errors.append(f"{rel}: source url is for {tag}, not version {version}")
+
+    # 6. The patches are here. takumi stops at the first one it cannot find.
+    for patch in source.get("patches") or []:
+        if not (path.parent / patch).is_file():
+            errors.append(f"{rel}: patch '{patch}' is not in {path.parent}")
+
     return errors
 
 
@@ -105,19 +133,28 @@ def main() -> int:
     # tree (bazaar against zugot). Otherwise we validate zugot itself.
     target = cross_root if cross_root is not None else zugot_root
 
+    # bazaar keeps its recipes in recipes/; its other .cyml files are a manifest and bad fixtures.
+    if (target / "recipes").is_dir():
+        target = target / "recipes"
+
     total_errors: list[str] = []
+    checked = 0
     for path in sorted(target.rglob("*.cyml")):
-        # skip the index files inside .git, node_modules, etc.
-        if any(part.startswith(".") for part in path.parts):
+        # Skip hidden directories below the tree. Not in `path` itself: `../bazaar` starts with a dot.
+        if any(part.startswith(".") for part in path.relative_to(target).parts):
             continue
         total_errors.extend(check_recipe(path, provided))
+        checked += 1
+    if checked == 0:
+        print(f"no recipes found in {target}", file=sys.stderr)
+        return 1
 
     if total_errors:
         for err in total_errors:
             print(err)
         print(f"\n{len(total_errors)} problem(s) found", file=sys.stderr)
         return 1
-    print(f"OK: all recipes in {target} validate clean", file=sys.stderr)
+    print(f"OK: all {checked} recipes in {target} validate clean", file=sys.stderr)
     return 0
 
 

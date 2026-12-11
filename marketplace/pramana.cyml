@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/pramana"
-release_asset = "pramana-*.tar.gz"
+url = "https://github.com/MacCracken/pramana/releases/download/2.0.2/pramana-2.0.2.tar.gz"
 sha256 = "76817f900c054ad6bc6e2f5623bb3214dce4e56f7ed114d3623df45087397121"
 
 [depends]

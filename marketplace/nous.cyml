@@ -8,11 +8,11 @@
 # Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate at 0.1.x; 0.3 is the Cyrius
 #       rewrite)
 #
-# Status: Released — v1.7.4.
+# Status: Released — v1.7.5.
 
 [package]
 name = "nous"
-version = "1.7.4"
+version = "1.7.5"
 description = "Nous — package resolver for AGNOS (system, marketplace, Flutter)"
 license = "GPL-3.0-only"
 groups = ["library", "package-management", "cyrius"]
@@ -20,9 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/nous"
-release_asset = "nous-*-src.tar.gz"
-sha256 = "d0f497f04ca79dc2652961022f2101884310e560138c634a7dc2f40711a4d33c"
+url = "https://github.com/MacCracken/nous/releases/download/1.7.5/nous-1.7.5-src.tar.gz"
+sha256 = "41a7e8be9ef1b5d650c5bddd90eb1e92eba6e464296ca3078881c86029c4cef9"
 
 [depends]
 runtime = []

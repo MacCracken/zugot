@@ -18,8 +18,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/agnostic"
-release_asset = "agnostic"
+url = "https://github.com/MacCracken/agnostic/releases/download/0.4.5/agnostic"
 sha256 = "8ee1a8170883d11091ac0206c03c19f2aa0787bce5365230a10c75972e8c983d"
 
 [depends]

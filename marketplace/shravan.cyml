@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/shravan"
-release_asset = "shravan-*.tar.gz"
+url = "https://github.com/MacCracken/shravan/releases/download/2.12.6/shravan-2.12.6.tar.gz"
 sha256 = "691e1c289719748c5b378f0fd4d1253ce7b5eb82a9b503093784b93ce931cf81"
 
 [depends]

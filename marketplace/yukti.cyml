@@ -18,8 +18,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/yukti"
-release_asset = "yukti-*-src.tar.gz"
+url = "https://github.com/MacCracken/yukti/releases/download/2.5.0/yukti-2.5.0-src.tar.gz"
 sha256 = "83aab2dfc39e71805b290e9015004165382a1319147d0defccbc5f03ada56743"
 
 [depends]

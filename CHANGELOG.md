@@ -7,6 +7,148 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-10 — pinned first-party sources
+
+Six recipes follow releases made since 1.0.8, and every first-party recipe now names its exact release file, so
+the next upstream release cannot break it. The first-party recipes were also built end to end, which 1.0.8 had
+not done, and that found faults in takumi and ark, which the takumi 1.1.6 and ark 1.5.4 here fix. The same was done for
+part of `base/`, where 18 recipes that could not build now do.
+
+### Changed — first-party sources name their release file
+
+- **103 recipes move from `github_release` + `release_asset` to a pinned `url`.** takumi resolves the old form
+  through GitHub's "latest release", so `ark` and `takumi` failed their hash check as soon as upstream released
+  again. Reasons and consequences: [ADR 0006](docs/adr/0006-pinned-first-party-sources.md). Versions, hashes
+  and build steps are unchanged by this move.
+- This also repairs the 15 recipes with `release_asset = "source"`, which named no file and could not be
+  fetched: `aethersafta`, `badal`, `brahmanda`, `dravya`, `falak`, `hisab-mimamsa`, `jyotish`, `kana`,
+  `khanij`, `muharrir`, `pavan`, `raasta`, `sutra-community`, `tara`, `vanaspati`. They use GitHub's tag archive.
+- `abacus`, `salai`, `seema` and `tanur` keep the old form. They have no release yet.
+
+### Changed — marketplace versions
+
+Every SHA256 was computed from the downloaded file. Those of `phylax`, `nous` and `sigil` also match the
+release's own checksum file; `ark`, `takumi` and `agnova` publish none, and `agnova` uses GitHub's tag archive.
+
+- `agnova` 0.7.2 → **0.7.3** (`639fd419…`): no longer lists `agnosys`, which zugot dropped in 1.0.8. Built here
+  from source, it gives the same bytes as the released binary.
+- `ark` 1.5.1 → **1.5.4** (`423c2539…`): gives installed files the mode their package records, where every file
+  used to be 0644. It refuses a setuid file without a trusted signature or `--allow-setuid`. It installs packages
+  of up to 2000 MiB of files, where 1.5.3 and earlier stop at 16.
+- `nous` 1.7.4 → **1.7.5** (`41a7e8be…`).
+- `phylax` 1.3.3 → **1.4.0** (`14f60277…`): detects the EICAR test file, has 18 built-in rules, and no longer
+  reports every ordinary program, so `scan` exits 0 for one. `scan` and `report` exit 2 if they could not check
+  everything, and a rules file with an error in it stops the command.
+- `sigil` 3.14.0 → **3.14.4** (`86b425e9…`): an audit's security fixes, with breaking changes in 3.14.1 and 3.14.2;
+  read its CHANGELOG before building against it. Authenticode signatures made by 3.14.0 and earlier must be redone.
+- `takumi` 1.1.3 → **1.1.6** (`f1925a39…`): accepts a source that is one plain file, records file modes, and unpacks
+  sources of up to 2000 MiB, where it stopped at 16. `pie` no longer breaks shared libraries, and a build can hard-link
+  between its own directories.
+  ⚠ Its packages are `.ark` format 2, which ark 1.5.2 and earlier cannot read. Move both together.
+
+### Fixed
+
+- `ark`: the recipe created `/var/lib/ark`, `/var/cache/ark` and `/etc/ark`, and allowed the sandbox to write
+  there. ark uses none of them. It is now `/var/lib/agnos/ark`, `/var/cache/agnos/ark` and `/etc/agnos/ark`.
+- `phylax`: the sandbox named `~/.phylax/`, which phylax does not use. It now allows reading
+  `~/.config/phylax/`, where the configuration is, and writing `/tmp`, where the daemon puts its socket. The
+  header no longer claims fanotify scanning; phylax watches with inotify.
+- Four `base/` recipes that could not build, each built now in takumi's sandbox:
+  - `libaio` 0.3.113 (`2c44d1c5…`) and `xmlto` 0.0.29 (`40504db6…`): pagure.io closed in 2026 and their URLs answer
+    404. Both projects are on Codeberg now. libaio uses the release file there. xmlto has none, so it uses the
+    copy Fedora keeps, which has the same files as upstream's tag; it needs autoconf, automake and flex to
+    build, and its runtime packages, because it makes its own man pages.
+  - `gn` 20260417-ab5eb178 → **20260509-78e67afc** (`d12db3fd…`): googlesource dates an archive with the time of the
+    request, so its hash is never the same twice. Fedora keeps this commit's, with the same 915 files as upstream.
+    The old steps could not have worked: `gen.py` asks git for its version, and an archive has no git tree. gcc
+    builds it, so clang is no longer a dependency. Its own tests pass.
+  - `coreutils` 9.11: `libstdbuf.so` did not link, because takumi's `pie` flag adds `-pie` to every link. The flag is
+    gone, and the programs are still PIE, because gcc is built that way. `/usr/sbin/chroot` was a link to nothing.
+- Fourteen more `base/` recipes that could not build, at the same versions:
+  - `glibc` and `bzip2` named patch files that were not here. They are Linux From Scratch's, and are beside the recipes
+    now (`glibc-fhs-1.patch`, the one LFS uses for 2.43, and `bzip2-1.0.8-install_docs-1.patch`). glibc's tests run in
+    parallel, because one at a time they can pass takumi's hour. ⚠ `/lib64/ld-linux-x86-64.so.2` pointed to `/lib`, which
+    agnova makes a real directory, so no dynamic program would have started; it points to `/usr/lib` now. bzip2's
+    links in `/usr/bin` pointed into the build directory, and its makefiles ignored the hardening flags.
+  - `gmp`: `configure` found no working compiler, because a test in it is not valid C23, gcc's default since 15. ⚠ It
+    also built for the CPU of the build host, and such a package does not run on an older one. With `--enable-fat` it
+    chooses its routines when it starts.
+  - `meson` and `gyp` were installed with pip, which needs `setuptools`, and no recipe has it. Both now run from a
+    directory of their own. 86 recipes need meson.
+  - `dbus` and `linux-pam` ran `./configure`, which upstream removed. They are built with meson, here and in `desktops/`.
+    dbus no longer lists `libcap-ng`, which it does not use.
+  - `util-linux`: `make install` wanted to be root. `wall` is therefore no longer setgid `tty`, so only root can use it to
+    write to other users' terminals. `lastlog2` and udev support are off: they need packages the recipe does not
+    list, and `eudev` needs `util-linux`.
+  - `json-c`: CMake 4 refused its `apps/`. `libcap`: if Go was installed it also built its Go part, which failed. `kmod`
+    did not list `scdoc`. `libpsl` was given an option value that does not exist. `p11-kit` made a directory that its
+    source already has. `nss` did not list `ninja`, copied its files from the wrong directory, and needs gyp
+    without its parallel workers.
+- `p11-kit` and `nss` both installed `/usr/lib/libnssckbi.so`, so ark refused the second. It is nss's again. p11-kit's
+  link would have left NSS programs with no trusted certificate authority, because nothing fills the directory it reads.
+- `edge/`: `glibc` had no `/lib64` loader at all, and ended with an `ldconfig` that a build cannot run. `dbus` was a debug
+  build, for a session socket directory inside the build's, and did not list `expat`. `util-linux` had base's fault, and its `lsfd` does not compile with glibc 2.43, so it is left out. `libcap` as in base.
+- `icu`, `libdvdread` and `rsync`: their files had moved, and the old addresses answer 404. `rsync` is the same file. `icu` and
+  `libdvdread` are the files their projects publish now, with the published checksums. libdvdread 7 has no `./configure`, so it
+  is built with meson.
+- Seven `browser/` recipes no longer name patches that were never written. Their own configuration already does what the
+  names describe. They do not build yet; see Known.
+- `build-order.txt` had `json-c` and `p11-kit` before the `cmake`, `ninja` and `meson` that build them, and would have had
+  `kmod`, `linux-pam` and `dbus` too. Still 234 packages.
+- `docbook-xsl` 1.79.2: `VERSION.xsl`, which every main stylesheet imports, was not installed, and `|| true` hid it.
+  It now also ships `/etc/xml/catalog`, which maps the stylesheets' web addresses to the local files. Without it
+  xmlto, which does not use the network, could not find them.
+- `scripts/validate_recipes.py --check-against ../bazaar` checks bazaar. It never had: it skips any path with a part
+  that starts with a dot, and `..` is one, so it read no file and answered "OK". It now looks at paths below the
+  tree it was given, at `recipes/` when there is one, says how many recipes it read, and fails on none.
+  bazaar's 90 recipes pass.
+
+### Added
+
+- `scripts/validate_recipes.py` rejects `github_release` on a recipe that has a `sha256`, and a `MacCracken/*`
+  URL whose version is not the recipe's. On the 1.0.8 tree it reports all 103.
+- It also rejects a recipe whose patch file is not beside it.
+
+### Verification
+
+- **First-party recipes: 129.** Matching their newest release: 117 before, **123 now**. The other six have no
+  release file to match: `abacus`, `salai`, `seema`, `tanur`, `edge/agnos-edge-agent` and `edge/esp32-agent`.
+- **Sources pinned to a version: 20 before, 123 now.** All 123 were downloaded through the recipe's own URL, and
+  the hashes match.
+- **Built with the published takumi 1.1.5, in its sandbox: 79 of the 123. Installed with ark 1.5.3 into scratch
+  roots: 74 of those 79.** The 29 recipes takumi 1.1.3 could not unpack all build; 24 of them install, each
+  the same bytes as the release. `shakti` was installed with `--allow-setuid`. The recipes that compile with
+  cyrius were built with `base/cyrius`'s files laid over `/usr` by hand, because takumi cannot unpack it.
+- **takumi 1.1.6 and ark 1.5.4 add 26 recipes to that, and the five `secureyeoman` packages: 105 of the 123 build and
+  install.** The 79 were not all built a second time.
+- **The 14 repaired `base/` recipes, with the copies of them in `edge/` and `desktops/`: all 19 build with takumi 1.1.6
+  and install with ark 1.5.4.** The 14 install into one root, and programs start there. Only `bzip2`, `gyp` and `kmod`
+  build with takumi 1.1.5.
+  - Every program is position-independent, and no package needs a library that its recipe does not account for.
+  - Their own tests pass: `gmp` 199, `linux-pam` 77, `json-c` 25, `dbus` 6, and `libcap`'s.
+  - `glibc`: 7,105 of 7,398 tests pass in the sandbox and 163 fail. 157 of those pass outside it: most want to write to
+    `/tmp`. The other 6 come from the host, which has newer kernel headers than glibc 2.43 knows.
+- `validate_recipes.py`: clean before and after. `takumi validate`: 5 invalid recipes before and after, the
+  five with no file to hash.
+- `dist/zugot.cyr` regenerated: 543 names, unchanged. `cyrius lint` is clean.
+
+### Known
+
+- ⚠ **Build with takumi 1.1.6 or later, and install with ark 1.5.4 or later.** takumi 1.1.5 cannot unpack 27 of the
+  first-party sources and 59 of `base/`'s, and fails on most packages that link a shared library, `openssl` and
+  `python` among them.
+- Eight recipes have a source over 2000 MiB, takumi's limit: `rust`, `llvm`, `firefox`, `librewolf`, `chromium`,
+  `qt6-webengine`, `noto-fonts` and `nvidia-cuda-toolkit`. The roadmap has the plan for them, "Packages over 2 GB".
+- ⚠ On agnos itself, no package with a file over 4,243,456 bytes can be installed yet. That is a limit of its kernel, filed
+  there.
+- `zen`, `brave` and `midori` need a network to build. `falkon` has not been tried with Qt WebEngine.
+- Twelve `ai/` recipes use pip, which needs a network or `setuptools`, and cannot build in takumi's sandbox.
+- No recipe makes the `messagebus` user, so `dbus-daemon --system` does not start yet.
+- 16 recipes need a network to build, which takumi does not allow: `base/bazaar` and 15 Rust ones.
+- `jyotish` holds a symlink that takumi refuses, and `sutra-community` packages only its README.
+
+Lists and causes are in `docs/development/roadmap.md`.
+
 ## [1.0.8] - 2026-12-10 — first-party release sync, ISO tool recipes
 
 ### Security

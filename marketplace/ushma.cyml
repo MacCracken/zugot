@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/ushma"
-release_asset = "ushma-*.tar.gz"
+url = "https://github.com/MacCracken/ushma/releases/download/2.0.1/ushma-2.0.1.tar.gz"
 sha256 = "6dc3b69ad44aed0e858586bb4b1621aabc5f0d137b2207ccfb4c5e7f0883af62"
 
 [depends]

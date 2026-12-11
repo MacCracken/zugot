@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/samay"
-release_asset = "samay-*.tar.gz"
+url = "https://github.com/MacCracken/samay/releases/download/1.5.1/samay-1.5.1.tar.gz"
 sha256 = "841df0c790e8173ec5bd678ef6a3ef4052914aca50cb22fcd51c1d1ddfc28901"
 
 [depends]

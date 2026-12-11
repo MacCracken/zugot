@@ -22,8 +22,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/stiva"
-release_asset = "stiva-*-x86_64-linux"
+url = "https://github.com/MacCracken/stiva/releases/download/3.2.0/stiva-3.2.0-x86_64-linux"
 sha256 = "33832a646009b4f0d91b513c00201b48f60079115d38a112e3e11e7268f6ea0b"
 
 [depends]

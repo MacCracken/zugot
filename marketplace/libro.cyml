@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/libro"
-release_asset = "libro-*-src.tar.gz"
+url = "https://github.com/MacCracken/libro/releases/download/2.11.3/libro-2.11.3-src.tar.gz"
 sha256 = "b0b38c99eec0adb36bc59e336ed1d1fa69cf9e0222182479dd71131b8496c11a"
 
 [depends]

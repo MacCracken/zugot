@@ -21,8 +21,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/majra"
-release_asset = "majra-*-src.tar.gz"
+url = "https://github.com/MacCracken/majra/releases/download/2.13.0/majra-2.13.0-src.tar.gz"
 sha256 = "79b6e1e695144be24d7de11caf005e885904073505ee5ca28c7e55f5b4ac42de"
 
 [depends]

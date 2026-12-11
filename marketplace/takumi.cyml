@@ -5,11 +5,15 @@
 # Bin: takumi (validate, list, order, build)
 # Lang: Cyrius (a port of the Rust original)
 #
-# Status: Released — v1.1.3.
+# Its packages are .ark format 2, which records file modes. ark 1.5.2 and earlier cannot
+# read them, and only ark 1.5.4 and later can read one with more than 16 MiB of files, so
+# ship it beside ark 1.5.4 or later.
+#
+# Status: Released — v1.1.6.
 
 [package]
 name = "takumi"
-version = "1.1.3"
+version = "1.1.6"
 description = "Takumi — package build system for AGNOS (.ark packages from CYML recipes)"
 license = "GPL-3.0-only"
 groups = ["tool", "package-management", "cyrius"]
@@ -17,9 +21,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/takumi"
-release_asset = "takumi"
-sha256 = "78088a840cb4befd75f1b4d2063a5a34e11fd46e44fda12be5a3b21d28d6c42d"
+url = "https://github.com/MacCracken/takumi/releases/download/1.1.6/takumi"
+sha256 = "f1925a39bfb21f0ff08b81c36f18997a79f593b7255c337c961b438760e4ab94"
 
 [depends]
 # The binary is static. It runs build steps through /bin/sh, and patches through patch(1).

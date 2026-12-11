@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/sankhya"
-release_asset = "sankhya-*-src.tar.gz"
+url = "https://github.com/MacCracken/sankhya/releases/download/3.4.0/sankhya-3.4.0-src.tar.gz"
 sha256 = "9b020119cc60292e4364d490ef4cde028909fd987c5a99c865baf71f9d69dbed"
 
 [depends]

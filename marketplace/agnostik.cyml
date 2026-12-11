@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/agnostik"
-release_asset = "agnostik-*-src.tar.gz"
+url = "https://github.com/MacCracken/agnostik/releases/download/2.0.0/agnostik-2.0.0-src.tar.gz"
 sha256 = "3ae710a6938b2ab6854183338ab640017c7d36a091723d9850c5431ab705cbac"
 
 [depends]

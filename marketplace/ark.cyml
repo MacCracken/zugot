@@ -6,14 +6,18 @@
 # Bin: ark
 # Lang: Cyrius (was a Rust crate through 0.7.x; 0.8.x is the Cyrius rewrite)
 #
+# Reads .ark formats 1 and 2. takumi 1.1.5 and later write format 2, which records file
+# modes; 1.5.2 and earlier refuse it, and install every file 0644. A package with a setuid
+# file needs a trusted signature or --allow-setuid.
+#
 # base/cyrius does not install the `ark` stub in its own tarball, so /usr/bin/ark is
 # this package's.
 #
-# Status: Released — v1.5.1.
+# Status: Released — v1.5.4.
 
 [package]
 name = "ark"
-version = "1.5.1"
+version = "1.5.4"
 description = "Ark — unified package manager CLI for AGNOS"
 license = "GPL-3.0-only"
 groups = ["tool", "package-management", "cyrius"]
@@ -21,9 +25,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/ark"
-release_asset = "ark"
-sha256 = "c4fb3bae5c1d5851a6f08930972a914b7a7fb5a4981627cb65d3aa86838b43ce"
+url = "https://github.com/MacCracken/ark/releases/download/1.5.4/ark"
+sha256 = "423c2539120e8d3f084c594466921a22542da39b27c7a7e441984b0bf7006f2b"
 
 [depends]
 # The binary is static. It runs /usr/bin/shakti to apply a plan as root.
@@ -40,14 +43,14 @@ min_agnos_version = "2026.3.22"
 [marketplace.sandbox]
 seccomp_mode = "desktop"
 network_access = true
-data_dir = "/var/lib/ark/"
+data_dir = "/var/lib/agnos/ark/"
 
 [[marketplace.sandbox.landlock]]
-path = "/var/lib/ark/"
+path = "/var/lib/agnos/"
 access = "rw"
 
 [[marketplace.sandbox.landlock]]
-path = "/var/cache/ark/"
+path = "/var/cache/agnos/ark/"
 access = "rw"
 
 [[marketplace.sandbox.landlock]]
@@ -58,11 +61,11 @@ access = "rw"
 make = ""
 check = ""
 install = '''
-mkdir -p $PKG/usr/bin
 install -Dm755 ark $PKG/usr/bin/ark
-mkdir -p $PKG/var/lib/ark
-mkdir -p $PKG/var/cache/ark
-mkdir -p $PKG/etc/ark
+
+# The directories ark reads and writes: its database and log, its download cache, and
+# its trusted_keys file.
+install -dm755 $PKG/var/lib/agnos/ark $PKG/var/cache/agnos/ark $PKG/etc/agnos/ark
 '''
 
 [security]

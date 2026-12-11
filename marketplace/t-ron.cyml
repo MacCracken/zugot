@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/t-ron"
-release_asset = "t-ron-*-src.tar.gz"
+url = "https://github.com/MacCracken/t-ron/releases/download/2.2.5/t-ron-2.2.5-src.tar.gz"
 sha256 = "3cb123d2af3c078a4abce37edd30440de5c553cb7e09e56422d3c8404300dc79"
 
 [depends]

@@ -22,8 +22,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/selah"
-release_asset = "selah-*.tar.gz"
+url = "https://github.com/MacCracken/selah/releases/download/1.0.2/selah-1.0.2.tar.gz"
 sha256 = "3bf5cc11f51b7e941f289bdbbb4dcd49b6be76375254a5957b0e2a17e770ad23"
 
 [depends]

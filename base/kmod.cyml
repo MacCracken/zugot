@@ -19,7 +19,7 @@ patches = []
 
 [depends]
 runtime = ["glibc", "zlib", "xz", "zstd", "openssl"]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "scdoc"]
 
 [build]
 pre_build = ""

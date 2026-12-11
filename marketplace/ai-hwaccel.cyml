@@ -21,8 +21,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/ai-hwaccel"
-release_asset = "ai-hwaccel-*-x86_64-linux"
+url = "https://github.com/MacCracken/ai-hwaccel/releases/download/2.5.6/ai-hwaccel-2.5.6-x86_64-linux"
 sha256 = "09436db2d8204230b55d899f55cbc10110a8b3c87ae647fb1897fe52f0c63049"
 
 [depends]

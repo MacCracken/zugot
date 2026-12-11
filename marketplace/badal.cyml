@@ -16,8 +16,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/badal"
-release_asset = "source"
+url = "https://github.com/MacCracken/badal/archive/refs/tags/1.1.0.tar.gz"
 sha256 = "d7d59c2a66a9d108aed4c6dc50b7edce234eb93ad95e717b3f54a94225f74a80"
 
 [depends]

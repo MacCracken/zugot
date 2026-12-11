@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/itihas"
-release_asset = "itihas-*-src.tar.gz"
+url = "https://github.com/MacCracken/itihas/releases/download/2.7.0/itihas-2.7.0-src.tar.gz"
 sha256 = "f125d2682154e2cff9386a4d252f46f03b7d0e973ba903454091eea9d74a0ed0"
 
 [depends]

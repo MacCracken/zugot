@@ -22,8 +22,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/cyrius"
-release_asset = "cyrius-*-x86_64-linux.tar.gz"
+url = "https://github.com/MacCracken/cyrius/releases/download/6.7.18/cyrius-6.7.18-x86_64-linux.tar.gz"
 sha256 = "1411e773c565ebcc5d9995e4920dedc9ff9d848babe0a570fd347c81702c47fe"
 
 [depends]

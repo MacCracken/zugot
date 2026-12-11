@@ -16,8 +16,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/vanaspati"
-release_asset = "source"
+url = "https://github.com/MacCracken/vanaspati/archive/refs/tags/1.0.0.tar.gz"
 sha256 = "d01e05ad139ea1f0f5a7012184d9fa496df54e179fbc312297a515fa972d20f2"
 
 [depends]

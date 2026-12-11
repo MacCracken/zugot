@@ -1,7 +1,7 @@
 # Zugot
 
 **Zugot** (Hebrew: זוּגוֹת — pairs) — Recipe repository for AGNOS.
-Current release: **1.0.8** (2026-12-10) — see [CHANGELOG.md](./CHANGELOG.md).
+Current release: **1.0.9** (2026-12-10) — see [CHANGELOG.md](./CHANGELOG.md).
 
 Named after the paired creatures that entered the ark. Each recipe is a *zug* — a matched pair of definition and source that [ark](https://github.com/MacCracken/ark) carries to build the system. Without zugot, ark is an empty vessel.
 
@@ -20,7 +20,7 @@ Zugot is consumed by:
 
 ```
 zugot/
-├── VERSION                       — 1.0.8
+├── VERSION                       — 1.0.9
 ├── base/                         — 173 recipes (toolchain, kernel, core libs, build tools, crypto, auth)
 ├── desktops/                     — 196 recipes (Wayland, GTK/Qt, fonts, A/V codecs, Hyprland, XFCE, X11 libs)
 ├── marketplace/                  — 111 recipes (AGNOS-native MacCracken/* packages)
@@ -35,7 +35,7 @@ zugot/
 │
 ├── build-order.txt               — 234 packages in dependency order (base + desktops)
 │
-├── scripts/validate_recipes.py   — recipe validator (parse, naming, SHA, dep resolution)
+├── scripts/validate_recipes.py   — recipe validator (parse, naming, SHA, dep resolution, pinned sources)
 ├── .github/workflows/            — CI (validate-recipes runs on every push/PR)
 │
 └── docs/
@@ -65,10 +65,14 @@ url = "https://example.org/releases/example-1.0.0.tar.gz"
 sha256 = "abc123..."
 patches = []
 
-# For AGNOS-native packages:
+# For AGNOS-native packages: the exact release file, so a later release cannot break it.
+url = "https://github.com/MacCracken/example/releases/download/1.0.0/example-1.0.0-x86_64-linux"
+sha256 = "abc123..."
+
+# Only until a package has its first release:
 github_release = "MacCracken/example"
-release_asset = "example-*-linux-amd64.tar.gz"
-sha256 = ""                 # Populate from release tarball
+release_asset = "example-*-x86_64-linux"
+sha256 = ""                 # TODO: populate from release file
 
 [depends]
 runtime = ["glibc", "openssl"]
@@ -156,7 +160,7 @@ Run the validator before any PR:
 ./scripts/validate_recipes.py --check-against ../bazaar  # cross-check bazaar deps
 ```
 
-CI (`.github/workflows/validate-recipes.yml`) runs this on every push/PR. The validator catches: TOML/CYML parse errors, filename ↔ `[package].name` mismatches, empty SHAs without `# TODO` comments, and unresolved dependencies.
+CI (`.github/workflows/validate-recipes.yml`) runs this on every push/PR. The validator catches: TOML/CYML parse errors, filename ↔ `[package].name` mismatches, empty SHAs without `# TODO` comments, unresolved dependencies, and released first-party packages whose source is not pinned to their version.
 
 ## Security
 

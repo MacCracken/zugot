@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/tanmatra"
-release_asset = "tanmatra-*.tar.gz"
+url = "https://github.com/MacCracken/tanmatra/releases/download/2.1.0/tanmatra-2.1.0.tar.gz"
 sha256 = "d5d3f768bf9468200443bf7fb390119cc9bd954e37cd39b629e6e9266b5d0394"
 
 [depends]

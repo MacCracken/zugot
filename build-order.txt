@@ -63,6 +63,10 @@ base/automake
 base/gperf
 base/libxcrypt
 base/mpc
+# Used from tier 1c on: kmod, p11-kit, linux-pam, dbus
+base/ninja
+base/meson
+desktops/scdoc
 
 # =========================================================================
 # TIER 1c: System libraries and utilities
@@ -73,7 +77,6 @@ base/libpipeline
 base/groff
 base/man-db
 base/libunistring
-base/json-c
 base/libmnl
 base/libnftnl
 base/util-linux
@@ -98,6 +101,9 @@ base/nettle
 base/gnutls
 base/libnghttp2
 base/curl
+base/libarchive
+base/cmake
+base/json-c
 base/libgpg-error
 base/libgcrypt
 base/libksba
@@ -123,7 +129,6 @@ base/sysvinit
 base/sysklogd
 base/nftables
 base/dbus
-base/libarchive
 base/dracut
 base/linux-api-headers
 base/linux
@@ -151,9 +156,6 @@ base/kii
 # =========================================================================
 # TIER 2: Build system tools (needed for desktop stack)
 # =========================================================================
-base/ninja
-base/cmake
-base/meson
 base/llvm
 base/rust
 
@@ -284,7 +286,6 @@ desktops/wl-clipboard
 # =========================================================================
 # TIER 7: Desktop — Terminal and document viewer dependencies
 # =========================================================================
-desktops/scdoc
 desktops/tllist
 desktops/fcft
 desktops/utf8proc

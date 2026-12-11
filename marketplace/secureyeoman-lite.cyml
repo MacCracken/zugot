@@ -20,8 +20,7 @@ arch = "x86_64"
 [source]
 # Upstream prebuilt signed binary — lite ships the standalone agent binary.
 # Release: https://github.com/MacCracken/secureyeoman/releases
-github_release = "MacCracken/secureyeoman"
-release_asset = "secureyeoman-*-agent-linux-x64"
+url = "https://github.com/MacCracken/secureyeoman/releases/download/0.5.5/secureyeoman-0.5.5-agent-linux-x64"
 sha256 = "8bd210a14e6cf13c108a5688d78a2c4808d24b6c07af336cc693d296587dbf98"
 
 [depends]

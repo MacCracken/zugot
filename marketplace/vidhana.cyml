@@ -15,8 +15,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/vidhana"
-release_asset = "vidhana-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/vidhana/releases/download/2026.3.18/vidhana-2026.3.18-linux-amd64.tar.gz"
 sha256 = "7c7b2834a07699817f9892cf732b52d99db0a88cb664c4d7c61d30671a256a81"
 
 [depends]

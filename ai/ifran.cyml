@@ -19,8 +19,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/ifran"
-release_asset = "ifran-*.tar.gz"
+url = "https://github.com/MacCracken/ifran/releases/download/2.5.1/ifran-2.5.1.tar.gz"
 # The ifran-2.5.1.tar.gz line of the release's SHA256SUMS
 sha256 = "2b25aced853033a908538234eea8ae4f55304ef70dc453d2d19dc8e8f6d96bbc"
 

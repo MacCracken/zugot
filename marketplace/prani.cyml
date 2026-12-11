@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/prani"
-release_asset = "prani-*.tar.gz"
+url = "https://github.com/MacCracken/prani/releases/download/2.3.3/prani-2.3.3.tar.gz"
 sha256 = "3d7f7c3e84fc5e1bfef4e602606c15d65aedd48caa0ae4f135f98bbf664e5b23"
 
 [depends]

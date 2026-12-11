@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/sangha"
-release_asset = "sangha-*.tar.gz"
+url = "https://github.com/MacCracken/sangha/releases/download/2.0.2/sangha-2.0.2.tar.gz"
 sha256 = "1ebea2f2ca0a250de5d778308ccb9def8f8d777889ffb11eeabc908f91bd59b6"
 
 [depends]

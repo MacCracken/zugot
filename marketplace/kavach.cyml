@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/kavach"
-release_asset = "kavach-*-src.tar.gz"
+url = "https://github.com/MacCracken/kavach/releases/download/3.14.9/kavach-3.14.9-src.tar.gz"
 sha256 = "bc4d9586412521da4f22fe101d75071cd16651c079031e4ec478bf8c3875f462"
 
 [depends]

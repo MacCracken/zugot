@@ -14,8 +14,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/pavan"
-release_asset = "source"
+url = "https://github.com/MacCracken/pavan/archive/refs/tags/1.1.0.tar.gz"
 sha256 = "e8cafff3cb74e24e10ac1e17f3b25a5ad524b516a747585ba25bcf6cbe0604ae"
 
 [depends]

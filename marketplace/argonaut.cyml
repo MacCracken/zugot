@@ -20,8 +20,7 @@ arch = "x86_64"
 [source]
 # The binary, not the source tarball: `cyrius build` clones argonaut's git deps (libro,
 # sigil), and takumi's build steps have no network.
-github_release = "MacCracken/argonaut"
-release_asset = "argonaut-*-x86_64-linux"
+url = "https://github.com/MacCracken/argonaut/releases/download/1.20.0/argonaut-1.20.0-x86_64-linux"
 sha256 = "843b1737a4af1a5ea1927804549b0da4c0c7600e9c655c75fbe8151789f32e30"
 
 [depends]

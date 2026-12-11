@@ -27,7 +27,18 @@ pre_build = ""
 configure = ""
 make = ""
 check = ""
-install = "python -m pip install --prefix=/usr --root=$PKG --no-deps ."
+# Not with pip: that needs setuptools, which no recipe provides, and a build has no network to
+# fetch it. gyp also runs from a directory of its own.
+install = '''
+mkdir -p $PKG/usr/lib/gyp $PKG/usr/bin
+cp -r gyp_main.py pylib $PKG/usr/lib/gyp/
+python3 -m compileall -q -s $PKG --invalidation-mode unchecked-hash $PKG/usr/lib/gyp/pylib
+cat > $PKG/usr/bin/gyp << 'EOF'
+#!/bin/sh
+exec python3 /usr/lib/gyp/gyp_main.py "$@"
+EOF
+chmod 755 $PKG/usr/bin/gyp
+'''
 post_install = ""
 
 [security]

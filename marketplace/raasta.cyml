@@ -16,8 +16,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/raasta"
-release_asset = "source"
+url = "https://github.com/MacCracken/raasta/archive/refs/tags/1.0.0.tar.gz"
 sha256 = "7b1da59f5261e0ec1227a6db064c98c13d950d3bab381e43b8007efa941134c4"
 
 [depends]

@@ -15,8 +15,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/nazar"
-release_asset = "nazar-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/nazar/releases/download/2026.3.18/nazar-2026.3.18-linux-amd64.tar.gz"
 sha256 = "3e90a7863dd8ab1406f7cb2e56571c0a62dad175a1fe8c7bb41f5824e4c30a62"
 
 [depends]

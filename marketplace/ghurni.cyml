@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/ghurni"
-release_asset = "ghurni-*.tar.gz"
+url = "https://github.com/MacCracken/ghurni/releases/download/2.8.0/ghurni-2.8.0.tar.gz"
 sha256 = "c97da523e3e8ddd060bdaa7780c2cbfadae5209994ffcdc08c7f4af113fbb0af"
 
 [depends]

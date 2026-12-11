@@ -6,7 +6,7 @@
 
 - **Type**: Recipe database (CYML files, not a Rust crate)
 - **License**: GPL-3.0-only
-- **Version**: 1.0.8 (2026-12-10)
+- **Version**: 1.0.9 (2026-12-10)
 - **Genesis repo**: [agnosticos](https://github.com/MacCracken/agnosticos)
 - **Philosophy**: [AGNOS Philosophy & Intention](https://github.com/MacCracken/agnosticos/blob/main/docs/philosophy.md)
 - **Standards**: [First-Party Standards](https://github.com/MacCracken/agnosticos/blob/main/docs/development/applications/first-party-standards.md)
@@ -98,7 +98,7 @@ Every recipe change requires a full field audit — **never just bump a version*
 ### Version Bumps
 
 1. Update `version` field
-2. Update `[source]` URL and SHA256
+2. Update `[source]` URL and SHA256. The URL names the exact release file; `github_release` is only for a package with no release yet
 3. Update header comment version references
 4. Check if any install script comments reference the old version
 5. Verify dependencies haven't changed upstream
@@ -119,7 +119,7 @@ Every recipe change requires a full field audit — **never just bump a version*
 
 ```
 zugot/
-├── VERSION                              — current release (1.0.8)
+├── VERSION                              — current release (1.0.9)
 ├── README.md                            — what zugot is, recipe format, categories
 ├── CHANGELOG.md                         — every change, grouped by category
 ├── CLAUDE.md                            — this file (AI-agent instructions)
@@ -142,7 +142,7 @@ zugot/
 ├── bazaar/                              —   community recipes (via separate repo; cross-checked)
 │
 ├── scripts/
-│   └── validate_recipes.py              — parse + filename-match + SHA + dep-resolution checks
+│   └── validate_recipes.py              — parse + filename-match + SHA + dep-resolution + pinned-source checks
 │
 ├── .github/workflows/
 │   └── validate-recipes.yml             — CI workflow: validator runs on every push/PR
@@ -165,6 +165,7 @@ Every PR must pass `scripts/validate_recipes.py`:
 2. Filename ≠ `[package].name` mismatches
 3. Empty `sha256` without a `# TODO` comment
 4. Unresolved `[depends].runtime` / `[depends].build`
+5. `github_release` on a released package, or a `MacCracken/*` URL that is not for the recipe's version
 
 Usage: `scripts/validate_recipes.py` (zugot-only) or `scripts/validate_recipes.py --check-against ../bazaar` (cross-check).
 

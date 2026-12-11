@@ -13,7 +13,7 @@ arch = "x86_64"
 [source]
 url = "https://codeberg.org/api/packages/librewolf/generic/librewolf-source/149.0.2-2/librewolf-149.0.2-2.source.tar.gz"
 sha256 = "4f182ca27f11fd35aa2fb62ca099ff0533bfce2190a719d3b601eab86f7d3317"
-patches = ["agnos-defaults.patch", "wayland-primary.patch"]
+patches = []
 
 [depends]
 runtime = [

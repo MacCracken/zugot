@@ -20,8 +20,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/mabda"
-release_asset = "mabda-*-src.tar.gz"
+url = "https://github.com/MacCracken/mabda/releases/download/4.5.3/mabda-4.5.3-src.tar.gz"
 sha256 = "f9a3ac2288e4eaebf2f3e0097968bd16bc58c96d686f498ce14199e6e3c45273"
 
 [depends]

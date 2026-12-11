@@ -21,8 +21,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/abaco"
-release_asset = "abaco-*-src.tar.gz"
+url = "https://github.com/MacCracken/abaco/releases/download/2.8.0/abaco-2.8.0-src.tar.gz"
 sha256 = "d6d809e9804cbfa2f6c04f2b6cc2b371d9e00f0e6c145f39cc5d2924554d690b"
 
 [depends]

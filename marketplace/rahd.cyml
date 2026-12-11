@@ -15,8 +15,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/rahd"
-release_asset = "rahd-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/rahd/releases/download/2026.3.18-1/rahd-2026.3.18-1-linux-amd64.tar.gz"
 sha256 = "261becfd54ade70a45c140c3d09a685de1bf8a45e3b99aea6c87a5a27fa92615"
 
 [depends]

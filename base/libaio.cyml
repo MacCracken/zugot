@@ -13,8 +13,10 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://pagure.io/libaio/archive/libaio-0.3.113/libaio-0.3.113.tar.gz"
-sha256 = "1c561c20670c5c09cc8437a622008c0693c6a7816c1f30332da3796953b2f454"
+# pagure.io closed in 2026, and the maintainer moved the project here. This is the release
+# file upstream uploaded, not an archive the server makes; Debian ships the same bytes.
+url = "https://codeberg.org/jmoyer/libaio/releases/download/libaio-0.3.113/libaio-0.3.113.tar.gz"
+sha256 = "2c44d1c5fd0d43752287c9ae1eb9c023f04ef848ea8d4aafa46e9aedb678200b"
 patches = []
 
 [depends]
@@ -32,6 +34,8 @@ rm -f $PKG/usr/lib/libaio.a
 '''
 
 [security]
-hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+# No `pie`: this is a library only, and the `-pie` takumi before 1.1.6 adds to LDFLAGS for it
+# comes after `-shared`, so the linker looks for a main() and fails.
+hardening = ["fullrelro", "fortify", "stackprotector", "bindnow"]
 cflags = "-O2 -pipe"
 ldflags = "-Wl,--as-needed"

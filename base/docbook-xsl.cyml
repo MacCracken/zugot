@@ -28,15 +28,33 @@ configure = ""
 make = ""
 check = ""
 install = '''
-# DocBook XSL ships as a data-only package; copy stylesheets to /usr/share.
-mkdir -p $PKG/usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2
-cp -r VERSION common eclipse epub extensions fo highlighting html htmlhelp \
-      images javahelp lib manpages params profiling roundtrip \
-      slides template tests tools webhelp website xhtml xhtml-1_1 xhtml5 \
-    $PKG/usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2/ 2>/dev/null || true
+# DocBook XSL ships as a data-only package; copy stylesheets to /usr/share. Every one of
+# them imports VERSION.xsl.
+D=$PKG/usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2
+mkdir -p $D
+cp -r VERSION VERSION.xsl assembly common eclipse epub epub3 extensions fo highlighting \
+      html htmlhelp images javahelp lib manpages params profiling roundtrip \
+      slides template tests tools webhelp website xhtml xhtml-1_1 xhtml5 $D/
 
 # Stable symlink without the version suffix
 ln -sfv xsl-stylesheets-nons-1.79.2 $PKG/usr/share/xml/docbook/xsl-stylesheets
+
+# Tools name a stylesheet by its web address. The catalog libxml2 reads by default turns that
+# into the copy here; without it xmlto, which never uses the network, finds nothing.
+mkdir -p $PKG/etc/xml
+P=file:///usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2/
+{
+    echo '<?xml version="1.0"?>'
+    echo '<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">'
+    for u in http://docbook.sourceforge.net/release/xsl http://cdn.docbook.org/release/xsl-nons \
+             https://cdn.docbook.org/release/xsl-nons; do
+        for v in current 1.79.2; do
+            echo "  <rewriteURI uriStartString=\"$u/$v/\" rewritePrefix=\"$P\"/>"
+            echo "  <rewriteSystem systemIdStartString=\"$u/$v/\" rewritePrefix=\"$P\"/>"
+        done
+    done
+    echo '</catalog>'
+} > $PKG/etc/xml/catalog
 '''
 post_install = ""
 

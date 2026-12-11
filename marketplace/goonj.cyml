@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/goonj"
-release_asset = "goonj-*.tar.gz"
+url = "https://github.com/MacCracken/goonj/releases/download/2.3.2/goonj-2.3.2.tar.gz"
 sha256 = "a29adf93852f0466acb6d771a56bba813bafe15656744eedd5f9f23ac54acf78"
 
 [depends]

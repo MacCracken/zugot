@@ -22,8 +22,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/varna"
-release_asset = "varna-*-src.tar.gz"
+url = "https://github.com/MacCracken/varna/releases/download/2.6.0/varna-2.6.0-src.tar.gz"
 sha256 = "183cda869c036c173f34ab8ed1dc7035af4b056065b33d0fb9d27c9b40135b8e"
 
 [depends]

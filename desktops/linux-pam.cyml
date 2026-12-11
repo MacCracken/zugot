@@ -17,15 +17,34 @@ sha256 = "3d86b6383fb5fd9eb9578d2cd47d92801191f4bf3f9bc61419bfefc8aa1e531a"
 patches = []
 
 [depends]
-runtime = ["glibc"]
-build = ["gcc", "make", "pkgconf"]
+runtime = ["glibc", "libxcrypt"]
+build = ["gcc", "pkgconf", "meson", "ninja", "gettext", "flex", "bison"]
 
 [build]
 pre_build = ""
-configure = "./configure --prefix=/usr --sysconfdir=/etc --disable-static"
-make = "make -j$(nproc)"
-check = "make check || true"
-install = "make DESTDIR=$PKG install"
+# See base/linux-pam.
+configure = '''
+meson setup build \
+    --prefix=/usr \
+    --libdir=lib \
+    --buildtype=release \
+    --sysconfdir=/etc \
+    -Dsecuredir=/usr/lib/security \
+    -Dvendordir= \
+    -Ddocs=disabled \
+    -Dexamples=false \
+    -Daudit=disabled \
+    -Deconf=disabled \
+    -Delogind=disabled \
+    -Dlogind=disabled \
+    -Dnis=disabled \
+    -Dpam_userdb=disabled \
+    -Dpwaccess=disabled \
+    -Dselinux=disabled
+'''
+make = "ninja -C build -j$(nproc)"
+check = "meson test -C build"
+install = "DESTDIR=$PKG ninja -C build install"
 post_install = ""
 
 [security]

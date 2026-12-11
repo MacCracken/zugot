@@ -13,7 +13,7 @@ arch = "x86_64"
 [source]
 url = "https://github.com/goastian/midori-desktop/archive/refs/tags/v11.8.tar.gz"
 sha256 = "0ba7b2ed9500fc0b0214935c83576fa3ea4a47aba6d8ab0c9d5f239ee6886b07"
-patches = ["agnos-defaults.patch"]
+patches = []
 
 [depends]
 runtime = [

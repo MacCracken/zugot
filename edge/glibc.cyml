@@ -25,6 +25,10 @@ build = ["gcc", "make", "bison", "python", "texinfo"]
 strip = true
 install_docs = false
 pre_build = '''
+# The loader's name in every dynamic program; see base/glibc.
+mkdir -p $PKG/lib64
+ln -sfv ../usr/lib/ld-linux-x86-64.so.2 $PKG/lib64/ld-linux-x86-64.so.2
+
 mkdir -p build && cd build
 '''
 configure = '''
@@ -57,7 +61,7 @@ rm -rf $PKG/usr/bin/mtrace
 rm -rf $PKG/usr/bin/sotruss
 rm -rf $PKG/usr/bin/xtrace
 '''
-post_install = "ldconfig"
+post_install = ""
 
 [security]
 hardening = ["pie", "fullrelro", "stackprotector", "bindnow"]

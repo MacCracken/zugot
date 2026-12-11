@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/jivanu"
-release_asset = "jivanu-*.tar.gz"
+url = "https://github.com/MacCracken/jivanu/releases/download/2.0.3/jivanu-2.0.3.tar.gz"
 sha256 = "b5ae00adf6576bee7f4b98d65aa2f3bca327469b7a535d11bc7247ffb984896d"
 
 [depends]

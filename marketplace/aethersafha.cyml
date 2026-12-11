@@ -19,8 +19,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/aethersafha"
-release_asset = "aethersafha"
+url = "https://github.com/MacCracken/aethersafha/releases/download/0.18.2/aethersafha"
 sha256 = "55be8a36700e16e37bf1b34b1b0df26ff6b1574c1cd320ff1635bc854b1c3f41"
 
 [depends]

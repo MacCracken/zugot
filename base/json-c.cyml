@@ -22,6 +22,7 @@ runtime = ["glibc"]
 build = ["gcc", "cmake", "ninja"]
 
 [build]
+# CMAKE_POLICY_VERSION_MINIMUM: apps/CMakeLists.txt asks for CMake 2.8, which CMake 4 refuses.
 pre_build = "mkdir build && cd build"
 configure = '''
 cd build
@@ -29,6 +30,7 @@ cmake .. \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_STATIC_LIBS=OFF \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.10 \
     -G Ninja
 '''
 make = "cd build && ninja -j$(nproc)"

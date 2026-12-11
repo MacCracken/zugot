@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/shabda"
-release_asset = "shabda-*.tar.gz"
+url = "https://github.com/MacCracken/shabda/releases/download/3.2.0/shabda-3.2.0.tar.gz"
 sha256 = "df763afaba9660c0d88b3f03e6737df2bf811bc5cb1dce9a338d5ee7758f1556"
 
 [depends]

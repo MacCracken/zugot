@@ -18,8 +18,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/bodh"
-release_asset = "bodh-*.tar.gz"
+url = "https://github.com/MacCracken/bodh/releases/download/2.0.2/bodh-2.0.2.tar.gz"
 sha256 = "35373e3a0af1d5edf9265cc4aa596a1f1cb0b8b9ad6d55ac0e2903f42edf4fb5"
 
 [depends]

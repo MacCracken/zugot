@@ -18,27 +18,38 @@ sha256 = "0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2"
 patches = []
 
 [depends]
-runtime = ["glibc", "expat", "libcap-ng"]
-build = ["gcc", "make", "pkgconf"]
+runtime = ["glibc", "expat"]
+build = ["gcc", "pkgconf", "meson", "ninja"]
 
 [build]
 pre_build = ""
+# dbus 1.16 dropped its autotools build. What is disabled needs a package that is
+# not in [depends], and would be used if the build host happened to have it. Without
+# session_socket_dir, meson takes the build's own TMPDIR for it.
 configure = '''
-./configure \
+meson setup build \
     --prefix=/usr \
+    --libdir=lib \
+    --buildtype=release \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --runstatedir=/run \
-    --disable-static \
-    --disable-doxygen-docs \
-    --disable-xml-docs \
-    --with-system-socket=/run/dbus/system_bus_socket \
-    --with-console-auth-dir=/run/console
+    -Druntime_dir=/run \
+    -Dsession_socket_dir=/tmp \
+    -Dsystem_socket=/run/dbus/system_bus_socket \
+    -Ddoxygen_docs=disabled \
+    -Dducktype_docs=disabled \
+    -Dxml_docs=disabled \
+    -Dmodular_tests=disabled \
+    -Dapparmor=disabled \
+    -Dlibaudit=disabled \
+    -Dselinux=disabled \
+    -Dsystemd=disabled \
+    -Dx11_autolaunch=disabled
 '''
-make = "make -j$(nproc)"
-check = "make check || true"
+make = "ninja -C build -j$(nproc)"
+check = "meson test -C build || true"
 install = '''
-make DESTDIR=$PKG install
+DESTDIR=$PKG ninja -C build install
 
 # Create runtime directories
 mkdir -p $PKG/var/lib/dbus

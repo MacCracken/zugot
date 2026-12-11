@@ -19,10 +19,13 @@ patches = []
 
 [depends]
 runtime = ["glibc", "nspr", "sqlite", "zlib"]
-build = ["gcc", "make", "pkgconf", "perl", "gyp"]
+build = ["gcc", "make", "pkgconf", "perl", "gyp", "ninja"]
 
 [build]
-pre_build = "cd nss"
+pre_build = '''
+# gyp's parallel workers need a semaphore in /dev/shm, which a build cannot create.
+sed -i 's/run_scanbuild ${GYP} -f ninja/run_scanbuild ${GYP} --no-parallel -f ninja/' nss/build.sh
+'''
 configure = ""
 make = '''
 cd nss && ./build.sh \
@@ -35,7 +38,6 @@ cd nss && ./build.sh \
 check = ""
 install = '''
 # NSS doesn't have a standard 'make install' — files must be copied manually.
-cd ..
 mkdir -p $PKG/usr/lib
 mkdir -p $PKG/usr/include/nss
 mkdir -p $PKG/usr/lib/pkgconfig

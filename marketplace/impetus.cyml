@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/impetus"
-release_asset = "impetus-*.tar.gz"
+url = "https://github.com/MacCracken/impetus/releases/download/2.0.0/impetus-2.0.0.tar.gz"
 sha256 = "6c7df766cc891feff5504a35d97becd45dc79c7196f489262a37c2eb20a700b4"
 
 [depends]

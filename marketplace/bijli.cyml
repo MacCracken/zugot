@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/bijli"
-release_asset = "bijli-*.tar.gz"
+url = "https://github.com/MacCracken/bijli/releases/download/2.0.1/bijli-2.0.1.tar.gz"
 sha256 = "55ce0b53c2950d6668ddcf122bfe8d94be37a31c0d6ed6deaa77bc44373dcfeb"
 
 [depends]

@@ -16,8 +16,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/aequi"
-release_asset = "aequi-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/aequi/releases/download/2026.3.18/aequi-2026.3.18-linux-amd64.tar.gz"
 sha256 = "98ad55b08d93fa1964adcc77fe000025a3b49987264d08d07004a5b409455c13"
 
 [depends]

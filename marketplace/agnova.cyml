@@ -7,11 +7,11 @@
 # Bin: agnova
 # Lang: Cyrius (was Rust through 0.0.x; 0.1.x is the Cyrius rewrite)
 #
-# Status: Released — v0.7.2.
+# Status: Released — v0.7.3.
 
 [package]
 name = "agnova"
-version = "0.7.2"
+version = "0.7.3"
 description = "Agnova — OS installer for AGNOS"
 license = "GPL-3.0-only"
 groups = ["system", "installer", "cyrius"]
@@ -20,8 +20,8 @@ arch = "x86_64"
 
 [source]
 # The release attaches only the binary, so this is the tag archive GitHub generates.
-url = "https://github.com/MacCracken/agnova/archive/refs/tags/0.7.2.tar.gz"
-sha256 = "49687334374a80b9f44a19d428c1d1f6a21d0d4206e7628d65332cb060df22b5"
+url = "https://github.com/MacCracken/agnova/archive/refs/tags/0.7.3.tar.gz"
+sha256 = "639fd41907e8e164e7e5d6b05f5e263a2324668ae0509ffe8e63a11f85863366"
 
 [depends]
 # The binary is static. Its default `shell` disk backend runs these; the native-*

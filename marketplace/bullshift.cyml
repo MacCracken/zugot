@@ -17,8 +17,7 @@ arch = "x86_64"
 # Rust binary built by GitHub Actions CI.
 # Release: https://github.com/MacCracken/BullShift/releases
 # Asset: bullshift-linux-amd64.tar.gz
-github_release = "MacCracken/BullShift"
-release_asset = "bullshift-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/BullShift/releases/download/2026.3.10-1/bullshift-linux-amd64.tar.gz"
 sha256 = "bb9902769d6287bbbdccb901183915ed31050ca9de9a7035776ecf0127ab37dd"
 
 [depends]

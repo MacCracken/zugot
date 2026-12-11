@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/soorat"
-release_asset = "soorat-*.tar.gz"
+url = "https://github.com/MacCracken/soorat/releases/download/2.0.1/soorat-2.0.1.tar.gz"
 sha256 = "e6127a86943a5811ec0d1371c1a6aef1fee58b2ff3db9f3152aab08e1f333c37"
 
 [depends]

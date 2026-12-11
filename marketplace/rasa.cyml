@@ -16,8 +16,7 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/rasa"
-release_asset = "rasa-*-linux-amd64.tar.gz"
+url = "https://github.com/MacCracken/rasa/releases/download/2026.3.23/rasa-2026.3.18-linux-amd64.tar.gz"
 sha256 = "77eaddace737cce6c7215d52e4ca6bb33242199ef8e19e3ddb979d335554f1f7"
 
 [depends]

@@ -19,8 +19,7 @@ release = 1
 arch = "any"
 
 [source]
-github_release = "MacCracken/patra"
-release_asset = "patra-*-src.tar.gz"
+url = "https://github.com/MacCracken/patra/releases/download/1.17.0/patra-1.17.0-src.tar.gz"
 sha256 = "42233334e7975f6708edc1956d8dd20418c74ef6ef49eb36b176de7d76818811"
 
 [depends]

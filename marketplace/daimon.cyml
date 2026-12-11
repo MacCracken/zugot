@@ -22,8 +22,7 @@ arch = "x86_64"
 [source]
 # The binary, not the source tarball: `cyrius build` clones daimon's ten git deps, and
 # takumi's build steps have no network.
-github_release = "MacCracken/daimon"
-release_asset = "daimon-*-x86_64-linux"
+url = "https://github.com/MacCracken/daimon/releases/download/2.5.6/daimon-2.5.6-x86_64-linux"
 sha256 = "b8ff7087f86c91287cbf6dc62d59e40c949de398ba7c5f322e949d5ad8a27ca5"
 
 [depends]

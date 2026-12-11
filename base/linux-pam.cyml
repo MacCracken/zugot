@@ -19,23 +19,36 @@ patches = []
 
 [depends]
 runtime = ["glibc", "libxcrypt"]
-build = ["gcc", "make"]
+build = ["gcc", "pkgconf", "meson", "ninja", "gettext", "flex", "bison"]
 
 [build]
 pre_build = ""
+# Linux-PAM has been built with meson alone since 1.7.0. What is disabled needs a package that
+# is not in [depends], and would be used if the build host happened to have it. `vendordir=`
+# keeps the modules' configuration in /etc/security; the default puts it under /usr/share/pam.
 configure = '''
-./configure \
+meson setup build \
     --prefix=/usr \
-    --sbindir=/usr/sbin \
+    --libdir=lib \
+    --buildtype=release \
     --sysconfdir=/etc \
-    --libdir=/usr/lib \
-    --enable-securedir=/usr/lib/security \
-    --disable-doc
+    -Dsecuredir=/usr/lib/security \
+    -Dvendordir= \
+    -Ddocs=disabled \
+    -Dexamples=false \
+    -Daudit=disabled \
+    -Deconf=disabled \
+    -Delogind=disabled \
+    -Dlogind=disabled \
+    -Dnis=disabled \
+    -Dpam_userdb=disabled \
+    -Dpwaccess=disabled \
+    -Dselinux=disabled
 '''
-make = "make -j$(nproc)"
-check = ""
+make = "ninja -C build -j$(nproc)"
+check = "meson test -C build"
 install = '''
-make DESTDIR=$PKG install
+DESTDIR=$PKG ninja -C build install
 
 # Create /etc/pam.d directory
 mkdir -p $PKG/etc/pam.d
