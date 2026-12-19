@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ## [Unreleased]
 
+### Changed — marketplace versions
+
+- `tara` 1.0.0 → **2.0.0** (`6c72b442…`): the port from Rust to Cyrius. The recipe takes the release's own source
+  tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with
+  `cyrius` in place of `cargo`. Its steps pass with no network, so it leaves the roadmap's list of builds that
+  need one.
+
 ## [1.0.9] - 2026-12-10 — pinned first-party sources
 
 Six recipes follow releases made since 1.0.8, and every first-party recipe now names its exact release file, so
