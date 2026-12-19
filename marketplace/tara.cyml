@@ -2,15 +2,16 @@
 # Stellar evolution, HR diagrams, nucleosynthesis.
 #
 # Name: Tara (Sanskrit: star)
-# Lib: dist/tara.cyr. Consumers take it as a [deps.tara] git dep; it has no program of
-#      its own.
+# Lib: dist/tara.cyr, and a bundle for each bridge: dist/tara-optics.cyr (on prakash),
+#      dist/tara-thermal.cyr (on ushma) and dist/tara-nuclear.cyr (on kimiya). Consumers
+#      take them as a [deps.tara] git dep; it has no program of its own.
 # Lang: Cyrius (toolchain pin 6.7.21; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.0.0.
+# Status: Released — v2.1.1.
 
 [package]
 name = "tara"
-version = "2.0.0"
+version = "2.1.1"
 description = "Tara — stellar astrophysics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -18,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/tara/releases/download/2.0.0/tara-2.0.0.tar.gz"
-sha256 = "6c72b442336c899936670feef6372ae84d073edcec560a0205f6c0281a03bc80"
+url = "https://github.com/MacCracken/tara/releases/download/2.1.1/tara-2.1.1.tar.gz"
+sha256 = "045dbeede72c9de2957dc857dae622fb623254a635264a03732f002af6599001"
 
 [depends]
 runtime = []
@@ -37,9 +38,11 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-# Needs no git dep, so it runs offline: `cyrius deps` vendors the pinned stdlib into
-# lib/, and `distlib` regenerates dist/ from src/.
-make = "cyrius deps && cyrius distlib --all"
+# Runs offline: `cyrius deps` vendors the pinned stdlib into lib/, and the bridges' git
+# deps are optional and already in the tarball's lib/. `distlib` regenerates dist/tara.cyr
+# from src/. Not `--all`: it exits 1, because a bridge's bundle compiles only beside
+# tara.cyr. The bridges' bundles are the release's own, and `--check` holds all four to src/.
+make = "cyrius deps && cyrius distlib"
 check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
 mkdir -p $PKG/usr/lib/tara/dist

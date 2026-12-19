@@ -2,13 +2,13 @@
 # Kepler orbits, orbital transfers, perturbations.
 #
 # Name: Falak (Arabic/Urdu: celestial sphere/sky)
-# Lib: falak = "1.0.0" in Cargo.toml
+# Lib: falak = "1.1.0" in Cargo.toml
 #
-# Status: Released — v1.0.0.
+# Status: Released — v1.1.0.
 
 [package]
 name = "falak"
-version = "1.0.0"
+version = "1.1.0"
 description = "Falak — orbital mechanics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "rust"]
@@ -16,8 +16,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/falak/archive/refs/tags/1.0.0.tar.gz"
-sha256 = "db24c1849f8b93e2f9d79e448f145072e8f7c0141651c7bf3653333d1d3096e1"
+url = "https://github.com/MacCracken/falak/archive/refs/tags/1.1.0.tar.gz"
+sha256 = "0b6c2712a0095be09529e12086a98d9332402f5049d22da09e6336db9d06e39b"
 
 [depends]
 runtime = []
