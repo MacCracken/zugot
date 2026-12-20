@@ -2,32 +2,34 @@
 # Kepler orbits, orbital transfers, perturbations.
 #
 # Name: Falak (Arabic/Urdu: celestial sphere/sky)
-# Lib: falak = "1.1.0" in Cargo.toml
+# Lib: dist/falak.cyr, and two bridges beside it: dist/falak-stellar.cyr (to tara) and dist/falak-physics.cyr (to impetus).
+# Consumers take them as a [deps.falak] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.1.0.
 
 [package]
 name = "falak"
-version = "1.1.0"
+version = "2.1.0"
 description = "Falak — orbital mechanics engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/falak/archive/refs/tags/1.1.0.tar.gz"
-sha256 = "0b6c2712a0095be09529e12086a98d9332402f5049d22da09e6336db9d06e39b"
+url = "https://github.com/MacCracken/falak/releases/download/2.1.0/falak-2.1.0.tar.gz"
+sha256 = "102e3f5780e7f26d5905261707432f92f501d7668d5b482f5016edd6725048ba"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = ["cyrius"]
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["orbital", "mechanics", "kepler", "space", "science", "rust"]
+tags = ["orbital", "mechanics", "kepler", "space", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +37,16 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Runs offline: lib/ in the tarball holds the pinned stdlib, and tara and impetus for the bridges.
+# `distlib` regenerates dist/falak.cyr from src/; with `--all` it would exit 1, since a bridge does
+# not compile without the core. `--check` holds all three bundles to src/.
+make = "cyrius deps && cyrius distlib"
+check = "cyrius deps --verify && cyrius distlib --check"
 install = '''
-mkdir -p $PKG/usr/lib/falak
+mkdir -p $PKG/usr/lib/falak/dist
+install -m644 dist/* $PKG/usr/lib/falak/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/falak/
 cp -r src $PKG/usr/lib/falak/
-cp Cargo.toml $PKG/usr/lib/falak/
-cp VERSION $PKG/usr/lib/falak/
 '''
 
 [security]

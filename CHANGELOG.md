@@ -9,8 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ### Changed — marketplace versions
 
-- `falak` 1.0.0 → **1.1.0** (`0b6c2712…`): the final Rust release. The port to Cyrius has begun; its recipe comes with
-  2.0.0.
+- `falak` 1.0.0 → **2.1.0** (`102e3f57…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to tara and impetus, each a bundle
+  of its own. The recipe takes the release's own source tarball
+  instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with `cyrius` in place of
+  `cargo`. Its steps pass with no network, so it leaves the roadmap's list of builds that need one.
 - `tara` 1.0.0 → **2.1.1** (`045dbeed…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,
   each a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the
   SHA256 matches the release's checksum file. It builds with `cyrius` in place of `cargo`: `cyrius distlib` without
