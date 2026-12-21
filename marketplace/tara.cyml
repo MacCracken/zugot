@@ -7,11 +7,11 @@
 #      take them as a [deps.tara] git dep; it has no program of its own.
 # Lang: Cyrius (toolchain pin 6.7.21; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.1.1.
+# Status: Released — v2.1.2.
 
 [package]
 name = "tara"
-version = "2.1.1"
+version = "2.1.2"
 description = "Tara — stellar astrophysics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/tara/releases/download/2.1.1/tara-2.1.1.tar.gz"
-sha256 = "045dbeede72c9de2957dc857dae622fb623254a635264a03732f002af6599001"
+url = "https://github.com/MacCracken/tara/releases/download/2.1.2/tara-2.1.2.tar.gz"
+sha256 = "3e8af793ad91e070b2fb7264dc0cb54eeabb96569bfedec8cc9def54e4c89374"
 
 [depends]
 runtime = []

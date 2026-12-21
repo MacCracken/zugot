@@ -6,11 +6,11 @@
 # Consumers take them as a [deps.falak] git dep; it has no program of its own.
 # Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.1.0.
+# Status: Released — v2.1.1.
 
 [package]
 name = "falak"
-version = "2.1.0"
+version = "2.1.1"
 description = "Falak — orbital mechanics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/falak/releases/download/2.1.0/falak-2.1.0.tar.gz"
-sha256 = "102e3f5780e7f26d5905261707432f92f501d7668d5b482f5016edd6725048ba"
+url = "https://github.com/MacCracken/falak/releases/download/2.1.1/falak-2.1.1.tar.gz"
+sha256 = "527c78a3ae4e217c69176f74b7e73f6992538f95ea6e3e1f90515e6c83ed7c71"
 
 [depends]
 runtime = []

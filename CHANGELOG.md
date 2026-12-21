@@ -9,15 +9,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ### Changed — marketplace versions
 
-- `falak` 1.0.0 → **2.1.0** (`102e3f57…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to tara and impetus, each a bundle
-  of its own. The recipe takes the release's own source tarball
+- `falak` 1.0.0 → **2.1.1** (`527c78a3…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to tara and impetus, each a bundle
+  of its own. 2.1.1 repairs a heap overflow in a reused output buffer. The recipe takes the release's own source tarball
   instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with `cyrius` in place of
   `cargo`. Its steps pass with no network, so it leaves the roadmap's list of builds that need one.
-- `tara` 1.0.0 → **2.1.1** (`045dbeed…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,
-  each a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the
-  SHA256 matches the release's checksum file. It builds with `cyrius` in place of `cargo`: `cyrius distlib` without
-  `--all`, which exits 1 for the bridges' bundles. Its steps pass with no network, so it leaves the roadmap's list of
-  builds that need one.
+- `tara` 1.0.0 → **2.1.2** (`3e8af793…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,
+  each a bundle of its own. 2.1.2 repairs the same heap overflow as falak 2.1.1. The recipe takes the release's own
+  source tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with
+  `cyrius` in place of `cargo`: `cyrius distlib` without `--all`, which exits 1 for the bridges' bundles. Its steps pass
+  with no network, so it leaves the roadmap's list of builds that need one.
 
 ## [1.0.9] - 2026-12-10 — pinned first-party sources
 
