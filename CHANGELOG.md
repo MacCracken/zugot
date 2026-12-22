@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
   of its own. 2.1.1 repairs a heap overflow in a reused output buffer. The recipe takes the release's own source tarball
   instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with `cyrius` in place of
   `cargo`. Its steps pass with no network, so it leaves the roadmap's list of builds that need one.
+- `ifran` 2.5.1 → **2.5.2** (`9dbed00f…`), and `ai/ifran` with it (`9ff2b890…`): built with cyrius 6.7.24. A new `ifran.db` is
+  readable only by its owner (`0600`, was `0644`), and `dataset validate` also fails a JSONL line that breaks after its
+  first pair. Both SHA256s match the release's checksum file.
 - `tara` 1.0.0 → **2.1.2** (`3e8af793…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,
   each a bundle of its own. 2.1.2 repairs the same heap overflow as falak 2.1.1. The recipe takes the release's own
   source tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with
