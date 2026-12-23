@@ -38,6 +38,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
   source tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It installs the
   released bundles and builds nothing, for falak's reason: tara pins 6.7.21. So it needs no network, and leaves the
   roadmap's list of builds that need one.
+- `vanaspati` 1.0.0 → **2.2.0** (`ce718907…`): the port from Rust to Cyrius, the repairs of its audit, three bridges, to badal, ushma and
+  pravash, each a bundle of its own, and five functions that answer differently since 2.2.0, dry mass in `allocate` among them; its migration
+  guide says what a caller does. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256
+  matches the release's checksum file. It installs the released bundles and builds nothing, for falak's reason: vanaspati pins 6.7.24. So
+  it needs no network and no Rust, and leaves the roadmap's list of builds that need one. The tag `taxonomy` goes, since the library has
+  none; `growth` and `ecosystem` are new.
 
 ## [1.0.9] - 2026-12-10 — pinned first-party sources
 

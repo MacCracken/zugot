@@ -1,33 +1,36 @@
 # Vanaspati — Botany engine for AGNOS
-# Plant biology, growth models, taxonomy, photosynthesis.
+# Growth, photosynthesis, water, carbon and nitrogen, seasons, ecosystems.
 #
 # Name: Vanaspati (Sanskrit: lord of the forest/plant)
-# Lib: vanaspati = "1.0.0" in Cargo.toml
+# Lib: dist/vanaspati.cyr, and a bundle for each bridge: dist/vanaspati-weather.cyr (on badal),
+#      dist/vanaspati-thermo.cyr (on ushma) and dist/vanaspati-fluids.cyr (on pravash). Consumers
+#      take them as a [deps.vanaspati] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.0.1; 2.x is the port)
 #
-# Status: Released — v1.0.0.
+# Status: Released — v2.2.0.
 
 [package]
 name = "vanaspati"
-version = "1.0.0"
+version = "2.2.0"
 description = "Vanaspati — botany engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/vanaspati/archive/refs/tags/1.0.0.tar.gz"
-sha256 = "d01e05ad139ea1f0f5a7012184d9fa496df54e179fbc312297a515fa972d20f2"
+url = "https://github.com/MacCracken/vanaspati/releases/download/2.2.0/vanaspati-2.2.0.tar.gz"
+sha256 = "ce7189079f30f38e4e83abbb551a756fc5895c66b358c7afc3ba6df1e97b6eff"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["botany", "plant", "taxonomy", "photosynthesis", "science", "rust"]
+tags = ["botany", "plant", "growth", "photosynthesis", "ecosystem", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the
+# toolchain that cyrius.cyml pins (6.7.24), and cyrius builds with no other.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/vanaspati
+mkdir -p $PKG/usr/lib/vanaspati/dist
+install -m644 dist/* $PKG/usr/lib/vanaspati/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/vanaspati/
 cp -r src $PKG/usr/lib/vanaspati/
-cp Cargo.toml $PKG/usr/lib/vanaspati/
-cp VERSION $PKG/usr/lib/vanaspati/
 '''
 
 [security]

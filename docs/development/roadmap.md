@@ -156,14 +156,14 @@ A `docbook-xml` recipe, with its own entries in `/etc/xml/catalog`, would fix it
 - `libaio` and `xmlto`: pagure.io closed. Now from Codeberg, and from Fedora's permanent store.
 - `gn`: googlesource never serves the same bytes twice. Now from Fedora's permanent store, checked against upstream.
 
-### Builds that need a network (13 recipes, and `ai/ifran`)
+### Builds that need a network (12 recipes, and `ai/ifran`)
 
 takumi gives build steps none.
 
 - `cyrius deps` clones git deps: `base/bazaar`, and `ai/ifran` once its source unpacks. Upstream could release a
   prebuilt `bazaar-validate`.
 - `cargo build` fetches crates: `aethersafta`, `badal`, `bhava`, `dravya`, `hisab-mimamsa`,
-  `kana`, `khanij`, `kiran`, `muharrir`, `pavan`, `raasta`, `vanaspati`. All were
+  `kana`, `khanij`, `kiran`, `muharrir`, `pavan`, `raasta`. All were
   tried with cargo in the sandbox. All but `kiran` only install their own source, so they may not need the
   `cargo build` at all.
 
