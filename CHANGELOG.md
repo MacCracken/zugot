@@ -9,18 +9,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ### Changed — marketplace versions
 
+- `brahmanda` 1.0.0 → **2.1.0** (`213dc51d…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to falak and tara, each a
+  bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256 matches the release's
+  checksum file. It installs the released bundles and builds nothing, like `kimiya` and `prakash`: regenerating them would clone hisab. So it
+  needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `cyrius` 6.7.18 → **6.7.24** (`dfb669a9…`), here and in base, and in the CI job that lints `dist/zugot.cyr`, which was still on 6.0.3. The
+  SHA256 matches the release's checksum file, and the layout is the same. **A release builds only with the cyrius that it pins**, and 25
+  recipes that run `cyrius` pin 6.7.18: with this package alone they stop. The roadmap has what they need.
 - `falak` 1.0.0 → **2.1.1** (`527c78a3…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to tara and impetus, each a bundle
   of its own. 2.1.1 repairs a heap overflow in a reused output buffer. The recipe takes the release's own source tarball
-  instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with `cyrius` in place of
-  `cargo`. Its steps pass with no network, so it leaves the roadmap's list of builds that need one.
+  instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It installs the released
+  bundles and builds nothing: a build would work only while `cyrius` here is the version that falak pins, 6.7.24. So it needs no network, and
+  leaves the roadmap's list of builds that need one.
 - `ifran` 2.5.1 → **2.5.2** (`9dbed00f…`), and `ai/ifran` with it (`9ff2b890…`): built with cyrius 6.7.24. A new `ifran.db` is
   readable only by its owner (`0600`, was `0644`), and `dataset validate` also fails a JSONL line that breaks after its
   first pair. Both SHA256s match the release's checksum file.
+- `raasta` 1.0.0 → **1.1.0** (`c306b73e…`, computed from GitHub's tag archive): its last Rust release. It needs Rust 1.100, and `base/rust`
+  is 1.96.0, so its `cargo build` waits for that as well as for a network. 2.0.0 is the port to Cyrius.
 - `tara` 1.0.0 → **2.1.2** (`3e8af793…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,
   each a bundle of its own. 2.1.2 repairs the same heap overflow as falak 2.1.1. The recipe takes the release's own
-  source tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It builds with
-  `cyrius` in place of `cargo`: `cyrius distlib` without `--all`, which exits 1 for the bridges' bundles. Its steps pass
-  with no network, so it leaves the roadmap's list of builds that need one.
+  source tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It installs the
+  released bundles and builds nothing, for falak's reason: tara pins 6.7.21. So it needs no network, and leaves the
+  roadmap's list of builds that need one.
 
 ## [1.0.9] - 2026-12-10 — pinned first-party sources
 

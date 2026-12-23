@@ -2,13 +2,13 @@
 # A*, nav meshes, flow fields, steering behaviors.
 #
 # Name: Raasta (Hindi/Urdu: path, way, road)
-# Lib: raasta = "1.0.0" in Cargo.toml
+# Lib: raasta = "1.1.0" in Cargo.toml
 #
-# Status: Stable — v1.0.0.
+# Status: Stable — v1.1.0.
 
 [package]
 name = "raasta"
-version = "1.0.0"
+version = "1.1.0"
 description = "Raasta — Navigation and pathfinding"
 license = "GPL-3.0-only"
 groups = ["library", "game", "ai", "rust"]
@@ -16,8 +16,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/raasta/archive/refs/tags/1.0.0.tar.gz"
-sha256 = "7b1da59f5261e0ec1227a6db064c98c13d950d3bab381e43b8007efa941134c4"
+url = "https://github.com/MacCracken/raasta/archive/refs/tags/1.1.0.tar.gz"
+sha256 = "c306b73e4c20656230ee2b6701ffd5b05eb677b683e8666d391c603bdb274ec7"
 
 [depends]
 runtime = []

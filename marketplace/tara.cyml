@@ -24,7 +24,7 @@ sha256 = "3e8af793ad91e070b2fb7264dc0cb54eeabb96569bfedec8cc9def54e4c89374"
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = []
 
 [marketplace]
 category = "library"
@@ -38,12 +38,10 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-# Runs offline: `cyrius deps` vendors the pinned stdlib into lib/, and the bridges' git
-# deps are optional and already in the tarball's lib/. `distlib` regenerates dist/tara.cyr
-# from src/. Not `--all`: it exits 1, because a bridge's bundle compiles only beside
-# tara.cyr. The bridges' bundles are the release's own, and `--check` holds all four to src/.
-make = "cyrius deps && cyrius distlib"
-check = "cyrius deps --verify && cyrius distlib --check"
+# Installs the bundles upstream generated and released. Regenerating them needs the
+# toolchain that cyrius.cyml pins (6.7.21), and cyrius builds with no other.
+make = ""
+check = ""
 install = '''
 mkdir -p $PKG/usr/lib/tara/dist
 install -m644 dist/* $PKG/usr/lib/tara/dist/

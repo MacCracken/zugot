@@ -156,16 +156,28 @@ A `docbook-xml` recipe, with its own entries in `/etc/xml/catalog`, would fix it
 - `libaio` and `xmlto`: pagure.io closed. Now from Codeberg, and from Fedora's permanent store.
 - `gn`: googlesource never serves the same bytes twice. Now from Fedora's permanent store, checked against upstream.
 
-### Builds that need a network (14 recipes, and `ai/ifran`)
+### Builds that need a network (13 recipes, and `ai/ifran`)
 
 takumi gives build steps none.
 
 - `cyrius deps` clones git deps: `base/bazaar`, and `ai/ifran` once its source unpacks. Upstream could release a
   prebuilt `bazaar-validate`.
-- `cargo build` fetches crates: `aethersafta`, `badal`, `bhava`, `brahmanda`, `dravya`, `hisab-mimamsa`,
+- `cargo build` fetches crates: `aethersafta`, `badal`, `bhava`, `dravya`, `hisab-mimamsa`,
   `kana`, `khanij`, `kiran`, `muharrir`, `pavan`, `raasta`, `vanaspati`. All were
   tried with cargo in the sandbox. All but `kiran` only install their own source, so they may not need the
   `cargo build` at all.
+
+### ⚠ Builds that pin cyrius 6.7.18 (25 recipes)
+
+`cyrius` is 6.7.24, and a release builds only with the version that its `cyrius.cyml` pins: any other stops with "cyrius binary is not
+installed". Tried with takumi 1.1.6 and this package alone (2026-12-22):
+
+- Stopped: `base/kriya`, `abaco`, `agnodrm`, `agnoshi`, `agnostik`, `agnova`, `bijli`, `bodh`, `gnoboot`, `hisab`, `itihas`, `jantu`, `jivanu`,
+  `majra`, `mastishk`, `mneme`, `patra`, `pramana`, `ranga`, `sangha`, `sharira`, `sigil`, `soorat`, `tanmatra`, `yukti`. `base/bazaar` pins it
+  too, and needs a network besides.
+- With 6.7.18 at `/usr/lib/cyrius/versions/6.7.18` beside it, all 25 build. A second package that holds only that folder would do.
+- Newer releases do not settle it: `hisab` 3.6.0 pins 6.7.24, and `patra`, `sigil` and `yukti` have gone on to 6.8.0. The others have none that pins
+  a newer cyrius.
 
 ### Two recipes that need work of their own
 
@@ -301,10 +313,10 @@ scripts/validate_recipes.py --check-against ../bazaar  # cross-check bazaar
 
 First run against the current zugot tree surfaced **151 legitimate issues** — see "Follow-ups surfaced by the validator" below.
 
-### CI checks `dist/zugot.cyr` with an old toolchain
+### ✅ CI checks `dist/zugot.cyr` with an old toolchain — resolved 2026-12-22
 
-`validate-recipes.yml` pins `CYRIUS_VERSION` 6.0.3 and says to move it with `base/cyrius.cyml`, which is at
-6.7.18. `cyrius lint dist/zugot.cyr` is clean at 6.7.18.
+`validate-recipes.yml` pinned `CYRIUS_VERSION` 6.0.3 and says to move it with `base/cyrius.cyml`. Both are at 6.7.24 now, and
+`cyrius lint dist/zugot.cyr` is clean there.
 
 ### Roadmap maintenance — ongoing
 

@@ -23,7 +23,7 @@ sha256 = "527c78a3ae4e217c69176f74b7e73f6992538f95ea6e3e1f90515e6c83ed7c71"
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = []
 
 [marketplace]
 category = "library"
@@ -37,11 +37,10 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-# Runs offline: lib/ in the tarball holds the pinned stdlib, and tara and impetus for the bridges.
-# `distlib` regenerates dist/falak.cyr from src/; with `--all` it would exit 1, since a bridge does
-# not compile without the core. `--check` holds all three bundles to src/.
-make = "cyrius deps && cyrius distlib"
-check = "cyrius deps --verify && cyrius distlib --check"
+# Installs the bundles upstream generated and released. Regenerating them needs the
+# toolchain that cyrius.cyml pins (6.7.24), and cyrius builds with no other.
+make = ""
+check = ""
 install = '''
 mkdir -p $PKG/usr/lib/falak/dist
 install -m644 dist/* $PKG/usr/lib/falak/dist/

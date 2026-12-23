@@ -2,32 +2,34 @@
 # Large-scale galactic structure, cosmological models.
 #
 # Name: Brahmanda (Sanskrit: cosmic egg/universe)
-# Lib: brahmanda = "1.0.0" in Cargo.toml
+# Lib: dist/brahmanda.cyr, and two bridges beside it: dist/brahmanda-orbital.cyr (to falak) and dist/brahmanda-stellar.cyr (to tara).
+# Consumers take them as a [deps.brahmanda] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.0.1; 2.x is the port)
 #
-# Status: Released — v1.0.0.
+# Status: Released — v2.1.0.
 
 [package]
 name = "brahmanda"
-version = "1.0.0"
+version = "2.1.0"
 description = "Brahmanda — galactic cosmology engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/brahmanda/archive/refs/tags/1.0.0.tar.gz"
-sha256 = "cabb7b752929e08d6007b58a3cbc1e1ffe2dda9cb8fcc8676c975f010e680af9"
+url = "https://github.com/MacCracken/brahmanda/releases/download/2.1.0/brahmanda-2.1.0.tar.gz"
+sha256 = "213dc51d4c37c597e4ef90494cf04d9c7b8492c14065cae2f0dece6765cbc28a"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["cosmology", "galaxy", "astrophysics", "science", "rust"]
+tags = ["cosmology", "galaxy", "astrophysics", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +37,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/brahmanda
+mkdir -p $PKG/usr/lib/brahmanda/dist
+install -m644 dist/* $PKG/usr/lib/brahmanda/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/brahmanda/
 cp -r src $PKG/usr/lib/brahmanda/
-cp Cargo.toml $PKG/usr/lib/brahmanda/
-cp VERSION $PKG/usr/lib/brahmanda/
 '''
 
 [security]
