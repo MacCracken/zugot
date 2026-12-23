@@ -1,0 +1,48 @@
+# Cyrius 6.7.18 — the toolchain that older releases pin, beside the current one
+#
+# A release builds only with the cyrius that its cyrius.cyml pins, so a recipe that builds
+# one lists that version's package here as well as `cyrius`. This one adds one folder,
+# /usr/lib/cyrius/versions/6.7.18, where base/cyrius.cyml's `cyrius` finds it: it reads the
+# pin, and hands over to that version.
+#
+# It goes when no recipe lists it.
+
+[package]
+name = "cyrius-6.7.18"
+version = "6.7.18"
+description = "Cyrius 6.7.18 — toolchain for releases that pin it, beside the current cyrius"
+license = "GPL-3.0-only"
+groups = ["base", "toolchain"]
+release = 1
+arch = "x86_64"
+
+[source]
+url = "https://github.com/MacCracken/cyrius/releases/download/6.7.18/cyrius-6.7.18-x86_64-linux.tar.gz"
+sha256 = "1411e773c565ebcc5d9995e4920dedc9ff9d848babe0a570fd347c81702c47fe"
+patches = []
+
+[depends]
+runtime = ["cyrius"]   # /usr/bin/cyrius, which starts this one
+build = []
+
+[build]
+pre_build = ""
+configure = ""
+make = ""
+check = ""
+install = '''
+# The version's folder alone, as cyrius.cyml lays it out. Nothing in /usr/bin, and no
+# `current`, `bin` or `lib` link: those are the cyrius package's.
+V=$(cat VERSION)
+H=$PKG/usr/lib/cyrius
+mkdir -p $H/versions/$V
+cp -r bin lib programs scripts VERSION $H/versions/$V/
+
+install -Dm644 LICENSE $PKG/usr/share/doc/cyrius-$V/LICENSE
+'''
+post_install = ""
+
+[security]
+hardening = ["pie", "fullrelro", "fortify", "stackprotector", "bindnow"]
+cflags = ""
+ldflags = ""

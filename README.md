@@ -9,7 +9,7 @@ Named after the paired creatures that entered the ark. Each recipe is a *zug* �
 
 Zugot is the package database for AGNOS. Every package that can be built or installed — from the C library to the desktop compositor to the science crates — has a recipe here. Recipes are CYML files (Cyrius Markup Language — TOML syntax, `.cyml` extension) that define what to download, how to build it, what it depends on, and how to harden it.
 
-**Zugot ships 571 recipes** across 10 categories with a validator, CI, a dated CVE audit process, and documented naming conventions.
+**Zugot ships 572 recipes** across 10 categories with a validator, CI, a dated CVE audit process, and documented naming conventions.
 
 Zugot is consumed by:
 - **[ark](https://github.com/MacCracken/ark)** — the package manager (installs from recipes)
@@ -21,7 +21,7 @@ Zugot is consumed by:
 ```
 zugot/
 ├── VERSION                       — 1.0.9
-├── base/                         — 173 recipes (toolchain, kernel, core libs, build tools, crypto, auth)
+├── base/                         — 174 recipes (toolchain, kernel, core libs, build tools, crypto, auth)
 ├── desktops/                     — 196 recipes (Wayland, GTK/Qt, fonts, A/V codecs, Hyprland, XFCE, X11 libs)
 ├── marketplace/                  — 111 recipes (AGNOS-native MacCracken/* packages)
 ├── ai/                           —  32 recipes (CUDA, ONNX, PyTorch, container runtimes)
@@ -33,7 +33,7 @@ zugot/
 ├── sandbox/                      —   3 recipes (AGNOS sandbox images)
 ├── bazaar/                       — community recipes (cross-referenced via separate repo)
 │
-├── build-order.txt               — 234 packages in dependency order (base + desktops)
+├── build-order.txt               — 235 packages in dependency order (base + desktops)
 │
 ├── scripts/validate_recipes.py   — recipe validator (parse, naming, SHA, dep resolution, pinned sources)
 ├── .github/workflows/            — CI (validate-recipes runs on every push/PR)
@@ -110,7 +110,7 @@ network_access = false
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **base** | 173 | GCC 15.2, Rust 1.95, Linux 6.6.134 LTS, glibc 2.43, crypto, auth, build tools, compression, archive, init |
+| **base** | 174 | GCC 15.2, Rust 1.95, Linux 6.6.134 LTS, glibc 2.43, crypto, auth, build tools, compression, archive, init |
 | **desktops** | 196 | Mesa, Wayland, PipeWire, GTK3/4, Qt6 stack, X11 libs, A/V codecs, Hyprland support, XFCE, fonts |
 | **marketplace** | 111 | AGNOS-native `MacCracken/*` packages (cyrius, agnos-kernel, gnoboot, ifran, etc.) |
 | **ai** | 32 | CUDA, ONNX, PyTorch, whisper.cpp, llama.cpp, vllm, container runtimes (containerd, runc, fuse-overlayfs) |
@@ -121,7 +121,7 @@ network_access = false
 | **database** | 3 | postgresql17, redis7, pgvector |
 | **sandbox** | 3 | Hardened AGNOS sandbox images (sy-agnos family) |
 
-Total: **571 recipes**. 1.0.7 shipped 564; 1.0.8 removed `marketplace/murti` and added eight `base/` tools.
+Total: **572 recipes**. 1.0.7 shipped 564; 1.0.8 removed `marketplace/murti` and added eight `base/` tools; `base/cyrius-6.7.18` is new since 1.0.9.
 
 ## Naming Conventions
 
@@ -137,7 +137,7 @@ Bazaar contributors should cross-check against the zugot naming rules above (and
 
 ## Build Order
 
-`build-order.txt` contains 234 packages in dependency-sorted order for building the complete base + desktops system from source. This is the self-hosting critical path — AGNOS builds AGNOS using these recipes in this order.
+`build-order.txt` contains 235 packages in dependency-sorted order for building the complete base + desktops system from source. This is the self-hosting critical path — AGNOS builds AGNOS using these recipes in this order.
 
 ## Recipe Rules
 

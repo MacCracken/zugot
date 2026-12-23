@@ -27,7 +27,7 @@ sha256 = "949bbbc8a06a6d4d5b77ec73c96e3a9d54e9b75653e3904c47fb35fd6d575417"
 [depends]
 # It enumerates devices by running udevadm.
 runtime = ["eudev"]
-build = ["cyrius"]
+build = ["cyrius", "cyrius-6.7.18"]
 
 [marketplace]
 category = "library"

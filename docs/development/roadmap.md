@@ -167,17 +167,14 @@ takumi gives build steps none.
   tried with cargo in the sandbox. All but `kiran` only install their own source, so they may not need the
   `cargo build` at all.
 
-### ⚠ Builds that pin cyrius 6.7.18 (25 recipes)
+### ✅ Builds that pin cyrius 6.7.18 (25 recipes) — resolved 2026-12-22
 
-`cyrius` is 6.7.24, and a release builds only with the version that its `cyrius.cyml` pins: any other stops with "cyrius binary is not
-installed". Tried with takumi 1.1.6 and this package alone (2026-12-22):
+A release builds only with the version that its `cyrius.cyml` pins: any other stops with "cyrius binary is not installed". With `cyrius`
+at 6.7.24 alone, none of the 25 built. `base/cyrius-6.7.18` puts that version beside it, they list it under `build`, and all 25 build (takumi
+1.1.6, no network). `base/bazaar` lists it too, and needs a network besides.
 
-- Stopped: `base/kriya`, `abaco`, `agnodrm`, `agnoshi`, `agnostik`, `agnova`, `bijli`, `bodh`, `gnoboot`, `hisab`, `itihas`, `jantu`, `jivanu`,
-  `majra`, `mastishk`, `mneme`, `patra`, `pramana`, `ranga`, `sangha`, `sharira`, `sigil`, `soorat`, `tanmatra`, `yukti`. `base/bazaar` pins it
-  too, and needs a network besides.
-- With 6.7.18 at `/usr/lib/cyrius/versions/6.7.18` beside it, all 25 build. A second package that holds only that folder would do.
-- Newer releases do not settle it: `hisab` 3.6.0 pins 6.7.24, and `patra`, `sigil` and `yukti` have gone on to 6.8.0. The others have none that pins
-  a newer cyrius.
+- When `cyrius` moves again, a recipe that runs it needs either a release that pins the new version, or a package like this one for the old.
+- `cyrius-6.7.18` goes when no recipe lists it. Newer releases pin several versions: `hisab` 3.6.0 has 6.7.24, and `patra`, `sigil` and `yukti` 6.8.0.
 
 ### Two recipes that need work of their own
 

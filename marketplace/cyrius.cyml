@@ -8,6 +8,9 @@
 # Bin: cycc, cyrius, cybs, cyaudit, cyrius-init, cyrius-lsp, cyrfmt, cyrlint, cyrdoc, cyriusly, cyrld, cyrsign
 # Lib: stdlib in /usr/lib/cyrius/lib
 #
+# A release builds only with the cyrius that it pins. A recipe that builds one with an older pin
+# lists that version's package too: base/cyrius-6.7.18.cyml.
+#
 # base/cyrius.cyml installs the same files; keep the two install steps equal.
 #
 # Status: Released — v6.7.24. Self-hosting, multi-target, production.

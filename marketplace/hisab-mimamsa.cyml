@@ -2,13 +2,13 @@
 # General relativity, cosmology, quantum field theory.
 #
 # Name: Hisab-Mimamsa (Arabic+Sanskrit: mathematical inquiry)
-# Lib: hisab-mimamsa = "1.0.0" in Cargo.toml
+# Lib: hisab-mimamsa = "1.0.1" in Cargo.toml
 #
-# Status: Released — v1.0.0.
+# Status: Released — v1.0.1.
 
 [package]
 name = "hisab-mimamsa"
-version = "1.0.0"
+version = "1.0.1"
 description = "Hisab-Mimamsa — theoretical physics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "rust"]
@@ -16,8 +16,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/hisab-mimamsa/archive/refs/tags/1.0.0.tar.gz"
-sha256 = "35bb024d6eabd12556517cebe4d35614bf14aac9abfb9bb51532695d6d9d0653"
+url = "https://github.com/MacCracken/hisab-mimamsa/archive/refs/tags/1.0.1.tar.gz"
+sha256 = "e810a670570f5c7d2f533544fc36525a354d3b025ae1bbf9259efae6db2d7a5b"
 
 [depends]
 runtime = []

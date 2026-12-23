@@ -127,9 +127,9 @@ zugot/
 ├── CONTRIBUTING.md                      — contributor guide
 ├── SECURITY.md                          — security reporting
 │
-├── build-order.txt                      — 234-package dependency-sorted sequence
+├── build-order.txt                      — 235-package dependency-sorted sequence
 │
-├── base/                                — 173 recipes (LFS toolchain + kernel + core libs + build tools + auth + crypto + ...)
+├── base/                                — 174 recipes (LFS toolchain + kernel + core libs + build tools + auth + crypto + ...)
 ├── desktops/                            — 196 recipes (Wayland, PipeWire, GPU, fonts, apps, toolkits, Hyprland stack, ...)
 ├── marketplace/                         — 111 recipes (AGNOS-native MacCracken/* packages)
 ├── ai/                                  —  32 recipes (CUDA, ONNX, PyTorch, container runtimes)

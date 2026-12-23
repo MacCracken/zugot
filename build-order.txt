@@ -144,6 +144,7 @@ base/firecracker
 # TIER 1f: AGNOS command-line tools (static binaries; kriya is compiled by cyrius)
 # =========================================================================
 base/cyrius
+base/cyrius-6.7.18
 base/kriya
 base/sit
 base/commandress

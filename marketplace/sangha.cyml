@@ -23,7 +23,7 @@ sha256 = "1ebea2f2ca0a250de5d778308ccb9def8f8d777889ffb11eeabc908f91bd59b6"
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = ["cyrius", "cyrius-6.7.18"]
 
 [marketplace]
 category = "library"

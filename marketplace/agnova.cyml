@@ -27,7 +27,7 @@ sha256 = "639fd41907e8e164e7e5d6b05f5e263a2324668ae0509ffe8e63a11f85863366"
 # The binary is static. Its default `shell` disk backend runs these; the native-*
 # backends need none of them. ark installs the target's packages.
 runtime = ["ark", "cryptsetup", "dosfstools", "e2fsprogs", "parted", "shadow", "util-linux"]
-build = ["cyrius"]
+build = ["cyrius", "cyrius-6.7.18"]
 
 [marketplace]
 category = "system"

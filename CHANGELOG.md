@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ## [Unreleased]
 
+### Added
+
+- **`base/cyrius-6.7.18`** (`1411e773…`, as the release's checksum file): that toolchain's folder, `/usr/lib/cyrius/versions/6.7.18`, and nothing else, for
+  releases that pin it. `cyrius` reads a project's pin and hands over to the version it names. The 26 recipes whose releases pin 6.7.18 and that run `cyrius`
+  list it under `build`. Built with takumi 1.1.6, with no network and only these two toolchains there, 25 of them build; `base/bazaar` needs a network. ark 1.5.4
+  installs the two packages side by side.
+
 ### Changed — marketplace versions
 
 - `brahmanda` 1.0.0 → **2.1.0** (`213dc51d…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to falak and tara, each a
@@ -14,8 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
   checksum file. It installs the released bundles and builds nothing, like `kimiya` and `prakash`: regenerating them would clone hisab. So it
   needs no network and no Rust, and leaves the roadmap's list of builds that need one.
 - `cyrius` 6.7.18 → **6.7.24** (`dfb669a9…`), here and in base, and in the CI job that lints `dist/zugot.cyr`, which was still on 6.0.3. The
-  SHA256 matches the release's checksum file, and the layout is the same. **A release builds only with the cyrius that it pins**, and 25
-  recipes that run `cyrius` pin 6.7.18: with this package alone they stop. The roadmap has what they need.
+  SHA256 matches the release's checksum file, and the layout is the same. **A release builds only with the cyrius that it pins**, so
+  the recipes whose releases pin 6.7.18 need `cyrius-6.7.18` beside it.
 - `falak` 1.0.0 → **2.1.1** (`527c78a3…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to tara and impetus, each a bundle
   of its own. 2.1.1 repairs a heap overflow in a reused output buffer. The recipe takes the release's own source tarball
   instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It installs the released

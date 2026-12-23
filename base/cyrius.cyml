@@ -8,6 +8,9 @@
 # Recipe installs directly from this tarball — the bootstrap-from-seed
 # flow is only for upstream development, not distribution builds.
 #
+# A release builds only with the cyrius that it pins. A recipe that builds one with an older pin
+# lists that version's package too: base/cyrius-6.7.18.cyml.
+#
 # marketplace/cyrius.cyml installs the same files; keep the two install steps equal.
 
 [package]
