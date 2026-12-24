@@ -31,6 +31,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 - `ifran` 2.5.1 → **2.5.2** (`9dbed00f…`), and `ai/ifran` with it (`9ff2b890…`): built with cyrius 6.7.24. A new `ifran.db` is
   readable only by its owner (`0600`, was `0644`), and `dataset validate` also fails a JSONL line that breaks after its
   first pair. Both SHA256s match the release's checksum file.
+- `khanij` 1.1.0 → **2.1.0** (`6cf82404…`): the port from Rust to Cyrius, the repairs of its audit, and four bridges, to kimiya, pravash, dravya and
+  badal, each a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256 matches the
+  release's checksum file. It installs the released bundles and builds nothing, like `kimiya`: regenerating them would clone the libraries that the
+  bridges stand on. So it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
 - `raasta` 1.0.0 → **1.1.0** (`c306b73e…`, computed from GitHub's tag archive): its last Rust release. It needs Rust 1.100, and `base/rust`
   is 1.96.0, so its `cargo build` waits for that as well as for a network. 2.0.0 is the port to Cyrius.
 - `tara` 1.0.0 → **2.1.2** (`3e8af793…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,

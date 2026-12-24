@@ -1,33 +1,37 @@
 # Khanij — Geology & mineralogy engine for AGNOS
-# Mineral properties, geological processes, crystal systems.
+# Minerals, crystals, rocks and rock mechanics, soils, dating, geochemistry, ore,
+# tectonics, volcanoes, glaciers, weathering, sediment and groundwater.
 #
 # Name: Khanij (Hindi: mineral)
-# Lib: khanij = "1.1.0" in Cargo.toml
+# Lib: dist/khanij.cyr, and four bridges, each a bundle of its own beside it: to kimiya
+#      (khanij-chemistry), pravash (-fluids), dravya (-mechanics) and badal (-weather).
+#      Consumers take it as a [deps.khanij] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.1; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.1.0.
 
 [package]
 name = "khanij"
-version = "1.1.0"
+version = "2.1.0"
 description = "Khanij — geology & mineralogy engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/khanij/archive/refs/tags/1.1.0.tar.gz"
-sha256 = "a99ff9282e54cc3647458bc944ffd05d06897ef8e3d68eec67a0d25c279f4767"
+url = "https://github.com/MacCracken/khanij/releases/download/2.1.0/khanij-2.1.0.tar.gz"
+sha256 = "6cf824045668eda49ce91257d8c09e0bc4b773e0ba8b0641c3b9061005d1a102"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["geology", "mineralogy", "crystal", "earth-science", "science", "rust"]
+tags = ["geology", "mineralogy", "crystal", "earth-science", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +39,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the git
+# deps in cyrius.cyml (what the bridges stand on), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/khanij
+mkdir -p $PKG/usr/lib/khanij/dist
+install -m644 dist/* $PKG/usr/lib/khanij/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/khanij/
 cp -r src $PKG/usr/lib/khanij/
-cp Cargo.toml $PKG/usr/lib/khanij/
-cp VERSION $PKG/usr/lib/khanij/
 '''
 
 [security]
