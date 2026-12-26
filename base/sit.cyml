@@ -11,7 +11,7 @@
 
 [package]
 name = "sit"
-version = "1.13.4"
+version = "1.13.5"
 description = "Sit — sovereign version control, a git replacement"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -19,8 +19,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/sit/releases/download/1.13.4/sit-1.13.4-x86_64-linux"
-sha256 = "24f19674b6ffba838cf5e990bb29e7800fccb8cb862b2b54d655332b97577eba"
+url = "https://github.com/MacCracken/sit/releases/download/1.13.5/sit-1.13.5-x86_64-linux"
+sha256 = "9c1fbbb8a0f179ae150119b76ddb2e248fbe11b32a636fefbcbea9249dcab8b3"
 patches = []
 
 [depends]

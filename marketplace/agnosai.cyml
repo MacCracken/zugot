@@ -6,11 +6,11 @@
 # Bin: agnosai (an HTTP server; settings come from AGNOSAI_* variables)
 # Lang: Cyrius (was Rust through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.6.1.
+# Status: Released — v2.9.1. Needs a hoosh gateway of 3.0.1 or later; HOOSH_TOKEN is its token.
 
 [package]
 name = "agnosai"
-version = "2.6.1"
+version = "2.9.1"
 description = "AgnosAI — provider-agnostic AI orchestration: crews, tasks, tools, agent delegation"
 license = "GPL-3.0-only"
 groups = ["server", "ai", "agent-automation", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/agnosai/releases/download/2.6.1/agnosai"
-sha256 = "5e3d92a2254ad24c59b1b212a14ba5cb136d00ef1f32f6545f7b60cf0afe2b5c"
+url = "https://github.com/MacCracken/agnosai/releases/download/2.9.1/agnosai"
+sha256 = "f8015d0d854c2474a52efb11291e66d441fd002eee88fa8b585e452c094f8be8"
 
 [depends]
 # The binary is static. WASM tools also need wasmtime, which has no recipe here.

@@ -3,7 +3,7 @@
 > Consolidated list of open work items across zugot's recipe tree.
 > Not a feature backlog — a snapshot of drift, TODOs, and process gaps surfaced during the current audit pass.
 >
-> **Last updated:** 2026-12-10
+> **Last updated:** 2026-12-24
 
 ## Legend
 
@@ -94,7 +94,7 @@ With them:
 - The five `secureyeoman` packages install.
 - `linux`, `gcc`, `glibc`, `binutils`, `boost`, `nodejs`, `linux-firmware` and `amd-ucode` unpack, every file checked.
   Of these only `glibc` has been built.
-- `rust` (3,595 MiB) and `llvm` (2,062 MiB) are still over the limit.
+- `rust` (3,865 MiB at 1.100.1) and `llvm` (2,062 MiB) are still over the limit.
 - `bash` and `coreutils` build.
 
 ### ✅ takumi's `pie` flag broke shared libraries, and its sandbox refused some hard links — resolved 2026-12-10
@@ -156,29 +156,42 @@ A `docbook-xml` recipe, with its own entries in `/etc/xml/catalog`, would fix it
 - `libaio` and `xmlto`: pagure.io closed. Now from Codeberg, and from Fedora's permanent store.
 - `gn`: googlesource never serves the same bytes twice. Now from Fedora's permanent store, checked against upstream.
 
-### Builds that need a network (11 recipes, and `ai/ifran`)
+### Builds that need a network (12 recipes, and `ai/ifran`)
 
 takumi gives build steps none.
 
 - `cyrius deps` clones git deps: `base/bazaar`, and `ai/ifran` once its source unpacks. Upstream could release a
   prebuilt `bazaar-validate`.
-- `cargo build` fetches crates: `aethersafta`, `badal`, `bhava`, `dravya`, `hisab-mimamsa`,
-  `kana`, `kiran`, `muharrir`, `pavan`, `raasta`. All were
-  tried with cargo in the sandbox. All but `kiran` only install their own source, so they may not need the
-  `cargo build` at all.
+- `cargo build` fetches crates: `aethersafta`, `kiran`, `muharrir`, `raasta` and `salai`. All but `kiran` and `salai` only install
+  their own source, so they may not need the `cargo build` at all.
+- `cargo build` also fetches crates for the third-party Rust programs: `cbindgen`, `greetd`, `helix`, `tuigreet` and `yazi`.
+- `base/rust` downloads the Rust 1.99.0 that it starts from.
+- The ports to Cyrius took the others off this list: a port's release carries its bundles, and the recipe installs them.
 
-### ✅ Builds that pin cyrius 6.7.18 (25 recipes) — resolved 2026-12-22
+### ✅ `base/rust` was older than three recipes need — resolved 2026-12-24
 
-A release builds only with the version that its `cyrius.cyml` pins: any other stops with "cyrius binary is not installed". With `cyrius`
-at 6.7.24 alone, none of the 25 built. `base/cyrius-6.7.18` puts that version beside it, they list it under `build`, and all 25 build (takumi
-1.1.6, no network). `base/bazaar` lists it too, and needs a network besides.
+`base/rust` is 1.100.1. `muharrir` 0.24.0, `raasta` 1.1.0 and `salai` 0.5.0 need 1.100, and compile with it, as do `greetd`, `cbindgen`, `tuigreet`, `yazi` and `helix`.
+takumi cannot build `rust` itself: see the size limit and the network list.
 
-- When `cyrius` moves again, a recipe that runs it needs either a release that pins the new version, or a package like this one for the old.
-- `cyrius-6.7.18` goes when no recipe lists it. Newer releases pin several versions: `hisab` 3.6.0 has 6.7.24, and `patra`, `sigil` and `yukti` 6.8.0.
+### ✅ Builds that pin an older cyrius (25 recipes) — resolved 2026-12-24
 
-### Two recipes that need work of their own
+A release builds only with the version that its `cyrius.cyml` pins: any other stops with "cyrius binary is not installed". `cyrius` is at 6.8.2, and
+three packages put older versions beside it. All 24 recipes that need no network build with them (takumi 1.1.6):
 
-- `jyotish`: its archive holds an absolute symlink, which takumi refuses.
+| Package | Listed under `build` by |
+|---|---|
+| `base/cyrius-6.7.18` | 20: `base/bazaar` (needs a network besides), and in marketplace `agnodrm`, `agnoshi`, `agnostik`, `agnova`, `bijli`, `bodh`, `gnoboot`, `itihas`, `jantu`, `jivanu`, `majra`, `mastishk`, `mneme`, `pramana`, `ranga`, `sangha`, `sharira`, `soorat` and `tanmatra` |
+| `base/cyrius-6.7.24` | 4: `ai/ifran` (needs a network besides), `base/kriya`, `abaco`, `hisab` |
+| `base/cyrius-6.8.0` | 1: `yukti` |
+
+`patra` pins 6.8.2 and needs none of them.
+
+- When `cyrius` moves again, a recipe that runs it needs either a release that pins the new version, or a package like these for the old.
+- A package goes when no recipe lists it.
+- A library can do without: its release carries the bundles, and the recipe installs them. `sigil` does so since 3.16.1, which pins 6.8.1.
+
+### One recipe that needs work of its own
+
 - `sutra-community`: builds and installs, but the package holds only a README. The recipe copies `modules/`,
   and upstream keeps its modules in `crates/`, as Rust.
 
@@ -213,9 +226,9 @@ the header.
 
 Four are first-party: `agnos-kernel`, `cyim`, `kybernet` and `owl`. The file needs a pass against `base/`.
 
-### Empty `sha256` (5 recipes)
+### Empty `sha256` (4 recipes)
 
-- No release yet: `abacus`, `salai`, `seema`, `tanur`.
+- No release yet: `abacus`, `seema`, `tanur`. `salai` has tags and no release, and uses its tag archive since 2026-12-24.
 - `edge/agnos-edge-agent.cyml`: the pinned asset answers 404, and no later agnosticos release has one.
 
 ### Dependencies with no recipe
@@ -239,7 +252,7 @@ repositories; each has its own part in its roadmap.
 | `browser/librewolf` | 1,037 | 3,978 | gzip |
 | `desktops/qt6-webengine` (`falkon` needs it) | 552 | 3,945 | xz |
 | `browser/firefox` | 761 | 3,873 | xz |
-| `base/rust` | 230 | 3,595 | xz |
+| `base/rust` (1.100.1, 2026-12-24) | 251 | 3,865 | xz |
 | `desktops/noto-fonts` | (not given) | 2,068 | gzip |
 | `base/llvm` | 159 | 2,062 | xz |
 
@@ -312,7 +325,7 @@ First run against the current zugot tree surfaced **151 legitimate issues** — 
 
 ### ✅ CI checks `dist/zugot.cyr` with an old toolchain — resolved 2026-12-22
 
-`validate-recipes.yml` pinned `CYRIUS_VERSION` 6.0.3 and says to move it with `base/cyrius.cyml`. Both are at 6.7.24 now, and
+`validate-recipes.yml` pinned `CYRIUS_VERSION` 6.0.3 and says to move it with `base/cyrius.cyml`. Both are at 6.8.2 now, and
 `cyrius lint dist/zugot.cyr` is clean there.
 
 ### Roadmap maintenance — ongoing

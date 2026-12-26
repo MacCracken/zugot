@@ -16,7 +16,7 @@
 
 [package]
 name = "kriya"
-version = "1.9.3"
+version = "1.9.5"
 description = "Kriya — coreutils-equivalent: 38 command-line utilities in one static binary"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -24,13 +24,13 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/kriya/archive/refs/tags/1.9.3.tar.gz"
-sha256 = "e1153a2bc68f6795696f63fcd64d018e3b0b964e9d41963d785b869ba2ee8881"
+url = "https://github.com/MacCracken/kriya/archive/refs/tags/1.9.5.tar.gz"
+sha256 = "e245f02c4a6a623efcb9300fb53e2bba7cd68cd59653f61a2cabcd5a168addde"
 patches = []
 
 [depends]
 runtime = []   # static binary
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [build]
 pre_build = ""

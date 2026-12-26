@@ -5,13 +5,13 @@
 # Name: Kimiya (Arabic: alchemy — root of "chemistry")
 # Lib: dist/kimiya.cyr. Consumers take it as a [deps.kimiya] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Released — v2.0.2.
+# Status: Released — v2.1.0.
 
 [package]
 name = "kimiya"
-version = "2.0.2"
+version = "2.1.0"
 description = "Kimiya — Chemistry engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/kimiya/releases/download/2.0.2/kimiya-2.0.2.tar.gz"
-sha256 = "c42c5553fae5c0236b0f831aad3f9f51663972d1777d039adce67d43b409326b"
+url = "https://github.com/MacCracken/kimiya/releases/download/2.1.0/kimiya-2.1.0.tar.gz"
+sha256 = "0f663f671ea4390f80d8d0f7c6405e622fb21c555ee57fe3cc8cc8ac8d00a4c8"
 
 [depends]
 runtime = []

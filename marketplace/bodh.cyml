@@ -4,13 +4,13 @@
 # Name: Bodh (Sanskrit: awareness/understanding)
 # Lib: dist/bodh.cyr. Consumers take it as a [deps.bodh] git dep; it has no program of
 #      its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.0.2.
+# Status: Released — v2.1.0.
 
 [package]
 name = "bodh"
-version = "2.0.2"
+version = "2.1.0"
 description = "Bodh — psychology engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -18,12 +18,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/bodh/releases/download/2.0.2/bodh-2.0.2.tar.gz"
-sha256 = "35373e3a0af1d5edf9265cc4aa596a1f1cb0b8b9ad6d55ac0e2903f42edf4fb5"
+url = "https://github.com/MacCracken/bodh/releases/download/2.1.0/bodh-2.1.0.tar.gz"
+sha256 = "4b6cb2c12ca173092fc6871af1fab0e4acac3a303986da8367ebce3d14baf6b5"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

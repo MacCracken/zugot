@@ -4,13 +4,13 @@
 # Name: Goonj (Hindi/Urdu: echo, resonance)
 # Lib: dist/goonj.cyr. Consumers take it as a [deps.goonj] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.4.3; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.4.3; 2.x is the port)
 #
-# Status: Released — v2.3.2.
+# Status: Released — v2.4.0.
 
 [package]
 name = "goonj"
-version = "2.3.2"
+version = "2.4.0"
 description = "Goonj — Acoustics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/goonj/releases/download/2.3.2/goonj-2.3.2.tar.gz"
-sha256 = "a29adf93852f0466acb6d771a56bba813bafe15656744eedd5f9f23ac54acf78"
+url = "https://github.com/MacCracken/goonj/releases/download/2.4.0/goonj-2.4.0.tar.gz"
+sha256 = "93a395583fbcf8dabae6f2cf5dca1137ef253569f65a5cd5f05bbdab035eb3c5"
 
 [depends]
 runtime = []

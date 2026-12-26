@@ -145,6 +145,7 @@ base/firecracker
 # =========================================================================
 base/cyrius
 base/cyrius-6.7.18
+base/cyrius-6.7.24
 base/kriya
 base/sit
 base/commandress

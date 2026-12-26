@@ -9,45 +9,214 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and
 
 ### Added
 
-- **`base/cyrius-6.7.18`** (`1411e773…`, as the release's checksum file): that toolchain's folder, `/usr/lib/cyrius/versions/6.7.18`, and nothing else, for
-  releases that pin it. `cyrius` reads a project's pin and hands over to the version it names. The 26 recipes whose releases pin 6.7.18 and that run `cyrius`
-  list it under `build`. Built with takumi 1.1.6, with no network and only these two toolchains there, 25 of them build; `base/bazaar` needs a network. ark 1.5.4
-  installs the two packages side by side.
+- **`base/cyrius-6.7.18`** (`1411e773…`), **`base/cyrius-6.7.24`** (`dfb669a9…`) and **`base/cyrius-6.8.0`** (`cc63e1f6…`), as the releases' checksum files: each is that
+  toolchain's folder, `/usr/lib/cyrius/versions/<version>`, and nothing else, for releases that pin it. `cyrius` reads a project's pin and hands over to
+  the version it names. 20 recipes list 6.7.18 under `build`, 4 list 6.7.24 (`ifran`, `kriya`, `abaco`, `hisab`) and `yukti` lists 6.8.0. Only `patra` builds
+  with `cyrius` alone.
 
 ### Changed — marketplace versions
 
+Every SHA256 was computed from the downloaded file, and matches the release's checksum file unless the entry says otherwise.
+
+- `abaco` 2.8.0 → **2.11.0** (`236eb105…`): built with cyrius 6.7.24. More functions in expressions, comparisons, logic, `if`, bit operators and integers in base 16, 8
+  and 2; exact evaluation, with errors that say where. 2.9.1 is an audit's repairs.
+- `aegis` 1.2.2 → **1.2.3** (`f0788459…`): ⚠ the x86_64 file that this recipe installed was aegis's fuzz harness, in every release from 0.5.0 to 1.2.2. From
+  1.2.3 it is aegis itself (which still only starts, reports ready and ends: its run loop is on its roadmap).
+- `aethersafha` 0.18.2 → **0.18.3** (`595b697a…`): a window whose client has gone says so in its title bar.
+- `agnodrm` 1.8.1 → **1.9.0** (`91d67c29…`): lists connectors and render nodes, and a kernel command line with `rd.break` can no longer pass the bootloader
+  check. A consumer needs cyrius 6.7.23.
+- `agnos-kernel` 1.57.19 → **1.58.2** (`221512ca…`), here and in base: threads in user programs, files over 4 MiB on ext2 and ext4, FAT and exFAT files written in
+  place, and a kernel that is tried once and falls back to the old one (`gnoboot` 0.10.0 is the other half). Built and tested in QEMU upstream, not on hardware.
+- `agnosai` 2.6.1 → **2.9.1** (`f8015d0d…`). ⚠ It needs `hoosh` 3.0.1 or later. A crew request that it would misread is refused with a 422 since 2.8.4, where it
+  ran as something else, and a tool no longer gets the server's secrets in its environment. A sandboxed tool whose confinement is refused says so at once; it
+  could wait out its deadline when another thread allocated. majra 2.13.1 no longer frees some lists twice on cyrius 6.7.21 or newer. Looking for hardware no
+  longer wakes a sleeping GPU.
+- `agnoshi` 2.2.0 → **2.2.1** (`45a215cc…`): on AGNOS `cd` moves the kernel's working directory, so a program started later no longer runs in `/`, and agnsh's
+  own files are created 0600. The recipe's sandbox opens `~/.local/state/agnoshi/`, where reports and checkpoints are since 2.0, and no longer `~/.agnoshi/`.
+- `agnostic` 0.4.5 → **0.4.6** (`5a0eb72c…`): eight more tools.
+- `agnostik` 2.0.0 → **2.0.1** (`20537241…`): seven decoder tables survive a caller that hands its heap back; a later decode read zeros or crashed.
+- `agnova` 0.7.3 → **0.7.4** (`541c2157…`): installs compressed base archives of any size, and a file over 4 GiB is no longer cut short on the installed ext2
+  root.
+- `ai-hwaccel` 2.5.6 → **2.6.0** (`39d2f7b6…`): 18 accelerator families. The functions deprecated in 2.5.x are gone.
+- `argonaut` 1.20.0 → **1.21.0** (`17b056f9…`): a record that the disk refuses no longer costs the whole audit log at the next boot. On a minimal board
+  agnos-init runs before the console agnoshi.
+- `ark` 1.5.4 → **1.5.5** (`a51967b9…`): a full disk no longer costs the package database, damaged packages are refused before anything is written, and large
+  packages install several times faster. A marketplace manifest that is not valid JSON now makes `ark list` fail and name the file.
+- `avatara` 2.17.0 → **2.17.1** (`6cc357d0…`): the collections it keeps stay valid after a caller takes its memory back, and a JSON integer outside i64 reads as
+  the nearest f64 instead of refusing the document. The bundles need cyrius 6.7.21.
+- `badal` 1.1.0 → **2.2.0** (`30d3bec7…`): the port from Rust to Cyrius, and two bridges, to ushma and pravash, each a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `bhava` 2.1.0 → **3.1.3** (`c2b19577…`): the port from Rust to Cyrius, in f32 and f64, an audit's repairs, an agent store on patra, and seven bridges. Take one of
+  `bhava.cyr`, `bhava-f64.cyr` and `bhava-dual.cyr`, never two. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `bijli` 2.0.1 → **2.1.0** (`dc722dab…`): the JSON writers print floats as serde_json does, an invalid operation gives the same quiet NaN on every target, and
+  the AI client's deadline covers the name lookup and the TLS handshake. A consumer adds the stdlib leaf `float_text`.
+- `bodh` 2.0.2 → **2.1.0** (`4b6cb2c1…`): `bdh_burnout_risk` and `bdh_asch_conformity` keep digits that a subtraction took. A consumer needs cyrius 6.7.23.
+- `bote` 3.8.15 → **3.9.0** (`38e79974…`): an embedder can set the longest line, chunked request bodies are served, an ambiguous request head is refused, and on
+  agnos the outbound requests keep nothing on the heap. Both bundles need cyrius 6.7.21.
 - `brahmanda` 1.0.0 → **2.1.0** (`213dc51d…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to falak and tara, each a
   bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256 matches the release's
   checksum file. It installs the released bundles and builds nothing, like `kimiya` and `prakash`: regenerating them would clone hisab. So it
   needs no network and no Rust, and leaves the roadmap's list of builds that need one.
-- `cyrius` 6.7.18 → **6.7.24** (`dfb669a9…`), here and in base, and in the CI job that lints `dist/zugot.cyr`, which was still on 6.0.3. The
-  SHA256 matches the release's checksum file, and the layout is the same. **A release builds only with the cyrius that it pins**, so
-  the recipes whose releases pin 6.7.18 need `cyrius-6.7.18` beside it.
+- `cyrius` 6.7.18 → **6.8.2** (`964cba1a…`), here and in base, and in the CI job that lints `dist/zugot.cyr`, which was still on 6.0.3. The release has a compiler
+  for 64-bit RISC-V, `cycc_riscv64`, which the recipe also links into `/usr/bin`. **A release builds only with the cyrius that it pins**, so the recipes whose
+  releases pin an older one need that version's package beside it: see Added.
+- `dravya` 1.2.0 → **2.2.0** (`81450d9f…`): the port from Rust to Cyrius, and a bridge to ushma, a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
 - `falak` 1.0.0 → **2.1.1** (`527c78a3…`): the port from Rust to Cyrius, the repairs of its audit, and two bridges, to tara and impetus, each a bundle
   of its own. 2.1.1 repairs a heap overflow in a reused output buffer. The recipe takes the release's own source tarball
   instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It installs the released
   bundles and builds nothing: a build would work only while `cyrius` here is the version that falak pins, 6.7.24. So it needs no network, and
   leaves the roadmap's list of builds that need one.
+- `garjan` 2.8.0 → **2.9.0** (`00df9a1b…`): running out of memory is an error the caller sees, an impact allocates nothing on the audio thread, and on aarch64
+  fourteen synths move in the last bits (x86_64: none). A consumer needs cyrius 6.7.23 and moves naad, hisab and goonj in the same step.
+- `ghurni` 2.8.0 → **2.8.1** (`d4f210de…`): a one-shot allocates its output once (17,792 bytes for 2,205 samples, from 65,432). Audio on x86_64 is the same to
+  the bit; on aarch64 the last digits move at some sample rates. The repo now carries its LICENSE file.
+- `gnoboot` 0.9.0 → **0.10.1** (`1c2c32c7…`, computed from GitHub's tag archive): tries a new kernel once, and goes back to the old one unless the new one
+  confirms that it came up. Built here, `BOOTX64.EFI` is the same bytes as the released one. 0.10.1 is the same loader in 20,992 bytes instead of 27,648.
+- `goonj` 2.3.2 → **2.4.0** (`93a39558…`): a sound ray that turns comes back down, where it ran on at its turning height for ever, and dry air absorbs.
+- `hisab` 3.5.0 → **3.6.0** (`b51cd5fe…`): built with cyrius 6.7.24.
+- `hisab-mimamsa` 1.0.1 → **2.0.1** (`66696f29…`): the port from Rust to Cyrius. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `hoosh` 2.12.3 → **3.0.2** (`6aab813b…`). ⚠ 3.0 refuses a config with a key it does not know, a web page that the config does not name, and an address that
+  other machines reach unless `[auth]` says who may use it. `hoosh info -c <file>` checks a config without starting, and upstream's
+  `docs/guides/upgrade-to-3.0.md` has every change. The sandbox allows `api.x.ai` now, the tag `whisper` becomes `speech`, and the package holds the notice of
+  the CMU dictionary that the program carries. 3.0.2 asks once, not four times, when a quota is used up, a chat is too long or a key is wrong.
 - `ifran` 2.5.1 → **2.5.2** (`9dbed00f…`), and `ai/ifran` with it (`9ff2b890…`): built with cyrius 6.7.24. A new `ifran.db` is
   readable only by its owner (`0600`, was `0644`), and `dataset validate` also fails a JSONL line that breaks after its
   first pair. Both SHA256s match the release's checksum file.
+- `impetus` 2.0.0 → **2.1.0** (`b4d6c880…`): reads and writes JSON as serde_json does. It takes handles past the signed range, and refuses `1e400` in a
+  field, `-0` in an integer field, raw control characters and bytes that are not UTF-8. A consumer needs cyrius 6.7.23.
+- `itihas` 2.7.0 → **2.7.1** (`2e4d8bf0…`): the history tables survive `alloc_reset()`, where a later query crashed; `hoosh_post` works on AGNOS and Windows.
+- `jantu` 2.0.2 → **2.2.0** (`2985b196…`): every module in f64 too, in the bundles `jantu-f64.cyr` and `jantu-dual.cyr`. Its stand-ins for the language are gone
+  for the stdlib's, and every golden value keeps its bits. A JSON text of up to 2 GiB is read. A consumer needs cyrius 6.7.23.
+- `jivanu` 2.0.3 → **2.1.0** (`0c1d0208…`): a population or species id reads up to 2^64 − 1, and `-0` reads as serde_json reads it. Its own copies of the
+  correctly rounded functions and of the float printer are gone; every computed value is 2.0.3's.
+- `jyotish` 1.0.0 → **2.1.0** (`6f1160cd…`): the port from Rust to Cyrius, and a bridge to falak, a bundle of its own. Its archive no longer holds the absolute
+  symlink that takumi refused. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `kana` 1.1.0 → **2.1.1** (`ff529b35…`): the port from Rust to Cyrius, with a bundle each for threads, for daimon and hoosh, and for the bridge to hisab. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `kavach` 3.14.9 → **3.14.10** (`39bff501…`): TDX quotes of format v5 are verified, a payload started while another thread allocates no longer hangs, and what
+  kavach keeps outlives a caller's allocation scope.
 - `khanij` 1.1.0 → **2.1.0** (`6cf82404…`): the port from Rust to Cyrius, the repairs of its audit, and four bridges, to kimiya, pravash, dravya and
   badal, each a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256 matches the
   release's checksum file. It installs the released bundles and builds nothing, like `kimiya`: regenerating them would clone the libraries that the
   bridges stand on. So it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
-- `raasta` 1.0.0 → **1.1.0** (`c306b73e…`, computed from GitHub's tag archive): its last Rust release. It needs Rust 1.100, and `base/rust`
-  is 1.96.0, so its `cargo build` waits for that as well as for a network. 2.0.0 is the port to Cyrius.
-- `tara` 1.0.0 → **2.1.2** (`3e8af793…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya,
-  each a bundle of its own. 2.1.2 repairs the same heap overflow as falak 2.1.1. The recipe takes the release's own
-  source tarball instead of GitHub's tag archive, and the SHA256 matches the release's checksum file. It installs the
-  released bundles and builds nothing, for falak's reason: tara pins 6.7.21. So it needs no network, and leaves the
-  roadmap's list of builds that need one.
+- `kimiya` 2.0.2 → **2.1.0** (`0f663f67…`): the atomic weights of helium and beryllium are corrected. 2.1.0 has 35 atomic weights with all the digits the CIAAW
+  gives, the Coulomb constant of CODATA 2022 and 35 newer formation rows, so results computed from them move.
+- `libro` 2.11.3 → **2.15.0** (`f888ab9b…`): an RFC 3161 attestation names the hash that it attests, where a genuine response for one hash made an attestation for any
+  other. 2.15.0 is an audit's repairs, some of which change what a caller sees. Chains written by 2.8.12 or later still verify.
+- `mabda` 4.5.3 → **4.5.6** (`67a80b05…`): GPU kernels that compiled and computed wrong values are repaired.
+- `majra` 2.13.0 → **2.13.1** (`31bedf76…`): ⚠ 2.9.0 to 2.13.0 free memory twice when they are built with cyrius 6.7.21 or newer, and nothing reports it. 2.13.1
+  needs 6.7.21.
+- `mela` 1.5.2 → **1.6.0** (`e816a922…`): packs, inspects and installs bundles over 16 MiB, up to a tar of 512 MiB. Text that is not UTF-8 is refused before it
+  is saved.
+- `mneme` 1.3.0 → **1.4.0** (`96e8a8bc…`): names, links, search and tags keep the letters of any script, HTML export escapes tags in a note, and `mneme serve`
+  gives its memory back after each request.
+- `muharrir` 0.23.5 → **0.24.0** (`7d4c35f2…`, computed from GitHub's tag archive): still Rust, and it needs Rust 1.100.
+- `naad` 2.3.5 → **2.3.6** (`8a01f2df…`): the filter and the noise cost about half as much one sample at a time, and the compressor no longer reads memory that
+  a caller took back.
+- `nein` 1.9.3 → **1.9.4** (`c5a9a871…`): no answer changes; 63 of the 64 benchmarks are faster, by 44 % in the median.
+- `nidhi` 2.3.0 → **2.3.1** (`8e26ec25…`): a refused allocation is reported to the caller, where it crashed or went on with half of what was asked for. A
+  consumer needs cyrius 6.7.23, because hisab 3.6.0 does.
+- `nous` 1.7.5 → **1.7.6** (`107523ff…`): an apt cache that cannot be opened is an error instead of "not found", an apt package's description is its text
+  instead of the text's MD5 sum, and `mkdir_str` works on agnos. Its bundle needs cyrius 6.7.20.
+- `patra` 1.17.0 → **1.17.7** (`15f53c16…`): built with cyrius 6.8.2. ⚠ Since 1.17.1 anything after the end of a statement is a syntax error; it used to be dropped, so
+  `DELETE FROM t WEHRE id = 2` emptied the table. Crafted database files can no longer write outside a buffer or take 2 GB of memory.
+- `pavan` 1.1.0 → **2.1.1** (`4b13a96d…`): the port from Rust to Cyrius, and two bridges, to pravash and impetus, each a bundle of its own. The recipe takes the release's own source tarball instead of GitHub's tag archive, and installs the released bundles
+  without building, so it needs no network and no Rust, and leaves the roadmap's list of builds that need one.
+- `prakash` 2.15.2 → **2.16.0** (`40a59d5e…`): three cells of the standard colour tables are corrected. 2.16.0 rounds the wavelength and temperature colours
+  once, from the exact value.
+- `pramana` 2.0.2 → **2.0.3** (`e7fbc848…`): JSON documents with a repeated key or a lone surrogate in a member nobody reads are read now; the median benchmark
+  takes 0.70 of the time.
+- `prani` 2.3.3 → **2.4.0** (`cb1cb5e3…`): a render keeps a third of the memory it did and a stream fill none, with the same samples in about half the time. The
+  JSON decoders are stricter, and a consumer needs cyrius 6.7.23.
+- `pravash` 2.0.1 → **2.1.0** (`11ca0a9c…`): the default shallow-water step keeps the water's volume, a steep bed no longer counts as a breaking wave, and
+  decoding JSON is safe inside a caller's allocation scope. A consumer needs cyrius 6.7.23.
+- `raasta` 1.0.0 → **1.1.0** (`c306b73e…`, computed from GitHub's tag archive): its last Rust release. It needs Rust 1.100, and its
+  `cargo build` waits for a network. 2.0.0 is the port to Cyrius.
+- `ranga` 2.4.0 → **2.5.0** (`8897f2c0…`): GPU compute for NVIDIA cards, not yet run on one, and `gpu_resize` takes bilinear and bicubic.
+- `salai` 0.1.0 → **0.5.0** (`64c9f4e5…`, computed from GitHub's tag archive): the first pinned source; it had none. Upstream makes tags and no release. Still Rust,
+  and it needs Rust 1.100, like `muharrir`.
+- `samay` 1.5.1 → **1.5.2** (`02d7fab5…`): a snapshot with a name in Latin-1 is read again, where the whole scheduler was lost.
+- `sangha` 2.0.2 → **2.0.3** (`092604ba…`): a JSON document that repeats an unknown key reads, as in Rust, and none is refused for its length alone. Every value
+  is 2.0.2's. The bundle needs the stdlib of cyrius 6.7.24.
+- `shabdakosh` 3.2.0 → **3.3.0** (`6be50df6…`): validation of the built-in English dictionary flags no word (3,113 before), script detection finds Vietnamese,
+  IPA and halfwidth kana, and a lookup allocates nothing. The recipe installs the CMU dictionary's notice beside the data.
+- `shakti` 0.7.4 → **0.7.5** (`63e98551…`): ⚠ security: a caller with a file size limit of 0 could run a command that the audit log did not show, and as uid 0
+  the fallback to `su` could accept a password that nobody had checked.
+- `shravan` 2.12.6 → **2.12.7** (`850acad6…`): the codecs' tables survive a caller that hands its heap back; the next call crashed or answered with wrong
+  samples.
+- `sigil` 3.14.4 → **3.16.1** (`0049056d…`). ⚠ Breaking in 3.14.11, 3.15.0, 3.15.1 and 3.16.0: RSA keys under 2,048 bits, a time of 0, an extension given twice and more are
+  refused, and unused functions are gone. The recipe installs the released bundles and builds nothing, because 3.16.1 pins cyrius 6.8.1, which has no package here.
+- `svara` 3.14.0 → **3.15.0** (`a19b18e1…`): a synthesis context can be reset and used again, a sequence can be streamed at any speed to a sink that can stop
+  it, and svara no longer writes over memory its caller took back. A consumer needs cyrius 6.7.23 and moves hisab, naad and goonj in the same step.
+- `t-ron` 2.2.5 → **2.2.6** (`fd015363…`): a host that takes a call's memory back no longer gets wrong verdicts from the next one. ⚠ `tron_policy` accepts
+  policies sent as JSON now: deny it by name for an agent allowed `*` or `tron_*`.
+- `takumi` 1.1.6 → **1.1.7** (`e96250c2…`): ⚠ 1.1.6 wrote `[[x]]` for a line that starts with `[x]` in a build step, so systemd units, desktop files and configs
+  in packages were broken. **Packages from 56 recipes here and 5 in bazaar need a rebuild with 1.1.7.** The release has no checksum file.
+- `tanmatra` 2.1.0 → **2.2.0** (`cdb5ef7c…`): every bridge of the Rust crate is ported, and five accessors no longer read outside their tables.
+- `tara` 1.0.0 → **2.2.0** (`8eec56de…`): the port from Rust to Cyrius, with three bridges, to prakash, ushma and kimiya, each a bundle of its own. 2.1.2
+  repairs the same heap overflow as falak 2.1.1. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256 matches the
+  release's checksum file. It installs the released bundles and builds nothing, for falak's reason: tara pins 6.7.24. So it needs no network, and leaves the
+  roadmap's list of builds that need one. The mean molecular weight follows kimiya 2.1.0's atomic weights (at most 21.2 parts per million), and the optics
+  bridge stays right after an arena is reset. A program with a bridge moves prakash, ushma and kimiya with it.
+- `ushma` 2.0.1 → **2.1.0** (`08868f6d…`): ⚠ built with cyrius 6.7.24, 2.0.1 crashes when a refusal at DEBUG reports a number longer than 64 characters. 2.1.0
+  also refuses `-0` as a count.
 - `vanaspati` 1.0.0 → **2.2.0** (`ce718907…`): the port from Rust to Cyrius, the repairs of its audit, three bridges, to badal, ushma and
   pravash, each a bundle of its own, and five functions that answer differently since 2.2.0, dry mass in `allocate` among them; its migration
   guide says what a caller does. The recipe takes the release's own source tarball instead of GitHub's tag archive, and the SHA256
   matches the release's checksum file. It installs the released bundles and builds nothing, for falak's reason: vanaspati pins 6.7.24. So
   it needs no network and no Rust, and leaves the roadmap's list of builds that need one. The tag `taxonomy` goes, since the library has
   none; `growth` and `ecosystem` are new.
+- `varna` 2.6.0 → **2.7.0** (`5fde17ff…`): which code point belongs to which script comes from Unicode 18's own data, English has 16 vowels instead of 12, and
+  Japanese and Korean are also found by a query for Han.
+- `vidya` 3.0.0 → **3.0.1** (`4066eaba…`): 3.0.0 lacked its whole `build` group, three topics with 33 examples. The server answers 400 to a request without a
+  `Host` header.
+- `yukti` 2.5.0 → **2.5.3** (`bad5cf89…`): built with cyrius 6.8.0, the same bytes as the released program.
+
+### Changed — base versions
+
+- `bannermanor` 1.10.0 → **1.11.0** (`6c6db700…`): on AGNOS a banner in a terminal emulator's window is colored, cut and aligned to that window, and bnrmr runs
+  where /proc is not mounted.
+- `bazaar` 1.0.7 → **1.0.9** (`6e94215e…`): the release beside zugot 1.0.9.
+- `chakshu` 0.12.1 → **0.12.2** (`3cc94b37…`): on aarch64 the process table appears, and in shu-ai the overlay can be left while the gateway is silent.
+  `--explain` gives up after ten minutes without a byte.
+- `commandress` 1.6.0 → **1.8.0** (`1b57ec13…`): a config can be under `~/.config`, and the prompt no longer paints characters that reorder or hide text.
+- `cyim` 1.13.2 → **1.14.0** (`5d925a4c…`): a signal from outside gives the terminal back, a save keeps a file's extended attributes, and `--regex=bre` is
+  GNU's. A regex search that gives up exits 2 and writes nothing.
+- `hapi` 1.7.1 → **1.7.2** (`0a1bef73…`): `adopt` and `fmt` work on AGNOS, and a change that was made but reported as failed is no longer undone, which could
+  lose the last copy of a file.
+- `iam` 1.2.1 → **1.3.0** (`edf2b7bb…`): a second AMD GPU that sleeps is no longer switched on by every run. The program is 169,568 bytes, from 611,456.
+- `kii` 2.7.0 → **2.8.0** (`19990177…`): progressive JPEGs render, reduced colour in a JPEG matches libjpeg-turbo's (so most colour JPEGs draw other pixels),
+  and reading a file takes half the memory.
+- `kriya` 1.9.3 → **1.9.5** (`e245f02c…`, computed from GitHub's tag archive): `rm`, `find -delete` and `mv` know a protected directory by any path to it, `date` has
+  its output formats, and an option value that is a word is matched whole. Built here with cyrius 6.7.24, it is the same bytes as the released program.
+- `owl` 1.6.1 → **1.6.2** (`b5532008…`): `--diff` says why it cannot compare a file, where it printed nothing or marked every line, and a small repository no
+  longer costs 4.3 GB to view.
+- `rust` 1.96.0 → **1.100.1** (`0478d9d8…`, matches upstream's checksum file, and the archive's signature is good): `salai`, `muharrir` and `raasta` need Rust 1.100.
+  The build options are rewritten: the old ones could not have built 1.96 either, because `changelog-seen` left Rust in 2024 and 1.100.1 refuses an option it
+  does not know. `pkgconf` and `llvm` join the build dependencies and `zstd` the runtime ones, because the compiler links it. The license is `MIT OR Apache-2.0`, and the installer's
+  own records, which name the build directory, no longer go into the package.
+- `sit` 1.13.4 → **1.13.5** (`9c1fbbb8…`): faster reads and writes, and signing that does not branch on secrets.
+- `agnos-kernel` and `cyrius`: as in marketplace, above.
+
+### Changed — third-party recipes
+
+- `helix` (desktops, still 25.07.1) builds from upstream's own source archive (`2d0cf264…`), which holds all 245 tree-sitter grammars. From GitHub's tag archive a build
+  downloads each one, and one of their repos is gone, so it could not finish. The program now also knows that its runtime files are in `/usr/lib/helix/runtime`: without
+  that it started without themes, queries and grammars. The grammars' sources no longer go into the package, and `gcc` joins the runtime dependencies for the C++ library.
+
+### Checked
+
+Every recipe above, and every other one that lists a cyrius toolchain, was built with takumi 1.1.6, with no network and with only the toolchains that it lists: 56
+packages, each installed into a scratch root with ark 1.5.4, file for file what was built. Not built: `ai/ifran`, `base/bazaar`, `muharrir`, `raasta` and `salai`, which need
+a network. `kiran` stays at 1.0.0: 1.1.0 is a tag whose release did not finish.
+
+takumi cannot build `rust` (size, and a download) or `helix` (crates from the network), so their recipes' steps ran outside it, `rust` against a prebuilt LLVM 22.1.8, the version that `llvm` here has. The installed
+Rust built, tested and linted a small program. With it `helix` and its 245 grammars built, and the installed `hx` finds them. `cbindgen`, `greetd`, `tuigreet`, `yazi`, `muharrir`, `raasta` and `salai` pass
+`cargo check` with upstream's build of Rust 1.100.1.
 
 ## [1.0.9] - 2026-12-10 — pinned first-party sources
 

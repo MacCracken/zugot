@@ -11,7 +11,7 @@
 
 [package]
 name = "cyim"
-version = "1.13.2"
+version = "1.14.0"
 description = "Cyim — sovereign Cyrius-native modal text editor (vi/vim replacement)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -19,8 +19,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/cyim/releases/download/1.13.2/cyim-1.13.2-x86_64-linux.tar.gz"
-sha256 = "a0c6ae797bbff9a97e45d8c4334500bc257588d5c59764b62cebafa065579fd4"
+url = "https://github.com/MacCracken/cyim/releases/download/1.14.0/cyim-1.14.0-x86_64-linux.tar.gz"
+sha256 = "5d925a4cdb7bc96c3b766ff87d23a67c685fbbd14da8fc1d8ed38b85e836f5e8"
 patches = []
 
 [depends]

@@ -5,13 +5,13 @@
 # Name: Ghurni (Bengali: whirl/rotation)
 # Lib: dist/ghurni.cyr. Consumers take it as a [deps.ghurni] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.0.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.0.0; 2.x is the port)
 #
-# Status: Released — v2.8.0.
+# Status: Released — v2.8.1.
 
 [package]
 name = "ghurni"
-version = "2.8.0"
+version = "2.8.1"
 description = "Ghurni — mechanical sound engine"
 license = "GPL-3.0-only"
 groups = ["library", "media", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/ghurni/releases/download/2.8.0/ghurni-2.8.0.tar.gz"
-sha256 = "c97da523e3e8ddd060bdaa7780c2cbfadae5209994ffcdc08c7f4af113fbb0af"
+url = "https://github.com/MacCracken/ghurni/releases/download/2.8.1/ghurni-2.8.1.tar.gz"
+sha256 = "d4f210de8e810dbca03e52db073dc3a30a0780583f78f3766dae69902ec355bb"
 
 [depends]
 runtime = []

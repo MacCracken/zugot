@@ -8,11 +8,11 @@
 #      127.0.0.1:8390)
 # Lang: Cyrius (was a Rust crate through 0.92.x; 2.x is the Cyrius rewrite)
 #
-# Status: Released — v3.8.15.
+# Status: Released — v3.9.0.
 
 [package]
 name = "bote"
-version = "3.8.15"
+version = "3.9.0"
 description = "Bote — MCP core service (JSON-RPC 2.0, tool registry, host, dispatch, transport)"
 license = "GPL-3.0-only"
 groups = ["library", "mcp", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/bote/releases/download/3.8.15/bote-3.8.15-x86_64-linux"
-sha256 = "1bdc83c6d3646865a5ceb70209af30f02bb7dd744f61eeb127c960e01248f63c"
+url = "https://github.com/MacCracken/bote/releases/download/3.9.0/bote-3.9.0-x86_64-linux"
+sha256 = "38e799744afe2a97f6f8a274ed92f3c092664b6210c369d87b014ec565d6d257"
 
 [depends]
 runtime = []   # static binary

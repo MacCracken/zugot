@@ -27,7 +27,7 @@
 name = "bazaar"
 # Versioned in lockstep with zugot — each bazaar release is validated against
 # a specific zugot tag, so they track version numbers together.
-version = "1.0.7"
+version = "1.0.9"
 description = "Bazaar — community recipe overlay for AGNOS (validator + ark integration)"
 license = "GPL-3.0-only"
 groups = ["base", "package-management", "cyrius"]
@@ -35,8 +35,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/bazaar/releases/download/1.0.7/bazaar-1.0.7-src.tar.gz"
-sha256 = "9d14778c80920f8a06d981fb090714ab975cf69bd66af63869c062f3969dc7fa"
+url = "https://github.com/MacCracken/bazaar/releases/download/1.0.9/bazaar-1.0.9-src.tar.gz"
+sha256 = "6e94215ee7e223a1e6e98295d8df6e9863101440cf83ca49d0bc2b45f4bce1cd"
 patches = []
 
 [depends]

@@ -3,17 +3,18 @@
 # the ESP at \EFI\BOOT\BOOTX64.EFI. Loads the AGNOS kernel from the ESP at
 # /boot/agnos, builds a sovereign boot-info structure, and hands off — no GRUB,
 # no multiboot, no chainloader. Written in Cyrius, zero external deps; emits the
-# UEFI-application target via CYRIUS_TARGET_EFI=1.
+# UEFI-application target via CYRIUS_TARGET_EFI=1. A new kernel is tried once, and the
+# old one comes back unless the new one confirms that it came up (agnos 1.57.20 or later).
 #
 # Name: gnoboot (agnos + boot). Bin: BOOTX64.EFI.
 # Consumed by agnova's bootloader phase (gnoboot is the default) — staged to the
 # ESP from /usr/lib/gnoboot/BOOTX64.EFI. See agnosticos/scripts/install-media.sh.
 #
-# Status: Pre-1.0 — v0.9.0.
+# Status: Pre-1.0 — v0.10.1.
 
 [package]
 name = "gnoboot"
-version = "0.9.0"
+version = "0.10.1"
 description = "gnoboot — sovereign UEFI bootloader for AGNOS (BOOTX64.EFI, replaces GRUB)"
 license = "GPL-3.0-only"
 groups = ["system", "boot", "cyrius"]
@@ -22,12 +23,12 @@ arch = "x86_64"
 
 [source]
 # The release attaches only the EFI file, so this is the tag archive GitHub generates.
-url = "https://github.com/MacCracken/gnoboot/archive/refs/tags/0.9.0.tar.gz"
-sha256 = "749f8f76e472381eda31820d8d3026a1308167a2e30c18cedbc22e7a899f4e34"
+url = "https://github.com/MacCracken/gnoboot/archive/refs/tags/0.10.1.tar.gz"
+sha256 = "1c2c32c78d98b2933ef3163b98744a88c793544c9c98caa63704d48c2d0c0b67"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "system"

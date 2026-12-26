@@ -4,14 +4,14 @@
 # Name: Libro (Italian/Spanish: book/record)
 # Lib: dist/libro.cyr. Consumers take it as a [deps.libro] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.92.x; 1.0 is the
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 0.92.x; 1.0 is the
 #       Cyrius rewrite)
 #
-# Status: Released — v2.11.3.
+# Status: Released — v2.15.0.
 
 [package]
 name = "libro"
-version = "2.11.3"
+version = "2.15.0"
 description = "Libro — cryptographic audit chain (SHA-256 hash-linked event log)"
 license = "GPL-3.0-only"
 groups = ["library", "security", "audit", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/libro/releases/download/2.11.3/libro-2.11.3-src.tar.gz"
-sha256 = "b0b38c99eec0adb36bc59e336ed1d1fa69cf9e0222182479dd71131b8496c11a"
+url = "https://github.com/MacCracken/libro/releases/download/2.15.0/libro-2.15.0-src.tar.gz"
+sha256 = "f888ab9b6254bab7b81701ac5892cb6450b93cf03ec5c6e4e4c1c45c5ec5b3df"
 
 [depends]
 runtime = []

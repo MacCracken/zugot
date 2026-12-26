@@ -25,7 +25,7 @@ sha256 = "9ff2b890be761d9e0030f773bf1e7eee0e2b3a8d29ac6beaa0b188c15a81e3a2"
 
 [depends]
 runtime = []
-build = ["cyrius"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [build]
 pre_build = ""

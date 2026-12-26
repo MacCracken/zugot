@@ -5,14 +5,14 @@
 # Name: Nous (Greek: νοῦς — mind, intellect)
 # Lib: dist/nous.cyr. Consumers take it as a [deps.nous] git dep; it has no program of
 #      its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate at 0.1.x; 0.3 is the Cyrius
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate at 0.1.x; 0.3 is the Cyrius
 #       rewrite)
 #
-# Status: Released — v1.7.5.
+# Status: Released — v1.7.6.
 
 [package]
 name = "nous"
-version = "1.7.5"
+version = "1.7.6"
 description = "Nous — package resolver for AGNOS (system, marketplace, Flutter)"
 license = "GPL-3.0-only"
 groups = ["library", "package-management", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/nous/releases/download/1.7.5/nous-1.7.5-src.tar.gz"
-sha256 = "41a7e8be9ef1b5d650c5bddd90eb1e92eba6e464296ca3078881c86029c4cef9"
+url = "https://github.com/MacCracken/nous/releases/download/1.7.6/nous-1.7.6-src.tar.gz"
+sha256 = "107523ff1280e8a887c733fc1d85b1a06029605b9c566447413cd1d6499e5c37"
 
 [depends]
 runtime = []

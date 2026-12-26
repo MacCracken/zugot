@@ -4,13 +4,13 @@
 # Name: Prani (Sanskrit: living being)
 # Lib: dist/prani.cyr. Consumers take it as a [deps.prani] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.3.3.
+# Status: Released — v2.4.0.
 
 [package]
 name = "prani"
-version = "2.3.3"
+version = "2.4.0"
 description = "Prani — creature vocal synthesis"
 license = "GPL-3.0-only"
 groups = ["library", "media", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/prani/releases/download/2.3.3/prani-2.3.3.tar.gz"
-sha256 = "3d7f7c3e84fc5e1bfef4e602606c15d65aedd48caa0ae4f135f98bbf664e5b23"
+url = "https://github.com/MacCracken/prani/releases/download/2.4.0/prani-2.4.0.tar.gz"
+sha256 = "cb1cb5e3194f213fefd735b3c007cd0de6568e94fb78f1d8bd11d2109c9ada42"
 
 [depends]
 runtime = []

@@ -5,14 +5,14 @@
 # Name: Nein (German: no — as in "access denied")
 # Lib: dist/nein.cyr, and the profile bundle dist/nein-mcp.cyr. Consumers take it as a
 #      [deps.nein] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.90.x; 1.x is the
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 0.90.x; 1.x is the
 #       Cyrius rewrite)
 #
-# Status: Released — v1.9.3.
+# Status: Released — v1.9.4.
 
 [package]
 name = "nein"
-version = "1.9.3"
+version = "1.9.4"
 description = "Nein — programmatic nftables firewall (policy, NAT, port mapping, MCP, inspection)"
 license = "GPL-3.0-only"
 groups = ["library", "networking", "security", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/nein/releases/download/1.9.3/nein-1.9.3-src.tar.gz"
-sha256 = "a91fe6edf4181e3f9128dd13e692e968ee8a24cfd2e6c6265756781511b1fb68"
+url = "https://github.com/MacCracken/nein/releases/download/1.9.4/nein-1.9.4-src.tar.gz"
+sha256 = "c5a9a87144e13e890e355105d7dd617a39e2f8157714355b13c0fa11a197e2ae"
 
 [depends]
 # It runs /usr/sbin/nft to apply a ruleset.

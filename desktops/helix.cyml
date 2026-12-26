@@ -7,21 +7,29 @@ groups = ["desktops"]
 release = 1
 arch = "x86_64"
 
+# Upstream's own source archive, with the 245 tree-sitter grammars in it. GitHub's tag archive has none, so a build
+# downloads each from its repo, and gotmpl's is gone. `cargo build` still fetches crates, which needs a network.
 [source]
-url = "https://github.com/helix-editor/helix/archive/refs/tags/25.07.1.tar.gz"
-sha256 = "27c8bc3eba46bc7bab1e3629c6b28ff94882eeff17366b3ea69cd8ceffba7541"
+url = "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-source.tar.xz"
+sha256 = "2d0cf264ac77f8c25386a636e2b3a09a23dec555568cc9a5b2927f84322f544e"
 patches = []
 
 [depends]
-runtime = ["glibc"]
+runtime = ["glibc", "gcc"]
 build = ["rust", "gcc"]
 optional = []
 
 [build]
 pre_build = ""
 configure = ""
-make = "cargo build --release --locked"
-check = "cargo test --release || true"
+make = '''
+export HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1 HELIX_DEFAULT_RUNTIME=/usr/lib/helix/runtime
+cargo build --release --locked || exit 1
+# The grammars are built where helix looks first: `runtime`, beside this directory.
+CARGO_MANIFEST_DIR=$PWD/helix-term ./target/release/hx --grammar build || exit 1
+rm -rf runtime/grammars/sources
+'''
+check = "HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1 cargo test --release || true"
 install = '''
 mkdir -p $PKG/usr/bin
 cp target/release/hx $PKG/usr/bin/hx

@@ -9,15 +9,15 @@
 # Lib: stdlib in /usr/lib/cyrius/lib
 #
 # A release builds only with the cyrius that it pins. A recipe that builds one with an older pin
-# lists that version's package too: base/cyrius-6.7.18.cyml.
+# lists that version's package too: base/cyrius-6.7.18.cyml, -6.7.24 and -6.8.0.
 #
 # base/cyrius.cyml installs the same files; keep the two install steps equal.
 #
-# Status: Released — v6.7.24. Self-hosting, multi-target, production.
+# Status: Released — v6.8.2. Self-hosting, multi-target, production.
 
 [package]
 name = "cyrius"
-version = "6.7.24"
+version = "6.8.2"
 description = "Cyrius — sovereign self-hosting systems language and compiler toolchain"
 license = "GPL-3.0-only"
 groups = ["tool", "compiler", "language"]
@@ -25,8 +25,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/cyrius/releases/download/6.7.24/cyrius-6.7.24-x86_64-linux.tar.gz"
-sha256 = "dfb669a976a457985510dcd90999e541449c625b1624e2351205d9541757be38"
+url = "https://github.com/MacCracken/cyrius/releases/download/6.8.2/cyrius-6.8.2-x86_64-linux.tar.gz"
+sha256 = "964cba1a769552077eeda875d9c03b7b638568ee8f99032c48e135ffb85e6905"
 
 [depends]
 runtime = []   # static binaries
@@ -63,7 +63,7 @@ ln -s versions/$V/bin $H/bin
 ln -s versions/$V/lib $H/lib
 echo $V > $H/current
 
-for t in cycc cycc_aarch64 cycc_win cybs cyaudit cyrdoc cyrfmt cyrius-init \
+for t in cycc cycc_aarch64 cycc_riscv64 cycc_win cybs cyaudit cyrdoc cyrfmt cyrius-init \
          cyrius-lsp cyriusly cyrld cyrlint cyrsign; do
     ln -s ../lib/cyrius/bin/$t $PKG/usr/bin/$t
 done

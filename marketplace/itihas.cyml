@@ -5,14 +5,14 @@
 # Name: Itihas (Sanskrit: history/thus it was)
 # Lib: dist/itihas.cyr. Consumers take it as a [deps.itihas] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.5.0; 2.x is the
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.5.0; 2.x is the
 #       Cyrius rewrite)
 #
-# Status: Released — v2.7.0.
+# Status: Released — v2.7.1.
 
 [package]
 name = "itihas"
-version = "2.7.0"
+version = "2.7.1"
 description = "Itihas — world history engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -20,12 +20,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/itihas/releases/download/2.7.0/itihas-2.7.0-src.tar.gz"
-sha256 = "f125d2682154e2cff9386a4d252f46f03b7d0e973ba903454091eea9d74a0ed0"
+url = "https://github.com/MacCracken/itihas/releases/download/2.7.1/itihas-2.7.1-src.tar.gz"
+sha256 = "2e4d8bf0e9b2dfe0d879209051cc1f13cbc63818cc6efa3dc447e9fe9a0c134b"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

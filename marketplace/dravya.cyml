@@ -1,33 +1,36 @@
 # Dravya — Material science engine for AGNOS
-# Crystal structures, material properties, phase diagrams.
+# Materials, stress and strain, elasticity, yield, beams, fracture, fatigue, plasticity
+# and composites.
 #
 # Name: Dravya (Sanskrit: substance/matter)
-# Lib: dravya = "1.2.0" in Cargo.toml
+# Lib: dist/dravya.cyr, and a bundle for its bridge: dist/dravya-thermal.cyr (on ushma).
+#      Consumers take them as a [deps.dravya] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.2.1; 2.x is the port)
 #
-# Status: Released — v1.2.0.
+# Status: Released — v2.2.0.
 
 [package]
 name = "dravya"
-version = "1.2.0"
+version = "2.2.0"
 description = "Dravya — material science engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/dravya/archive/refs/tags/1.2.0.tar.gz"
-sha256 = "2a2423a481a35ef2621326d31a5bcce841ca97ce0fabf6990b9dc2c8382618d8"
+url = "https://github.com/MacCracken/dravya/releases/download/2.2.0/dravya-2.2.0.tar.gz"
+sha256 = "81450d9fa67acdaac6f57d644501b18eb283c4b1a39734ab4134b9f544381fa8"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["materials", "crystal", "phase-diagram", "science", "rust"]
+tags = ["materials", "elasticity", "fatigue", "composites", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the git
+# dep in cyrius.cyml (ushma), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/dravya
+mkdir -p $PKG/usr/lib/dravya/dist
+install -m644 dist/* $PKG/usr/lib/dravya/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/dravya/
 cp -r src $PKG/usr/lib/dravya/
-cp Cargo.toml $PKG/usr/lib/dravya/
-cp VERSION $PKG/usr/lib/dravya/
 '''
 
 [security]

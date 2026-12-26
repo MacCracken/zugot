@@ -13,7 +13,7 @@
 
 [package]
 name = "owl"
-version = "1.6.1"
+version = "1.6.2"
 description = "Owl — observant file viewer (cat replacement, syntax highlighting, pager-aware)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -21,8 +21,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/owl/releases/download/1.6.1/owl-1.6.1-x86_64-linux.tar.gz"
-sha256 = "0528cfc8256a56625d63686adad0deb2c71b7c0ff5f34195cfbdeb713e667a4b"
+url = "https://github.com/MacCracken/owl/releases/download/1.6.2/owl-1.6.2-x86_64-linux.tar.gz"
+sha256 = "b5532008b06282ea71b75156f7dc2649fd85677b4e3b60897a714bd66a39f352"
 patches = []
 
 [depends]

@@ -6,13 +6,13 @@
 # Lib: dist/prakash.cyr, and the profile bundles dist/prakash-ai.cyr,
 #      dist/prakash-fft.cyr. Consumers take it as a [deps.prakash] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Released — v2.15.2.
+# Status: Released — v2.16.0.
 
 [package]
 name = "prakash"
-version = "2.15.2"
+version = "2.16.0"
 description = "Prakash — Optics and light simulation"
 license = "GPL-3.0-only"
 groups = ["library", "physics", "optics", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/prakash/releases/download/2.15.2/prakash-2.15.2-src.tar.gz"
-sha256 = "e5894e05480fbc4b6a3438431840a0af7fa7f801e456b562f671e34586601555"
+url = "https://github.com/MacCracken/prakash/releases/download/2.16.0/prakash-2.16.0-src.tar.gz"
+sha256 = "40a59d5e8c6cf2163c0658b9e93202e69d7a987e57012798421edf6271f4b4f5"
 
 [depends]
 runtime = []

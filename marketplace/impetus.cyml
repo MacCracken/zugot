@@ -5,13 +5,13 @@
 # Name: Impetus (Latin: driving force)
 # Lib: dist/impetus.cyr, and the profile bundle dist/impetus-3d.cyr. Consumers take it
 #      as a [deps.impetus] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.4.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.4.0; 2.x is the port)
 #
-# Status: Released — v2.0.0.
+# Status: Released — v2.1.0.
 
 [package]
 name = "impetus"
-version = "2.0.0"
+version = "2.1.0"
 description = "Impetus — Physics engine"
 license = "GPL-3.0-only"
 groups = ["library", "simulation", "physics", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/impetus/releases/download/2.0.0/impetus-2.0.0.tar.gz"
-sha256 = "6c7df766cc891feff5504a35d97becd45dc79c7196f489262a37c2eb20a700b4"
+url = "https://github.com/MacCracken/impetus/releases/download/2.1.0/impetus-2.1.0.tar.gz"
+sha256 = "b4d6c880a7afe6c9bd1a8208d35720a2dcd62f1b5c06029df4b1590ba512f586"
 
 [depends]
 runtime = []

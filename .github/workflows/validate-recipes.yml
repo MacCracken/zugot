@@ -9,7 +9,7 @@ env:
   # Pin to the Cyrius release base/cyrius.cyml ships, so the generated
   # dist/zugot.cyr index is validated against the toolchain AGNOS targets.
   # Bump in lockstep with base/cyrius.cyml.
-  CYRIUS_VERSION: "6.7.24"
+  CYRIUS_VERSION: "6.8.2"
 
 jobs:
   validate:

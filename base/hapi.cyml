@@ -11,7 +11,7 @@
 
 [package]
 name = "hapi"
-version = "1.7.1"
+version = "1.7.2"
 description = "Hapi — dotfile and symlink farm manager (GNU stow equivalent)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -19,8 +19,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/hapi/releases/download/1.7.1/hapi-1.7.1-x86_64-linux.tar.gz"
-sha256 = "f7d2d064dab9eec6746f54beac112995e2e8ef91903f7ede026dab82e7ec7575"
+url = "https://github.com/MacCracken/hapi/releases/download/1.7.2/hapi-1.7.2-x86_64-linux.tar.gz"
+sha256 = "0a1bef736bec26b85c3d2471e7172901fea7fca8f66eb8c341037c0c72619c21"
 patches = []
 
 [depends]

@@ -1,49 +1,52 @@
 # Rust — Systems programming language
-# Required to compile the entire AGNOS userland (daimon, hoosh, agnoshi, etc.).
+# Compiles the third-party Rust programs (cbindgen, librsvg, helix, yazi, Firefox) and the AGNOS crates that are still Rust.
+#
+# ⚠ takumi cannot build this yet: the source unpacks to 3,865 MiB, over its 2,000 MiB limit, and x.py downloads the
+# Rust 1.99.0 that it starts from, where takumi gives build steps no network.
 #
 # BLFS
 
 [package]
 name = "rust"
-version = "1.96.0"
+version = "1.100.1"
 description = "Rust — systems programming language"
-license = "MIT"
+license = "MIT OR Apache-2.0"
 groups = ["base", "build", "tier0"]
 release = 1
 arch = "x86_64"
 
 [source]
-url = "https://static.rust-lang.org/dist/rustc-1.96.0-src.tar.xz"
-sha256 = "b99ce16cdf0ecfc761b585ac84d131b46733465a02f8ecd0ff2de9713c62ee09"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.xz"
+sha256 = "0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad"
 patches = []
 
 [depends]
-runtime = ["glibc", "gcc", "openssl", "zlib", "curl"]
-build = ["gcc", "make", "cmake", "ninja", "python", "curl"]
+runtime = ["glibc", "gcc", "openssl", "zlib", "zstd", "curl"]
+build = ["gcc", "make", "cmake", "ninja", "python", "curl", "pkgconf", "llvm"]
 
 [build]
 pre_build = '''
-# Create config.toml for the Rust build system (x.py)
-cat > config.toml << "RUSTCONF"
+# Create bootstrap.toml for the Rust build system (x.py). An option that x.py does not know stops the build.
+cat > bootstrap.toml << "RUSTCONF"
 # AGNOS Rust build configuration
-changelog-seen = 2
+change-id = "ignore"
 
 [llvm]
 targets = "X86"
 link-shared = false
 
 [build]
+description = "AGNOS Rust 1.100.1"
 docs = false
 extended = true
 tools = ["cargo", "clippy", "rustfmt", "rust-analyzer"]
 
 [install]
 prefix = "/usr"
-docdir = "share/doc/rust-1.96.0"
+docdir = "share/doc/rust-1.100.1"
 
 [rust]
 channel = "stable"
-description = "AGNOS Rust 1.96.0"
 rpath = false
 
 [target.x86_64-unknown-linux-gnu]
@@ -54,7 +57,9 @@ configure = ""
 make = "python3 x.py build -j$(nproc)"
 check = ""
 install = '''
-DESTDIR=$PKG python3 x.py install
+DESTDIR=$PKG python3 x.py install || exit 1
+# The installer's own records name the build directory, and ark keeps the file list.
+cd $PKG/usr/lib/rustlib && rm -f components install.log manifest-* rust-installer-version uninstall.sh
 '''
 post_install = ""
 

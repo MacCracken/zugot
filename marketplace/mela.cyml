@@ -5,14 +5,14 @@
 # Name: Mela (Hindi: मेला — fair, gathering)
 # Lib: dist/mela.cyr. Consumers take it as a [deps.mela] git dep; it has no program of
 #      its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was Rust at 0.1.0; the Cyrius port retired the
+# Lang: Cyrius (toolchain pin 6.7.24; was Rust at 0.1.0; the Cyrius port retired the
 #       Rust original at 1.1.6)
 #
-# Status: Released — v1.5.2.
+# Status: Released — v1.6.0.
 
 [package]
 name = "mela"
-version = "1.5.2"
+version = "1.6.0"
 description = "Mela — app marketplace for AGNOS"
 license = "GPL-3.0-only"
 groups = ["library", "marketplace", "cyrius"]
@@ -21,8 +21,8 @@ arch = "any"
 
 [source]
 # The release attaches no source tarball, so this is the tag archive GitHub generates.
-url = "https://github.com/MacCracken/mela/archive/refs/tags/1.5.2.tar.gz"
-sha256 = "08d91321da5659116c349bc6cf28c03cc41e6574e6986d1bbc753cafa50107ba"
+url = "https://github.com/MacCracken/mela/archive/refs/tags/1.6.0.tar.gz"
+sha256 = "e816a9225a80f72edf989f89834362f4be139eb6edbf43c404b57d5544b5c0de"
 
 [depends]
 runtime = []

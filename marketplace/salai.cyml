@@ -4,11 +4,12 @@
 # Name: Salai (from Gian Giacomo Caprotti da Oreno "Salaì" — Leonardo da Vinci's apprentice/assistant)
 # Bin: salai
 #
-# Status: Released — v0.1.0.
+# Status: Tagged — v0.5.0.
+# Needs Rust 1.100 or later.
 
 [package]
 name = "salai"
-version = "0.1.0"
+version = "0.5.0"
 description = "Salai — Game editor for kiran"
 license = "GPL-3.0-only"
 groups = ["application", "game-editor", "rust"]
@@ -16,9 +17,9 @@ release = 1
 arch = "x86_64"
 
 [source]
-github_release = "MacCracken/salai"
-release_asset = "salai-*-linux-amd64.tar.gz"
-sha256 = ""  # TODO: populate from release tarball
+# Upstream makes no release, only the tag, so this is the tag archive GitHub generates.
+url = "https://github.com/MacCracken/salai/archive/refs/tags/0.5.0.tar.gz"
+sha256 = "64c9f4e58e37c8eaf2471164345256c1df545342b425deca657a62ac57b2e2f2"
 
 [depends]
 runtime = ["glibc"]

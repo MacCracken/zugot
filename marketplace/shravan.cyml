@@ -4,14 +4,14 @@
 # Name: Shravan (Sanskrit: श्रवण — hearing, listening)
 # Lib: dist/shravan.cyr. Consumers take it as a [deps.shravan] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.x; 2.x is the Cyrius
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.x; 2.x is the Cyrius
 #       rewrite)
 #
-# Status: Released — v2.12.6.
+# Status: Released — v2.12.7.
 
 [package]
 name = "shravan"
-version = "2.12.6"
+version = "2.12.7"
 description = "Shravan — audio codecs"
 license = "GPL-3.0-only"
 groups = ["library", "media", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/shravan/releases/download/2.12.6/shravan-2.12.6.tar.gz"
-sha256 = "691e1c289719748c5b378f0fd4d1253ce7b5eb82a9b503093784b93ce931cf81"
+url = "https://github.com/MacCracken/shravan/releases/download/2.12.7/shravan-2.12.7.tar.gz"
+sha256 = "850acad6d787edb784041906e62c3640da748538d26334efc186982731e68719"
 
 [depends]
 runtime = []

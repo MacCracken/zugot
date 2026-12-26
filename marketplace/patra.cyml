@@ -5,13 +5,13 @@
 # Name: Patra (Sanskrit: पत्र — leaf, page, record, vessel)
 # Lib: dist/patra.cyr. Consumers take it as a [deps.patra] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18)
+# Lang: Cyrius (toolchain pin 6.8.2)
 #
-# Status: Released — v1.17.0.
+# Status: Released — v1.17.7.
 
 [package]
 name = "patra"
-version = "1.17.0"
+version = "1.17.7"
 description = "Patra — structured storage and SQL queries for Cyrius. The sovereign database."
 license = "GPL-3.0-only"
 groups = ["library", "database", "storage", "cyrius"]
@@ -19,12 +19,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/patra/releases/download/1.17.0/patra-1.17.0-src.tar.gz"
-sha256 = "42233334e7975f6708edc1956d8dd20418c74ef6ef49eb36b176de7d76818811"
+url = "https://github.com/MacCracken/patra/releases/download/1.17.7/patra-1.17.7-src.tar.gz"
+sha256 = "15f53c16b7f55c8da3c154bb167162b21602751ef9b91fb1123811fd6d639366"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius"]
 
 [marketplace]
 category = "library"

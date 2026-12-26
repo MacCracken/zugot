@@ -6,13 +6,13 @@
 # Bin: shakti
 # Lang: Cyrius (was Rust through 0.1.x; 0.2.x is the Cyrius rewrite)
 #
-# Status: Released — v0.7.4 (2026-12-10, security release). Every earlier version
-# lets any user choose the policy file with `-p`, and so run commands as root:
-# never move this recipe below 0.7.4.
+# Status: Released — v0.7.5. Every version before 0.7.4 (2026-12-10) lets any
+# user choose the policy file with `-p`, and so run commands as root: never move
+# this recipe below 0.7.4.
 
 [package]
 name = "shakti"
-version = "0.7.4"
+version = "0.7.5"
 description = "Shakti — AGNOS privilege escalation tool (PAM authentication, TOML policy, audit logging)"
 license = "GPL-3.0-only"
 groups = ["system", "security", "cyrius"]
@@ -23,8 +23,8 @@ arch = "x86_64"
 # A pinned URL, not `github_release`: upstream flags every release from 0.3 on as a
 # pre-release, so GitHub's "latest release" (what takumi resolves `github_release`
 # through) is still 0.2.2.
-url = "https://github.com/MacCracken/shakti/releases/download/0.7.4/shakti-0.7.4-x86_64-linux"
-sha256 = "9fe1f8e3ef7b06c7b693698ab8192f720e103c9fe7729f7ff37aae2c9799f9e3"
+url = "https://github.com/MacCracken/shakti/releases/download/0.7.5/shakti-0.7.5-x86_64-linux"
+sha256 = "63e98551a97e91bd6f061586f300f363e9ecf0c48ac93a254c5af454eb11566a"
 
 [depends]
 # The binary is static. linux-pam is for its unix_chkpwd helper, which checks passwords.

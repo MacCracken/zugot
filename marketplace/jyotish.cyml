@@ -1,33 +1,35 @@
 # Jyotish — Astronomical computation engine for AGNOS
-# Ephemeris, star charts, celestial mechanics.
+# Planetary and lunar positions, calendars, celestial events, houses and aspects.
 #
 # Name: Jyotish (Sanskrit: light science/astronomy)
-# Lib: jyotish = "1.0.0" in Cargo.toml
+# Lib: dist/jyotish.cyr, and a bundle for its bridge: dist/jyotish-orbital.cyr (on falak).
+#      Consumers take them as a [deps.jyotish] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v1.0.0.
+# Status: Released — v2.1.0.
 
 [package]
 name = "jyotish"
-version = "1.0.0"
+version = "2.1.0"
 description = "Jyotish — astronomical computation engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/jyotish/archive/refs/tags/1.0.0.tar.gz"
-sha256 = "2d8085e8e43a8dc81057b5255460eaa2781bfe82cff979811347cf8fc69c9eef"
+url = "https://github.com/MacCracken/jyotish/releases/download/2.1.0/jyotish-2.1.0.tar.gz"
+sha256 = "6f1160cd09f5a36cfc3b7c200aa8c47b424d33227926df7ae103f4891a5aa6e4"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["astronomy", "ephemeris", "celestial", "computation", "science", "rust"]
+tags = ["astronomy", "ephemeris", "celestial", "computation", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +37,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the git
+# dep in cyrius.cyml (falak), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/jyotish
+mkdir -p $PKG/usr/lib/jyotish/dist
+install -m644 dist/* $PKG/usr/lib/jyotish/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/jyotish/
 cp -r src $PKG/usr/lib/jyotish/
-cp Cargo.toml $PKG/usr/lib/jyotish/
-cp VERSION $PKG/usr/lib/jyotish/
 '''
 
 [security]

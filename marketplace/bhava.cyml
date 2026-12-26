@@ -1,36 +1,39 @@
 # Bhava — Emotion and personality engine for AGNOS
-# Trait spectrums, mood vectors, archetypes, sentiment analysis.
+# Trait spectrums, mood vectors, archetypes, sentiment analysis, relationships.
 # Extracted from SecureYeoman's soul/brain architecture.
 #
 # Name: Bhava (Sanskrit: emotion, feeling, state of being)
-# Lib: bhava = "2.1.0" in Cargo.toml
-# Lang: Rust
+# Lib: dist/bhava.cyr (f32), dist/bhava-f64.cyr (f64) or dist/bhava-dual.cyr (both): take one
+#      of them, never two together. The other bundles add an optional part each: the
+#      agent store (on patra) and the bridges to jantu, bodh, sangha, sharira, jivanu,
+#      mastishk and tanmatra. Consumers take them as a [deps.bhava] git dep; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 2.1.0; 3.x is the port)
 #
-# Status: Released — v2.1.0.
+# Status: Released — v3.1.3.
 
 [package]
 name = "bhava"
-version = "2.1.0"
+version = "3.1.3"
 description = "Bhava — Emotion and personality engine"
 license = "GPL-3.0-only"
-groups = ["library", "ai", "rust"]
+groups = ["library", "ai", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-# The release attaches no source tarball, so this is the tag archive GitHub generates.
-url = "https://github.com/MacCracken/bhava/archive/refs/tags/2.1.0.tar.gz"
-sha256 = "e2533b0d4184b98f4244480593582130a033cbb05290d7ebda7875bd453b86fd"
+url = "https://github.com/MacCracken/bhava/releases/download/3.1.3/bhava-3.1.3.tar.gz"
+sha256 = "c2b195776e8115ee42ea6984b374d575993183e6f92e688139ca55a892f79abd"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["emotion", "personality", "ai", "npc", "agent", "mood", "sentiment", "rust"]
+tags = ["emotion", "personality", "ai", "npc", "agent", "mood", "sentiment", "cyrius"]
 min_agnos_version = "2026.3.22"
 
 [marketplace.sandbox]
@@ -38,13 +41,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the git
+# deps in cyrius.cyml (jantu, bodh, sangha, sharira, jivanu, mastishk, tanmatra, patra), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/bhava
+mkdir -p $PKG/usr/lib/bhava/dist
+install -m644 dist/* $PKG/usr/lib/bhava/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/bhava/
 cp -r src $PKG/usr/lib/bhava/
-cp Cargo.toml $PKG/usr/lib/bhava/
-cp VERSION $PKG/usr/lib/bhava/
 '''
 
 [security]

@@ -11,7 +11,7 @@
 
 [package]
 name = "bannermanor"
-version = "1.10.0"
+version = "1.11.0"
 description = "BannerManor — ASCII-art banner generator (figlet equivalent, bnrmr)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -19,8 +19,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/bannermanor/releases/download/1.10.0/bnrmr-1.10.0-x86_64-linux.tar.gz"
-sha256 = "ad1535e83ae9cc4cb5547752596aba35e115b4a56a116df2d4e1c497841cd5b4"
+url = "https://github.com/MacCracken/bannermanor/releases/download/1.11.0/bnrmr-1.11.0-x86_64-linux.tar.gz"
+sha256 = "6c6db70085da7ad6f265236352219e36867661f37c264357ccde7b9592d99a83"
 patches = []
 
 [depends]

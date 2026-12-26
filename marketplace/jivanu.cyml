@@ -5,13 +5,13 @@
 # Name: Jivanu (Hindi: microbe/germ)
 # Lib: dist/jivanu.cyr, and the profile bundle dist/jivanu-kimiya.cyr. Consumers take
 #      it as a [deps.jivanu] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.0.3.
+# Status: Released — v2.1.0.
 
 [package]
 name = "jivanu"
-version = "2.0.3"
+version = "2.1.0"
 description = "Jivanu — microbiology engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,12 +19,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/jivanu/releases/download/2.0.3/jivanu-2.0.3.tar.gz"
-sha256 = "b5ae00adf6576bee7f4b98d65aa2f3bca327469b7a535d11bc7247ffb984896d"
+url = "https://github.com/MacCracken/jivanu/releases/download/2.1.0/jivanu-2.1.0.tar.gz"
+sha256 = "0c1d0208deec0c203a0fb18e7382d78ad15ebb019de0860728be557eefa5e587"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

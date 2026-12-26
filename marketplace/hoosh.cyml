@@ -1,22 +1,26 @@
 # Hoosh — AI inference gateway for the AGNOS ecosystem
 # Multi-provider LLM routing (19 providers), OpenAI-compatible API, token
-# budgets, response caching, speech-to-text (whisper), hardware-aware
-# model placement.
+# budgets, response caching, speech (text to WAV, in its own process),
+# hardware-aware model placement.
 #
 # Name: Hoosh (Persian: هوش — intelligence)
 # CLI: hoosh serve --port 8088
-# Lang: Cyrius (was Rust through 1.x; 2.x is the Cyrius rewrite — uses
+# Lang: Cyrius (was Rust through 1.x; 2.0 is the Cyrius rewrite — uses
 #       sandhi stdlib module for TLS, no openssl link)
 #
 # The /v1/hardware/ routes read cloud_pricing.json and models.json. Upstream ships
 # them as a second asset (hoosh-<version>-data.tar.gz), which a recipe cannot also fetch:
 # unpack it and set `[hardware] data_dir`, or AI_HWACCEL_DATA_DIR.
 #
-# Status: Released — v2.12.3.
+# ⚠ 3.0 refuses what 2.x let pass: a config with a key it does not know, and an address that
+# other machines reach unless `[auth]` says who may use it. `hoosh info -c <file>` checks a
+# config without starting; upstream's docs/guides/upgrade-to-3.0.md has every change.
+#
+# Status: Released — v3.0.2.
 
 [package]
 name = "hoosh"
-version = "2.12.3"
+version = "3.0.2"
 description = "Hoosh — AI inference gateway (19 LLM providers, OpenAI-compatible, token budgets)"
 license = "GPL-3.0-only"
 groups = ["tool", "library", "ai", "cyrius"]
@@ -24,8 +28,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/hoosh/releases/download/2.12.3/hoosh-2.12.3-x86_64-linux"
-sha256 = "4d869754f270a6a61fe41efb66692ddd29b8f861d350bdc2c45647f532d8a750"
+url = "https://github.com/MacCracken/hoosh/releases/download/3.0.2/hoosh-3.0.2-x86_64-linux"
+sha256 = "6aab813be974e06109dbd4fcb2c55bfc85c16bf94215836d98dc3546ed3641ee"
 
 [depends]
 runtime = []   # static binary
@@ -35,7 +39,7 @@ build = []
 category = "ai-platform"
 runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["llm", "inference", "ai", "gateway", "openai", "ollama", "whisper", "token-budget", "caching", "cyrius"]
+tags = ["llm", "inference", "ai", "gateway", "openai", "ollama", "speech", "token-budget", "caching", "cyrius"]
 min_agnos_version = "2026.3.20"
 
 [marketplace.sandbox]
@@ -54,6 +58,7 @@ allowed_hosts = [
     "api.groq.com",
     "api.deepseek.com",
     "api.mistral.ai",
+    "api.x.ai",
     "openrouter.ai",
     "generativelanguage.googleapis.com",
 ]
@@ -92,6 +97,45 @@ install = '''
 mkdir -p $PKG/usr/bin
 BIN=$(find . -maxdepth 1 -type f -name 'hoosh-*-x86_64-linux' | head -1)
 install -Dm755 "$BIN" $PKG/usr/bin/hoosh
+
+# The binary holds the CMU Pronouncing Dictionary, whose licence asks that its notice go
+# with it. Upstream ships the notice as an asset of its own; this is that file.
+mkdir -p $PKG/usr/share/doc/hoosh
+cat > $PKG/usr/share/doc/hoosh/LICENSE-CMUDICT << 'EOF'
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+EOF
 '''
 
 [security]

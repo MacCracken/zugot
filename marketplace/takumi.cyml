@@ -9,11 +9,11 @@
 # read them, and only ark 1.5.4 and later can read one with more than 16 MiB of files, so
 # ship it beside ark 1.5.4 or later.
 #
-# Status: Released — v1.1.6.
+# Status: Released — v1.1.7.
 
 [package]
 name = "takumi"
-version = "1.1.6"
+version = "1.1.7"
 description = "Takumi — package build system for AGNOS (.ark packages from CYML recipes)"
 license = "GPL-3.0-only"
 groups = ["tool", "package-management", "cyrius"]
@@ -21,8 +21,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/takumi/releases/download/1.1.6/takumi"
-sha256 = "f1925a39bfb21f0ff08b81c36f18997a79f593b7255c337c961b438760e4ab94"
+url = "https://github.com/MacCracken/takumi/releases/download/1.1.7/takumi"
+sha256 = "e96250c2a07d588e858dc4d73736acd01bd2337fec5ae79a8ee910795ed50544"
 
 [depends]
 # The binary is static. It runs build steps through /bin/sh, and patches through patch(1).

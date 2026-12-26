@@ -1,33 +1,36 @@
 # Kana — Quantum mechanics engine for AGNOS
-# Wavefunctions, operators, quantum states, Schrodinger solver.
+# State vectors, operators, entanglement, circuits, noise and time evolution.
 #
 # Name: Kana (Sanskrit: particle/atom)
-# Lib: kana = "1.1.0" in Cargo.toml
+# Lib: dist/kana.cyr, and a bundle for each optional part: dist/kana-parallel.cyr
+#      (threads), dist/kana-ai.cyr (daimon and hoosh) and dist/kana-bridge.cyr (on hisab).
+#      Consumers take them as a [deps.kana] git dep; it has no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.1; 2.x is the port)
 #
-# Status: Released — v1.1.0.
+# Status: Released — v2.1.1.
 
 [package]
 name = "kana"
-version = "1.1.0"
+version = "2.1.1"
 description = "Kana — quantum mechanics engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/kana/archive/refs/tags/1.1.0.tar.gz"
-sha256 = "d4bd7fb87f2eab68192fbdaca848c8a6b8b6a9ca01d23a0b7ba306909cf0ebeb"
+url = "https://github.com/MacCracken/kana/releases/download/2.1.1/kana-2.1.1.tar.gz"
+sha256 = "ff529b3526928e8f9befc9c4a80c5f54d791b53546fca09a87934e5ebf7a8231"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["quantum", "mechanics", "wavefunction", "physics", "science", "rust"]
+tags = ["quantum", "mechanics", "entanglement", "circuits", "physics", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +38,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundles upstream generated and released. Regenerating them needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/kana
+mkdir -p $PKG/usr/lib/kana/dist
+install -m644 dist/* $PKG/usr/lib/kana/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/kana/
 cp -r src $PKG/usr/lib/kana/
-cp Cargo.toml $PKG/usr/lib/kana/
-cp VERSION $PKG/usr/lib/kana/
 '''
 
 [security]

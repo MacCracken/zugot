@@ -2,15 +2,15 @@
 # System security policy enforcement, access control, audit integration.
 #
 # Name: Aegis (Greek: αἰγίς — shield of Zeus)
-# Bin: aegis. ⚠ Not a daemon yet: at 1.2.2 it opens its event log, prints "aegis ready"
+# Bin: aegis. ⚠ Not a daemon yet: at 1.2.3 it opens its event log, prints "aegis ready"
 #      and exits. The library (src/lib.cyr upstream) is the working part.
 # Lang: Cyrius (was a Rust crate at 0.1.0; 1.x is the Cyrius rewrite)
 #
-# Status: Released — v1.2.2.
+# Status: Released — v1.2.3.
 
 [package]
 name = "aegis"
-version = "1.2.2"
+version = "1.2.3"
 description = "Aegis — security daemon for AGNOS"
 license = "GPL-3.0-only"
 groups = ["system", "security", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/aegis/releases/download/1.2.2/aegis-1.2.2-x86_64-linux"
-sha256 = "3449c6678856710c3e1f4ab75db52dfea7727fed384b919026888a39939ca345"
+url = "https://github.com/MacCracken/aegis/releases/download/1.2.3/aegis-1.2.3-x86_64-linux"
+sha256 = "f0788459b54089440f9de8b1aa5c9a855179ebcefcd58a1ebef4ff6066b6cbb6"
 
 [depends]
 runtime = []   # static binary

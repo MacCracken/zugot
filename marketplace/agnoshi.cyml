@@ -6,11 +6,11 @@
 # Bin: agnsh (binary), agnoshi (project name)
 # Lang: Cyrius (was Rust through 0.90.x; 1.0+ is the Cyrius rewrite)
 #
-# Status: Released — v2.2.0.
+# Status: Released — v2.2.1.
 
 [package]
 name = "agnoshi"
-version = "2.2.0"
+version = "2.2.1"
 description = "Agnoshi — AI-native natural language shell for AGNOS"
 license = "GPL-3.0-only"
 groups = ["tool", "shell", "ai", "cyrius"]
@@ -18,12 +18,12 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/agnoshi/releases/download/2.2.0/agnoshi-2.2.0-src.tar.gz"
-sha256 = "40b5e253deffd061452e9000b4878fdd911b6fa6ea3850be3b49a5120598c30e"
+url = "https://github.com/MacCracken/agnoshi/releases/download/2.2.1/agnoshi-2.2.1-src.tar.gz"
+sha256 = "45a215cc2b7f19e7c0a5dc4feece41ae5dc8b60b1e5d02ebeaed630d84f74c54"
 
 [depends]
 runtime = []   # static binary
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "shell"
@@ -38,13 +38,13 @@ min_agnos_version = "2026.3.22"
 seccomp_mode = "desktop"
 network_access = true
 allowed_hosts = ["localhost", "127.0.0.1"]
-# Data dir is mixed by convention: ~/.agnsh_history + ~/.agnsh_audit.log
-# (per agnsh.1) live at $HOME root; ~/.agnoshi/checkpoints/ holds
-# rollback backups for destructive ops (per ADR / SECURITY model).
-data_dir = "~/.agnoshi/"
+# agnsh keeps two things apart: ~/.agnsh_history and ~/.agnsh_audit.log at the root of
+# $HOME, and the reports of `agnsh -c` and the copies `undo` puts back in reports/ and
+# checkpoints/ under $XDG_STATE_HOME/agnoshi, by default the folder below (agnsh.1).
+data_dir = "~/.local/state/agnoshi/"
 
 [[marketplace.sandbox.landlock]]
-path = "~/.agnoshi/"
+path = "~/.local/state/agnoshi/"
 access = "rw"
 
 # Allow read+write to history + audit log files at HOME root.
@@ -62,7 +62,7 @@ access = "rw"
 
 [build]
 # Upstream's release command. It needs no git dep, so it runs offline, and it gives the
-# same bytes as the released agnsh-2.2.0-x86_64-linux. This is the Linux build: the
+# same bytes as the released agnsh-2.2.1-x86_64-linux. This is the Linux build: the
 # AGNOS kernel starts /bin/agnsh, which is built with `cyrius build --agnos`.
 make = "cyrius deps && CYRIUS_DCE=1 cyrius build src/agnsh.cyr build/agnsh"
 check = "cyrius deps --verify"

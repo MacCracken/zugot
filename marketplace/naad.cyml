@@ -4,13 +4,13 @@
 # Name: Naad (Sanskrit: primordial sound)
 # Lib: dist/naad.cyr. Consumers take it as a [deps.naad] git dep; it has no program of
 #      its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.5; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.2.5; 2.x is the port)
 #
-# Status: Released — v2.3.5.
+# Status: Released — v2.3.6.
 
 [package]
 name = "naad"
-version = "2.3.5"
+version = "2.3.6"
 description = "Naad — audio synthesis engine"
 license = "GPL-3.0-only"
 groups = ["library", "media", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/naad/releases/download/2.3.5/naad-2.3.5.tar.gz"
-sha256 = "47e10735068ec3f8999da3b8880d2c6655a9633f404d9b0336847aa2e484e2dc"
+url = "https://github.com/MacCracken/naad/releases/download/2.3.6/naad-2.3.6.tar.gz"
+sha256 = "8a01f2dfed9f04d5ae2d825bd024b1f27917db76cb4080a80484358d9fd78661"
 
 [depends]
 runtime = []

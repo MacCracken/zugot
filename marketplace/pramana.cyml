@@ -5,13 +5,13 @@
 # Name: Pramana (Sanskrit: measure/proof)
 # Lib: dist/pramana.cyr, and the profile bundle dist/pramana-ai.cyr. Consumers take it
 #      as a [deps.pramana] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.3.x; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.3.x; 2.x is the port)
 #
-# Status: Released — v2.0.2.
+# Status: Released — v2.0.3.
 
 [package]
 name = "pramana"
-version = "2.0.2"
+version = "2.0.3"
 description = "Pramana — statistics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,12 +19,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/pramana/releases/download/2.0.2/pramana-2.0.2.tar.gz"
-sha256 = "76817f900c054ad6bc6e2f5623bb3214dce4e56f7ed114d3623df45087397121"
+url = "https://github.com/MacCracken/pramana/releases/download/2.0.3/pramana-2.0.3.tar.gz"
+sha256 = "e7fbc848f324375c6576a3d84f2ce30664e2cadc63027c005989e09f5b88b3e7"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

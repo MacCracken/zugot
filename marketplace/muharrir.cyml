@@ -3,13 +3,14 @@
 # Consumed by salai (game editor), tanur (LLM studio), nazar (system monitor).
 #
 # Name: Muharrir (Arabic: editor/writer)
-# Lib: muharrir = "0.23.5" in Cargo.toml
+# Lib: muharrir = "0.24.0" in Cargo.toml
 #
-# Status: Published — v0.23.5.
+# Status: Published — v0.24.0, the last Rust release: a port to Cyrius is under way.
+# Needs Rust 1.100 or later.
 
 [package]
 name = "muharrir"
-version = "0.23.5"
+version = "0.24.0"
 description = "Muharrir — Shared editor framework"
 license = "GPL-3.0-only"
 groups = ["library", "editor", "gui", "rust"]
@@ -17,8 +18,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/muharrir/archive/refs/tags/0.23.5.tar.gz"
-sha256 = "ec30696c34a9bd24daefdb5fc78bbe52a92ba86b18b417c04da85d752a8f3d33"
+url = "https://github.com/MacCracken/muharrir/archive/refs/tags/0.24.0.tar.gz"
+sha256 = "7d4c35f2f2d77aad0618d0c9ee06532f3cf7967d49faaea149e036c8e1e0e712"
 
 [depends]
 runtime = ["glibc"]

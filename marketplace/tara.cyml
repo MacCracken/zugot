@@ -5,13 +5,13 @@
 # Lib: dist/tara.cyr, and a bundle for each bridge: dist/tara-optics.cyr (on prakash),
 #      dist/tara-thermal.cyr (on ushma) and dist/tara-nuclear.cyr (on kimiya). Consumers
 #      take them as a [deps.tara] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.21; was a Rust crate through 1.1.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.1.2.
+# Status: Released — v2.2.0.
 
 [package]
 name = "tara"
-version = "2.1.2"
+version = "2.2.0"
 description = "Tara — stellar astrophysics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/tara/releases/download/2.1.2/tara-2.1.2.tar.gz"
-sha256 = "3e8af793ad91e070b2fb7264dc0cb54eeabb96569bfedec8cc9def54e4c89374"
+url = "https://github.com/MacCracken/tara/releases/download/2.2.0/tara-2.2.0.tar.gz"
+sha256 = "8eec56de4e96fc4911d9248e7ea44cd66dfb7a028f2c298dea94271402c02679"
 
 [depends]
 runtime = []
@@ -39,7 +39,7 @@ network_access = false
 
 [build]
 # Installs the bundles upstream generated and released. Regenerating them needs the
-# toolchain that cyrius.cyml pins (6.7.21), and cyrius builds with no other.
+# toolchain that cyrius.cyml pins (6.7.24), and cyrius builds with no other.
 make = ""
 check = ""
 install = '''

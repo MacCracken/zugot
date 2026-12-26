@@ -6,14 +6,14 @@
 #       syscall and logging modules moved to sigil, kavach, aegis, cyrius and sakshi.
 # Lib: dist/agnodrm-core.cyr (the device model) and dist/agnodrm.cyr (all nine modules).
 #      Consumers take it as a [deps.agnodrm] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.50.x; 0.60 is the
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 0.50.x; 0.60 is the
 #       Cyrius rewrite)
 #
-# Status: Released — v1.8.1.
+# Status: Released — v1.9.0.
 
 [package]
 name = "agnodrm"
-version = "1.8.1"
+version = "1.9.0"
 description = "Agnodrm — AGNOS device / DRM model (udev enumeration, DRM/KMS device-node access)"
 license = "GPL-3.0-only"
 groups = ["library", "system", "hardware", "cyrius"]
@@ -21,13 +21,13 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/agnodrm/releases/download/1.8.1/agnodrm-1.8.1-src.tar.gz"
-sha256 = "949bbbc8a06a6d4d5b77ec73c96e3a9d54e9b75653e3904c47fb35fd6d575417"
+url = "https://github.com/MacCracken/agnodrm/releases/download/1.9.0/agnodrm-1.9.0-src.tar.gz"
+sha256 = "91d67c297acd4a21112c474d9695691742ea6aeb47dc7d23e66a819ab7ebc593"
 
 [depends]
 # It enumerates devices by running udevadm.
 runtime = ["eudev"]
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

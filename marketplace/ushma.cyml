@@ -5,13 +5,13 @@
 # Name: Ushma (Sanskrit: heat)
 # Lib: dist/ushma.cyr, and the profile bundle dist/ushma-ai.cyr. Consumers take it as
 #      a [deps.ushma] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.4.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.4.0; 2.x is the port)
 #
-# Status: Released — v2.0.1.
+# Status: Released — v2.1.0.
 
 [package]
 name = "ushma"
-version = "2.0.1"
+version = "2.1.0"
 description = "Ushma — Thermodynamics engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/ushma/releases/download/2.0.1/ushma-2.0.1.tar.gz"
-sha256 = "6dc3b69ad44aed0e858586bb4b1621aabc5f0d137b2207ccfb4c5e7f0883af62"
+url = "https://github.com/MacCracken/ushma/releases/download/2.1.0/ushma-2.1.0.tar.gz"
+sha256 = "08868f6d8c94ad4852fb66102e9d51b719ad9358d68d95fbbb34666db19c9bcd"
 
 [depends]
 runtime = []

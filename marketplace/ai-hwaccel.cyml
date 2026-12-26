@@ -1,7 +1,7 @@
 # ai-hwaccel — Universal AI hardware accelerator detection and workload planning
-# Detects 13 accelerator families (CUDA, ROCm, Metal, Vulkan, TPU, Gaudi,
-# Inferentia/Trainium, Qualcomm AI 100, Intel oneAPI/NPU, AMD XDNA, Apple ANE)
-# via sysfs, /dev, and CLI tools. Provides quantisation suggestion, sharding
+# Detects 18 accelerator families (CUDA, ROCm, Metal, Vulkan, TPU, Gaudi,
+# Inferentia/Trainium, Qualcomm AI 100, Intel oneAPI/NPU, AMD XDNA, Apple ANE,
+# Cerebras, Graphcore, Groq and others) via sysfs, /dev, and CLI tools. Provides quantisation suggestion, sharding
 # plans, and training memory estimation.
 #
 # CLI: ai-hwaccel --table, --pretty, --summary, --watch <secs>, --family gpu
@@ -9,11 +9,11 @@
 # or set AI_HWACCEL_DATA_DIR.
 # Lang: Cyrius (was Rust through 1.x; 2.x is the Cyrius rewrite)
 #
-# Status: Released — v2.5.6.
+# Status: Released — v2.6.0.
 
 [package]
 name = "ai-hwaccel"
-version = "2.5.6"
+version = "2.6.0"
 description = "ai-hwaccel — Universal AI hardware accelerator detection and workload planning"
 license = "GPL-3.0-only"
 groups = ["tool", "library", "ai", "hardware", "cyrius"]
@@ -21,8 +21,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/ai-hwaccel/releases/download/2.5.6/ai-hwaccel-2.5.6-x86_64-linux"
-sha256 = "09436db2d8204230b55d899f55cbc10110a8b3c87ae647fb1897fe52f0c63049"
+url = "https://github.com/MacCracken/ai-hwaccel/releases/download/2.6.0/ai-hwaccel-2.6.0-x86_64-linux"
+sha256 = "39d2f7b6bfa0d2237106ea78581c92260cd792122da4810c178ff1017b020ab4"
 
 [depends]
 runtime = []   # static binary

@@ -5,14 +5,14 @@
 # Name: Agnostik (agnostic — OS-agnostic shared types)
 # Lib: dist/agnostik.cyr. Consumers take it as a [deps.agnostik] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.90.x; 0.95 is the
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 0.90.x; 0.95 is the
 #       Cyrius rewrite)
 #
-# Status: Released — v2.0.0.
+# Status: Released — v2.0.1.
 
 [package]
 name = "agnostik"
-version = "2.0.0"
+version = "2.0.1"
 description = "Agnostik — shared types and domain primitives for AGNOS"
 license = "GPL-3.0-only"
 groups = ["library", "types", "cyrius"]
@@ -20,12 +20,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/agnostik/releases/download/2.0.0/agnostik-2.0.0-src.tar.gz"
-sha256 = "3ae710a6938b2ab6854183338ab640017c7d36a091723d9850c5431ab705cbac"
+url = "https://github.com/MacCracken/agnostik/releases/download/2.0.1/agnostik-2.0.1-src.tar.gz"
+sha256 = "2053724110110084f846d2aeb52b73e3408cb9ce39a133288680e0bd114bc44a"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

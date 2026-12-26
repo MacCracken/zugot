@@ -5,14 +5,14 @@
 # Name: Avatara (Sanskrit: incarnation/descent)
 # Lib: dist/avatara.cyr, and the profile bundle dist/avatara-json.cyr. Consumers take
 #      it as a [deps.avatara] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.x; 2.x is the Cyrius
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.x; 2.x is the Cyrius
 #       rewrite)
 #
-# Status: Released — v2.17.0.
+# Status: Released — v2.17.1.
 
 [package]
 name = "avatara"
-version = "2.17.0"
+version = "2.17.1"
 description = "Avatara — divine archetype engine (personality profiles across traditions)"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/avatara/releases/download/2.17.0/avatara-2.17.0-src.tar.gz"
-sha256 = "d8d232406cb4743c12edc4b499469d27040dcd94db8f0c4c54622887ca57f9fb"
+url = "https://github.com/MacCracken/avatara/releases/download/2.17.1/avatara-2.17.1-src.tar.gz"
+sha256 = "6cc357d0f9718a4651ba442a70f8b492f8ac74f63d1f8f9eab83c0de27255e66"
 
 [depends]
 runtime = []

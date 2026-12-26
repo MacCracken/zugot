@@ -4,13 +4,13 @@
 # Name: Garjan (Hindi: thunder/roar)
 # Lib: dist/garjan.cyr. Consumers take it as a [deps.garjan] git dep; it has no
 #      program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.1.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.1.0; 2.x is the port)
 #
-# Status: Released — v2.8.0.
+# Status: Released — v2.9.0.
 
 [package]
 name = "garjan"
-version = "2.8.0"
+version = "2.9.0"
 description = "Garjan — environmental sound engine"
 license = "GPL-3.0-only"
 groups = ["library", "media", "cyrius"]
@@ -18,8 +18,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/garjan/releases/download/2.8.0/garjan-2.8.0.tar.gz"
-sha256 = "5fde8a3602b9c34ef3bc2f299e3e3b6c58f1462fb21e261f4abb5015295b807d"
+url = "https://github.com/MacCracken/garjan/releases/download/2.9.0/garjan-2.9.0.tar.gz"
+sha256 = "00df9a1b745843b6dca23503efad22ae0dcc037eb90732e8a41281f8e09939bb"
 
 [depends]
 runtime = []

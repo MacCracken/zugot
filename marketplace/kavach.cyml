@@ -5,14 +5,14 @@
 # Name: Kavach (Sanskrit: कवच — armor, shield)
 # Lib: dist/kavach.cyr, and the profile bundle dist/kavach-confine.cyr. Consumers take
 #      it as a [deps.kavach] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 2.x; 3.x is the Cyrius
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 2.x; 3.x is the Cyrius
 #       rewrite)
 #
-# Status: Released — v3.14.9.
+# Status: Released — v3.14.10.
 
 [package]
 name = "kavach"
-version = "3.14.9"
+version = "3.14.10"
 description = "Kavach — Sandbox execution framework (10 backends, strength scoring, policy engine)"
 license = "GPL-3.0-only"
 groups = ["library", "security", "sandbox", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/kavach/releases/download/3.14.9/kavach-3.14.9-src.tar.gz"
-sha256 = "bc4d9586412521da4f22fe101d75071cd16651c079031e4ec478bf8c3875f462"
+url = "https://github.com/MacCracken/kavach/releases/download/3.14.10/kavach-3.14.10-src.tar.gz"
+sha256 = "39bff50163b12482d88fad7072114dc7cb73318d12d700c181c67753f3d8806e"
 
 [depends]
 runtime = []

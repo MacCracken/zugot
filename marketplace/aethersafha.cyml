@@ -7,11 +7,11 @@
 # Bin: aethersafha
 # Lang: Cyrius (a port of the Rust compositor)
 #
-# Status: Released — v0.18.2.
+# Status: Released — v0.18.3.
 
 [package]
 name = "aethersafha"
-version = "0.18.2"
+version = "0.18.3"
 description = "Aethersafha — AI-augmented desktop compositor for AGNOS"
 license = "AGPL-3.0-only"
 groups = ["desktops", "compositor", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/aethersafha/releases/download/0.18.2/aethersafha"
-sha256 = "55be8a36700e16e37bf1b34b1b0df26ff6b1574c1cd320ff1635bc854b1c3f41"
+url = "https://github.com/MacCracken/aethersafha/releases/download/0.18.3/aethersafha"
+sha256 = "595b697a5cb47b3407117adb2c746311a4d382de463472bfc18be117e3b08446"
 
 [depends]
 runtime = []   # static binary

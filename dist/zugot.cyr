@@ -1,7 +1,7 @@
 # dist/zugot.cyr — auto-generated index of zugot package names.
 # Do not edit by hand. Regenerate with scripts/gen-dist.sh
 #
-# Source: 544 packages at zugot a64bfc541d08 (2026-12-23T05:30:31Z)
+# Source: 546 packages at zugot cd57bd831cc2 (2026-12-25T03:49:21Z)
 #
 # Consumers (e.g. bazaar) declare this repo as a cyrius dep and call
 # zugot_names(vec) to populate a vec with every package name in zugot.
@@ -91,6 +91,8 @@ fn zugot_names(out) {
     vec_push(out, str_from("cyim"));
     vec_push(out, str_from("cyrius"));
     vec_push(out, str_from("cyrius-6.7.18"));
+    vec_push(out, str_from("cyrius-6.7.24"));
+    vec_push(out, str_from("cyrius-6.8.0"));
     vec_push(out, str_from("cython"));
     vec_push(out, str_from("daimon"));
     vec_push(out, str_from("dbus"));
@@ -553,5 +555,5 @@ fn zugot_names(out) {
     vec_push(out, str_from("zip"));
     vec_push(out, str_from("zlib"));
     vec_push(out, str_from("zstd"));
-    return 544;
+    return 546;
 }

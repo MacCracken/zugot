@@ -17,7 +17,7 @@
 
 [package]
 name = "chakshu"
-version = "0.12.1"
+version = "0.12.2"
 description = "Chakshu — system monitor: processes, CPU, memory, disks, network, GPU (shu)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -25,8 +25,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/chakshu/releases/download/0.12.1/chakshu-0.12.1-x86_64-linux.tar.gz"
-sha256 = "6b82edf672b4e8a3c66e79a0c5834971c02ca98d749d17582b830e4716743ba7"
+url = "https://github.com/MacCracken/chakshu/releases/download/0.12.2/chakshu-0.12.2-x86_64-linux.tar.gz"
+sha256 = "3cc94b37394616596993e25d602d81638ac13dd089e203ca416b9b6d98db1c79"
 patches = []
 
 [depends]

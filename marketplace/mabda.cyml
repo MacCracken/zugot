@@ -5,14 +5,14 @@
 # Name: Mabda (Arabic: origin/foundation)
 # Lib: dist/mabda.cyr, and the profile bundle dist/mabda-wlclient.cyr. Consumers take
 #      it as a [deps.mabda] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.x; 2.x is the Cyrius
+# Lang: Cyrius (toolchain pin 6.8.0; was a Rust crate through 1.x; 2.x is the Cyrius
 #       rewrite)
 #
-# Status: Released — v4.5.3.
+# Status: Released — v4.5.6.
 
 [package]
 name = "mabda"
-version = "4.5.3"
+version = "4.5.6"
 description = "Mabda — GPU foundation layer (wgpu-native, native AMD and native NVIDIA backends)"
 license = "GPL-3.0-only"
 groups = ["library", "graphics", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/mabda/releases/download/4.5.3/mabda-4.5.3-src.tar.gz"
-sha256 = "f9a3ac2288e4eaebf2f3e0097968bd16bc58c96d686f498ce14199e6e3c45273"
+url = "https://github.com/MacCracken/mabda/releases/download/4.5.6/mabda-4.5.6-src.tar.gz"
+sha256 = "67a80b0594e2a65bf10800c293b2bca33004e68d516307adc6089897ac88d516"
 
 [depends]
 runtime = []

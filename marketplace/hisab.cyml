@@ -5,13 +5,13 @@
 # Name: Hisab (Arabic: calculation, mathematics)
 # Lib: dist/hisab.cyr. Consumers take it as a [deps.hisab] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate; 2.x is the Cyrius rewrite)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate; 2.x is the Cyrius rewrite)
 #
-# Status: Released — v3.5.0.
+# Status: Released — v3.6.0.
 
 [package]
 name = "hisab"
-version = "3.5.0"
+version = "3.6.0"
 description = "Hisab — Higher mathematics library"
 license = "GPL-3.0-only"
 groups = ["library", "math", "cyrius"]
@@ -19,12 +19,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/hisab/releases/download/3.5.0/hisab-3.5.0-src.tar.gz"
-sha256 = "733bc50e13e1f23a80b7468120a3ee475e597eb9036144c147731313df52a5b8"
+url = "https://github.com/MacCracken/hisab/releases/download/3.6.0/hisab-3.6.0-src.tar.gz"
+sha256 = "b51cd5fe44c2a0c094b3d6ddf0736fdec185e7da5d375067539d7c2310818bb5"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

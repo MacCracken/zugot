@@ -10,7 +10,7 @@
 
 [package]
 name = "agnos-kernel"
-version = "1.57.19"
+version = "1.58.2"
 description = "AGNOS — sovereign operating system kernel"
 license = "GPL-3.0-only"
 groups = ["base", "core", "kernel", "tier1"]
@@ -18,8 +18,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/agnos/releases/download/1.57.19/agnos-x86_64"
-sha256 = "29c4daef3731e439a63edfcf9504af0b1e900aadbe4ad213e98b4b822f4d13d2"
+url = "https://github.com/MacCracken/agnos/releases/download/1.58.2/agnos-x86_64"
+sha256 = "221512ca6b557c13305c8a2c6f1ae2265c0825b6777e19c582152c87989a5404"
 patches = []
 
 [depends]

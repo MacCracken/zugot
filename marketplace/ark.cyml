@@ -13,11 +13,11 @@
 # base/cyrius does not install the `ark` stub in its own tarball, so /usr/bin/ark is
 # this package's.
 #
-# Status: Released — v1.5.4.
+# Status: Released — v1.5.5.
 
 [package]
 name = "ark"
-version = "1.5.4"
+version = "1.5.5"
 description = "Ark — unified package manager CLI for AGNOS"
 license = "GPL-3.0-only"
 groups = ["tool", "package-management", "cyrius"]
@@ -25,8 +25,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/ark/releases/download/1.5.4/ark"
-sha256 = "423c2539120e8d3f084c594466921a22542da39b27c7a7e441984b0bf7006f2b"
+url = "https://github.com/MacCracken/ark/releases/download/1.5.5/ark"
+sha256 = "a51967b9f13b0ce8f6740630ffa449f7ee01616a8ee13f29243ad593f0dc020d"
 
 [depends]
 # The binary is static. It runs /usr/bin/shakti to apply a plan as root.

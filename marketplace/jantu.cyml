@@ -3,15 +3,16 @@
 # mating, migration and circadian rhythms.
 #
 # Name: Jantu (Sanskrit: creature/animal)
-# Lib: dist/jantu.cyr. Consumers take it as a [deps.jantu] git dep; it has no program
-#      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
+# Lib: dist/jantu.cyr (f32), dist/jantu-f64.cyr (f64) and dist/jantu-dual.cyr (both).
+#      Consumers take one of them as a [deps.jantu] git dep, never two together; it has no
+#      program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Released — v2.0.2.
+# Status: Released — v2.2.0.
 
 [package]
 name = "jantu"
-version = "2.0.2"
+version = "2.2.0"
 description = "Jantu — ethology & behavior engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,12 +20,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/jantu/releases/download/2.0.2/jantu-2.0.2.tar.gz"
-sha256 = "e685cb3acd4161189348d81c6dcf7de6c51e97e6f5117c8600ad30d9e7fb4065"
+url = "https://github.com/MacCracken/jantu/releases/download/2.2.0/jantu-2.2.0.tar.gz"
+sha256 = "2985b19684b06363988c3ac059d452c8095fc3f738b6b947dcb266993508a4eb"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

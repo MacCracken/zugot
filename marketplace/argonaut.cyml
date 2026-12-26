@@ -6,11 +6,11 @@
 # Bin: argonaut (a minimal PID-1 loop of its own; run any other way it prints a demo)
 # Lang: Cyrius (was a Rust crate through 1.2.x; 1.5.x is the Cyrius rewrite)
 #
-# Status: Released — v1.20.0.
+# Status: Released — v1.21.0.
 
 [package]
 name = "argonaut"
-version = "1.20.0"
+version = "1.21.0"
 description = "Argonaut — init system and service manager for AGNOS (wave-parallel startup)"
 license = "GPL-3.0-only"
 groups = ["library", "system", "init", "cyrius"]
@@ -20,8 +20,8 @@ arch = "x86_64"
 [source]
 # The binary, not the source tarball: `cyrius build` clones argonaut's git deps (libro,
 # sigil), and takumi's build steps have no network.
-url = "https://github.com/MacCracken/argonaut/releases/download/1.20.0/argonaut-1.20.0-x86_64-linux"
-sha256 = "843b1737a4af1a5ea1927804549b0da4c0c7600e9c655c75fbe8151789f32e30"
+url = "https://github.com/MacCracken/argonaut/releases/download/1.21.0/argonaut-1.21.0-x86_64-linux"
+sha256 = "17b056f94470126d245ff3fdf0bc2162b1ebe9d95479f7c0a6e5891179ba978d"
 
 [depends]
 runtime = []   # static binary

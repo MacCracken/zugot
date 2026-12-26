@@ -5,14 +5,14 @@
 # Name: T-RON
 # Lib: dist/t-ron.cyr. Consumers take it as a [deps.t-ron] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 0.26.x; 0.90 is the
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 0.26.x; 0.90 is the
 #       Cyrius rewrite)
 #
-# Status: Released — v2.2.5.
+# Status: Released — v2.2.6.
 
 [package]
 name = "t-ron"
-version = "2.2.5"
+version = "2.2.6"
 description = "T-Ron — MCP security monitor (auditing, rate limiting, injection detection, correlation)"
 license = "GPL-3.0-only"
 groups = ["library", "security", "mcp", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/t-ron/releases/download/2.2.5/t-ron-2.2.5-src.tar.gz"
-sha256 = "3cb123d2af3c078a4abce37edd30440de5c553cb7e09e56422d3c8404300dc79"
+url = "https://github.com/MacCracken/t-ron/releases/download/2.2.6/t-ron-2.2.6-src.tar.gz"
+sha256 = "fd015363d1c486ea14f6a2b25839ddfd8ccb93915df640ea945464837f5ef2de"
 
 [depends]
 runtime = []

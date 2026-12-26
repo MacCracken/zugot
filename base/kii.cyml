@@ -6,11 +6,11 @@
 # Written in Cyrius. Recipe installs the released static binary: `cyrius build` clones
 # the git deps (darshana, cmdit, chitra), and takumi's build steps have no network.
 #
-# Target: x86_64 Linux. The release also ships an AGNOS build, kii-2.7.0-x86_64-agnos.
+# Target: x86_64 Linux. The release also ships an AGNOS build, kii-2.8.0-x86_64-agnos.
 
 [package]
 name = "kii"
-version = "2.7.0"
+version = "2.8.0"
 description = "Kii — image to ANSI/ASCII-art converter for the terminal"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -18,8 +18,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/kii/releases/download/2.7.0/kii-2.7.0-x86_64-linux"
-sha256 = "eb339ca9003e1ea0fee5cba673f0ab3d4a5336400130c7d4483ef7425fd33fa0"
+url = "https://github.com/MacCracken/kii/releases/download/2.8.0/kii-2.8.0-x86_64-linux"
+sha256 = "1999017796d91fb42a6f42351c7f9dc2f5beac226018b3d14d0894cb4963e1f3"
 patches = []
 
 [depends]

@@ -1,33 +1,35 @@
 # Hisab-Mimamsa — Theoretical physics engine for AGNOS
-# General relativity, cosmology, quantum field theory.
+# General relativity, cosmology, quantum field theory, unified field models.
 #
 # Name: Hisab-Mimamsa (Arabic+Sanskrit: mathematical inquiry)
-# Lib: hisab-mimamsa = "1.0.1" in Cargo.toml
+# Lib: dist/hisab-mimamsa.cyr. Consumers take it as a [deps.hisab-mimamsa] git dep; it has
+#      no program of its own.
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.0.1; 2.x is the port)
 #
-# Status: Released — v1.0.1.
+# Status: Released — v2.0.1.
 
 [package]
 name = "hisab-mimamsa"
-version = "1.0.1"
+version = "2.0.1"
 description = "Hisab-Mimamsa — theoretical physics engine"
 license = "GPL-3.0-only"
-groups = ["library", "science", "rust"]
+groups = ["library", "science", "cyrius"]
 release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/hisab-mimamsa/archive/refs/tags/1.0.1.tar.gz"
-sha256 = "e810a670570f5c7d2f533544fc36525a354d3b025ae1bbf9259efae6db2d7a5b"
+url = "https://github.com/MacCracken/hisab-mimamsa/releases/download/2.0.1/hisab-mimamsa-2.0.1.tar.gz"
+sha256 = "66696f2988aee0ba136082b0209536275d45eb23a654a828170d99aaefdb04a1"
 
 [depends]
 runtime = []
-build = ["rust"]
+build = []
 
 [marketplace]
 category = "library"
-runtime = "rust-crate"
+runtime = "native-binary"
 publisher = "AGNOS"
-tags = ["physics", "relativity", "cosmology", "qft", "theoretical", "science", "rust"]
+tags = ["physics", "relativity", "cosmology", "qft", "theoretical", "science", "cyrius"]
 min_agnos_version = "2026.3.24"
 
 [marketplace.sandbox]
@@ -35,13 +37,15 @@ seccomp_mode = "basic"
 network_access = false
 
 [build]
-make = "cargo build --release"
-check = "cargo test --all-features"
+# Installs the bundle upstream generated and released. Regenerating it needs the git
+# dep in cyrius.cyml (hisab), and takumi's build steps have no network.
+make = ""
+check = ""
 install = '''
-mkdir -p $PKG/usr/lib/hisab-mimamsa
+mkdir -p $PKG/usr/lib/hisab-mimamsa/dist
+install -m644 dist/* $PKG/usr/lib/hisab-mimamsa/dist/
+install -m644 cyrius.cyml cyrius.lock VERSION $PKG/usr/lib/hisab-mimamsa/
 cp -r src $PKG/usr/lib/hisab-mimamsa/
-cp Cargo.toml $PKG/usr/lib/hisab-mimamsa/
-cp VERSION $PKG/usr/lib/hisab-mimamsa/
 '''
 
 [security]

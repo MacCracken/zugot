@@ -5,13 +5,13 @@
 # Name: Bijli (Hindi/Urdu: lightning/electricity)
 # Lib: dist/bijli.cyr, and the profile bundle dist/bijli-ai.cyr. Consumers take it as
 #      a [deps.bijli] git dep; it has no program of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate through 1.2.0; 2.x is the port)
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate through 1.2.0; 2.x is the port)
 #
-# Status: Released — v2.0.1.
+# Status: Released — v2.1.0.
 
 [package]
 name = "bijli"
-version = "2.0.1"
+version = "2.1.0"
 description = "Bijli — Electromagnetism engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -19,12 +19,12 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/bijli/releases/download/2.0.1/bijli-2.0.1.tar.gz"
-sha256 = "55ce0b53c2950d6668ddcf122bfe8d94be37a31c0d6ed6deaa77bc44373dcfeb"
+url = "https://github.com/MacCracken/bijli/releases/download/2.1.0/bijli-2.1.0.tar.gz"
+sha256 = "dc722dab41ac8d26972eb5cbd04fde54e08abee9dc0f5a13ddf7f7d4faf389cb"
 
 [depends]
 runtime = []
-build = ["cyrius", "cyrius-6.7.18"]
+build = ["cyrius", "cyrius-6.7.24"]
 
 [marketplace]
 category = "library"

@@ -6,14 +6,14 @@
 # source tree, not in the release.
 #
 # Written in Cyrius. Recipe installs the released static binary: `cyrius build` clones
-# the git deps (bayan, cmdit, darshini), and takumi's build steps have no network.
+# the git deps (bayan, cmdit), and takumi's build steps have no network.
 #
 # Target: x86_64 Linux. The release has no AGNOS build; upstream's CI compiles one but
 # does not publish it.
 
 [package]
 name = "commandress"
-version = "1.6.0"
+version = "1.8.0"
 description = "Commandress — structured prompt renderer for agnoshi, zsh and bash (cmdrs)"
 license = "GPL-3.0-only"
 groups = ["base", "core", "tier1"]
@@ -21,8 +21,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/commandress/releases/download/1.6.0/cmdrs"
-sha256 = "420e25e536938a1499b131aff53e8636c0fc1f1ba53f740caa993f51ee09352a"
+url = "https://github.com/MacCracken/commandress/releases/download/1.8.0/cmdrs"
+sha256 = "1b57ec13dd2689c64989503bcda9147787118916b48ae010cb57235cef38926e"
 patches = []
 
 [depends]

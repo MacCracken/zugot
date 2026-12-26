@@ -8,11 +8,11 @@
 # Bin: vidya (queryable CLI)
 # Lang: Cyrius (was a Rust crate through 1.x; 2.x is fully ported)
 #
-# Status: Released — v3.0.0.
+# Status: Released — v3.0.1.
 
 [package]
 name = "vidya"
-version = "3.0.0"
+version = "3.0.1"
 description = "Vidya — programming reference engine"
 license = "GPL-3.0-only"
 groups = ["library", "science", "cyrius"]
@@ -20,8 +20,8 @@ release = 1
 arch = "x86_64"
 
 [source]
-url = "https://github.com/MacCracken/vidya/releases/download/3.0.0/vidya-3.0.0-x86_64-linux.tar.gz"
-sha256 = "eb51d376324eab0373d02f9c769ae8878a0bb6233a928238b249d851f680f304"
+url = "https://github.com/MacCracken/vidya/releases/download/3.0.1/vidya-3.0.1-x86_64-linux.tar.gz"
+sha256 = "4066eabac65ce63413c44cab9a0c676efd7c5a7fcbe90faf007e991d4fdbe384"
 
 [depends]
 runtime = []

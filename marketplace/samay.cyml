@@ -4,14 +4,14 @@
 # Name: Samay (Hindi: समय — time)
 # Lib: dist/samay.cyr. Consumers take it as a [deps.samay] git dep; it has no program
 #      of its own.
-# Lang: Cyrius (toolchain pin 6.7.18; was a Rust crate at 0.1.x; 0.2 is the Cyrius
+# Lang: Cyrius (toolchain pin 6.7.24; was a Rust crate at 0.1.x; 0.2 is the Cyrius
 #       port)
 #
-# Status: Released — v1.5.1.
+# Status: Released — v1.5.2.
 
 [package]
 name = "samay"
-version = "1.5.1"
+version = "1.5.2"
 description = "Samay — task scheduler for AGNOS (cron, resource-aware scheduling)"
 license = "GPL-3.0-only"
 groups = ["library", "system", "scheduler", "cyrius"]
@@ -19,8 +19,8 @@ release = 1
 arch = "any"
 
 [source]
-url = "https://github.com/MacCracken/samay/releases/download/1.5.1/samay-1.5.1.tar.gz"
-sha256 = "841df0c790e8173ec5bd678ef6a3ef4052914aca50cb22fcd51c1d1ddfc28901"
+url = "https://github.com/MacCracken/samay/releases/download/1.5.2/samay-1.5.2.tar.gz"
+sha256 = "02d7fab5e2f7e4d0bdea41218b3ddf18b9f5d4ee4a23922c4ef1cc99d6e92d01"
 
 [depends]
 runtime = []
